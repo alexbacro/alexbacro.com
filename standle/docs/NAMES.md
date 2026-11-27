@@ -17,7 +17,7 @@ Scope: **178 named Stands** from the main manga, Parts 3–9 (spin-offs, novels,
 | 9 | 13 (93%) | 0 | 0 | 1 | 0 | 14 |
 | **All** | **132 (74%)** | 22 | 9 | 7 | 8 | 178 |
 
-After Part 3 the rule is almost absolute: **131 of 145 (90%)** Stand names from Part 4 on are music references. The rest are callbacks to earlier Stands (7, e.g. *Chariot Requiem*, *D4C Love Train*) and a handful of originals (7: *Aqua Necklace*, *Cream Starter*, *Mandom*, *Lazy Write-Down P*, *Dragon's Dream*, and JoJolion's card-suit Stands). Even Part 3 already slips one in: Vanilla Ice's *Cream*.
+After Part 3 the rule is almost absolute: **131 of 145 (90%)** Stand names from Part 4 on are music references. The rest are callbacks to earlier Stands (7, e.g. *Chariot Requiem*, *Gold Experience Requiem*) and a handful of originals (7, e.g. *Aqua Necklace*, *Dragon's Dream*). Even Part 3 already slips one in: Vanilla Ice's *Cream*.
 
 ## What the music references point at
 
@@ -28,7 +28,7 @@ After Part 3 the rule is almost absolute: **131 of 145 (90%)** Stand names from 
 | Album title | 24 | 18% |
 | Solo artist | 4 | 3% |
 
-The split changes over time. Parts 4–6 lean on **band names** (*Aerosmith*, *Metallica*, *Kiss*, *Whitesnake*); Parts 7–9 use **no band names at all**, only song and album titles (*Tusk*, *Civil War*, *November Rain*).
+The split changes over time. Parts 4–6 lean on **band names** (*Aerosmith*, *Metallica*, *Kiss*, *Whitesnake*); Parts 7–9 use **no band names at all**, only song and album titles.
 
 ## How much Araki edits the reference
 
@@ -36,12 +36,12 @@ The split changes over time. Parts 4–6 lean on **band names** (*Aerosmith*, *M
 
 | Edit | Stands | Examples |
 |---|---|---|
-| styled | 23 | Oh! Lonesome Me, C-MOON, TATOO YOU!, Ball Breaker, Under World |
-| trim | 16 | Crazy Diamond, Bites the Dust, Heaven's Door, Clash, Gold Experience |
-| number | 8 | Beach Boy, Spice Girl, Stray Cat, West End Girl, Smooth Operators |
-| pun | 10 | Jail House Lock, The Lock, The Hand, Little Feet, Nut King Call, Wonder of U |
-| add | 8 | Paper Moon King, Tomb of the Boom 1 2 3, Eclipse Eight, Point Blank Seal |
-| translate | 2 | Les Feuilles, Boku no Rhythm wo Kiitekure |
+| styled | 23 | *Earth Wind and Fire*, *Smallfaces*, *Super Fly*, *Baby Face*, *Kraft Work* |
+| trim | 16 | *Bites the Dust*, *Crazy Diamond*, *Heaven's Door*, *Sleep Trance*, *Beach Boy* |
+| number | 8 | *Boy II Man*, *Red Hot Chili Pepper*, *Stray Cat*, *Beach Boy*, *Spice Girl* |
+| pun | 10 | *Atom Heart Father*, *Boy II Man*, *The Hand*, *The Lock*, *Kraft Work* |
+| add | 8 | — (only in Parts 7+) |
+| translate | 2 | — (only in Parts 7+) |
 
 The puns mostly follow Japanese pronunciation: *r* and *l* swap (Rock → Lock), and "You" shrinks to "U".
 
@@ -65,7 +65,6 @@ Official English releases (VIZ, Netflix, the games) renamed **86 of 132 (65%)** 
 | King Crimson | Emperor Crimson |
 | Sticky Fingers | Zipper Man |
 | Stone Free | Stone Ocean |
-| Dirty Deeds Done Dirt Cheap | D4C |
 
 Standle uses Araki's names everywhere, and generated names copy his originals, not the localizations.
 
@@ -186,68 +185,5 @@ Standle uses Araki's names everywhere, and generated names copy his originals, n
 | 6 | Weather Report | band | exact | Weather Report |
 | 6 | Whitesnake | band | exact | Whitesnake |
 | 6 | Yo-Yo Ma | artist | exact | Yo-Yo Ma |
-| 7 | 20th Century BOY | song | styled | 20th Century Boy — T. Rex |
-| 7 | Ball Breaker | album | styled | Ballbreaker — AC/DC |
-| 7 | Boku no Rhythm wo Kiitekure | song | translate | Oye Como Va — Tito Puente / Santana (its Japanese title) |
-| 7 | Catch the Rainbow | song | exact | Catch the Rainbow — Rainbow |
-| 7 | Chocolate Disco | song | exact | Chocolate Disco — Perfume |
-| 7 | Civil War | song | exact | Civil War — Guns N' Roses |
-| 7 | Cream Starter | original | — | — |
-| 7 | D4C Love Train | callback | add | D4C + Love Train — The O'Jays |
-| 7 | Dirty Deeds Done Dirt Cheap | song | exact | Dirty Deeds Done Dirt Cheap — AC/DC |
-| 7 | Hey Ya! | song | exact | Hey Ya! — Outkast |
-| 7 | In a Silent Way | album | exact | In a Silent Way — Miles Davis |
-| 7 | Lazy Write-Down P | original | — | — |
-| 7 | Mandom | original | — | Mandom (cosmetics brand) |
-| 7 | Oh! Lonesome Me | song | styled | Oh Lonesome Me — Don Gibson |
-| 7 | Scary Monsters | album | trim | Scary Monsters (and Super Creeps) — David Bowie |
-| 7 | Sea of Heart Break | song | styled | Sea of Heartbreak — Don Gibson |
-| 7 | Sugar Mountain | song | exact | Sugar Mountain — Neil Young |
-| 7 | TATOO YOU! | album | styled | Tattoo You — The Rolling Stones |
-| 7 | The World (Steel Ball Run) | callback | exact | The World |
-| 7 | Ticket to Ride | song | exact | Ticket to Ride — The Beatles |
-| 7 | Tomb of the Boom 1 2 3 | song | add | Tomb of the Boom — Outkast |
-| 7 | Tubular Bells | album | exact | Tubular Bells — Mike Oldfield |
-| 7 | Tusk | song | exact | Tusk — Fleetwood Mac |
-| 7 | Wired | album | exact | Wired — Jeff Beck |
-| 8 | Awaking III Leaves | original | — | King family + clubs |
-| 8 | Blue Hawaii | album | exact | Blue Hawaii — Elvis Presley |
-| 8 | Born This Way | album | exact | Born This Way — Lady Gaga |
-| 8 | Brain Storm | song | styled | Brainstorm — Hawkwind |
-| 8 | California King Bed | song | exact | California King Bed — Rihanna |
-| 8 | Doctor Wu | song | exact | Doctor Wu — Steely Dan |
-| 8 | Doggy Style | album | styled | Doggystyle — Snoop Dogg |
-| 8 | Doobie Wah! | song | styled | Doobie Wah — Peter Frampton |
-| 8 | Fun Fun Fun | song | styled | Fun, Fun, Fun — The Beach Boys |
-| 8 | I Am a Rock | song | exact | I Am a Rock — Simon & Garfunkel |
-| 8 | Killer Queen (JoJolion) | callback | exact | Killer Queen |
-| 8 | King Nothing | song | exact | King Nothing — Metallica |
-| 8 | Les Feuilles | song | translate | Autumn Leaves (Les Feuilles mortes) |
-| 8 | Love Love Deluxe | callback | add | Love Deluxe + rabu rabu |
-| 8 | Milagroman | album | add | Milagro — Santana (+ man) |
-| 8 | Nut King Call | artist | pun | Nat King Cole |
-| 8 | Ozon Baby | song | pun | Ozone Baby — Led Zeppelin |
-| 8 | Paisley Park | song | exact | Paisley Park — Prince |
-| 8 | Paper Moon King | song | trim add | It's Only a Paper Moon + King |
-| 8 | Schott Key No.1 | song | trim add | Schottkey 7th Path — Aphex Twin |
-| 8 | Schott Key No.2 | song | trim add | Schottkey 7th Path — Aphex Twin |
-| 8 | Soft & Wet | song | styled | Soft and Wet — Prince |
-| 8 | Space Trucking | song | styled | Space Truckin' — Deep Purple |
-| 8 | Speed King | song | exact | Speed King — Deep Purple |
-| 8 | Vitamin C | song | exact | Vitamin C — Can |
-| 8 | Walking Heart | original | — | King family + hearts |
-| 8 | Wonder of U | song | trim pun | The Wonder of You — Elvis Presley |
-| 9 | 200 Balloons | song | exact | 200 Balloons — Prince |
-| 9 | Bags' Groove | album | exact | Bags' Groove — Miles Davis |
-| 9 | Big Mouth Strikes Again | song | styled | Bigmouth Strikes Again — The Smiths |
-| 9 | Cat Size | song | exact | Cat Size — Suzi Quatro |
-| 9 | Eclipse Eight | song | add | Eclipse — Pink Floyd (+ Eight) |
-| 9 | Glory Days | song | exact | Glory Days — Bruce Springsteen |
-| 9 | Heaven's Door (The JOJOLands) | callback | exact | Heaven's Door |
-| 9 | Lyin' Eyes | song | exact | Lyin' Eyes — Eagles |
-| 9 | November Rain | song | exact | November Rain — Guns N' Roses |
-| 9 | Point Blank Seal | song | add | Point Blank — Bruce Springsteen (+ Seal) |
-| 9 | Smooth Operators | song | number | Smooth Operator — Sade |
-| 9 | THE MATTEKUDASAI | song | styled add | Matte Kudasai — King Crimson |
-| 9 | The Hustle | song | exact | The Hustle — Van McCoy |
-| 9 | West End Girl | song | number | West End Girls — Pet Shop Boys |
+
+_The 65 Stands from Parts 7–9 are counted in every statistic above but not listed, to keep this page spoiler-free for anime watchers._

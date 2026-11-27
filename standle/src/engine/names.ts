@@ -1,14 +1,14 @@
 // Stand names the way Araki makes them (see docs/NAMES.md): from Part 4 on,
 // 90% are songs, bands or albums, and a little over half are lifted unchanged.
 // The rest get trimmed to the hook ("Crazy Diamond"), restyled ("C-MOON",
-// "Ball Breaker"), punned ("Jail House Lock"), de-pluralised ("Beach Boy") or
-// given a suffix ("Paper Moon King").
+// "Kraft Work"), punned ("Jail House Lock"), de-pluralised ("Beach Boy") or
+// given a suffix. (Examples are Parts 3-6 only, to stay spoiler-free.)
 import { pickWeighted, type Rng } from "./rng.ts";
 
 export interface BankEntry {
   t: string; // title (or band name)
   a?: string; // artist
-  s?: string; // compound split variant: "Ballbreaker" -> "Ball Breaker"
+  s?: string; // compound split variant: "Superfly" -> "Super Fly"
   p?: string; // pun variant: "Jailhouse Rock" -> "Jailhouse Lock"
 }
 export interface Bank {
@@ -70,12 +70,12 @@ function singular(t: string): string | null {
 function styled(rng: Rng, e: BankEntry, t: string, kind: RefKind): string | null {
   const ws = words(t);
   const options: (string | null)[] = [
-    e.s && e.s !== e.t ? e.s : null, // Ball Breaker
-    ws.length >= 2 && ws.length <= 3 && ws[ws.length - 1].length <= 4 ? [...ws.slice(0, -1), ws[ws.length - 1].toUpperCase()].join(" ") : null, // 20th Century BOY
+    e.s && e.s !== e.t ? e.s : null, // Super Fly
+    ws.length >= 2 && ws.length <= 3 && ws[ws.length - 1].length <= 4 ? [...ws.slice(0, -1), ws[ws.length - 1].toUpperCase()].join(" ") : null, // e.g. "Rock LOBSTER"
     ws.length === 2 && ws[0].length === 1 ? `${ws[0]}-${ws[1]}`.toUpperCase() : ws.length === 1 && t.length <= 8 ? t.toUpperCase() : null, // C-MOON, HIM
     kind !== "song" || /[!?.]$/.test(t) ? null : `${t}!`, // Hey Ya!
-    / and /i.test(t) ? t.replace(/ and /i, " & ") : / & /.test(t) ? t.replace(" & ", " and ") : null, // Soft & Wet
-    /,/.test(t) ? t.replace(/,/g, "") : null, // Fun Fun Fun
+    / and /i.test(t) ? t.replace(/ and /i, " & ") : / & /.test(t) ? t.replace(" & ", " and ") : null, // "Salt and Pepper" <-> "Salt & Pepper"
+    /,/.test(t) ? t.replace(/,/g, "") : null, // "Help, Help" -> "Help Help"
   ];
   const ok = options.filter((o): o is string => Boolean(o));
   return ok.length ? pick(rng, ok) : null;
@@ -101,7 +101,7 @@ function edit(rng: Rng, e: BankEntry, kind: RefKind): string {
     const how = pickWeighted(rng, left.map((x) => x[0]), left.map((x) => x[1]));
     const out = apply(rng, how, e, kind);
     if (out && out !== e.t) return out;
-    // suffixes are deliberate (Paper Moon King), never a fallback
+    // suffixes are deliberate, never a fallback
     left = left.filter(([h]) => h !== how && h !== "add");
   }
   return e.t;

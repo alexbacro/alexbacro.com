@@ -31,7 +31,7 @@ your score never change with it, so share text stays comparable between friends.
 
 145 Stand forms from Parts 3–8 that have official stat wheels (at least 4 of 6 stats known), parsed from the
 `{{Stand Infobox}}` template on [jojowiki.com](https://jojowiki.com) through the MediaWiki API. Multi-form Stands
-(Echoes ACTs, Tusk ACTs, Stone Ocean Star Platinum) count as separate entries.
+(Echoes ACTs, Stone Ocean Star Platinum) count as separate entries.
 Part 9 has no official stat wheels yet. Pipeline: `scripts/fetch_wiki.py` → `parse_infobox.py` → `curate.py` → `build_assets.mjs`.
 
 See **[docs/ANALYSIS.md](docs/ANALYSIS.md)** for why the roll is weighted and how close rolls land to canon.

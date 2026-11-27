@@ -9,13 +9,17 @@ Each Stand gets a hand-checked source and the edits that turn the source into
 the Stand's name, cross-checked against the wiki's `namesake` field.
   sources:    tarot, egypt, band, song, album, artist, callback (evolves an earlier Stand), original
   edits:      exact     identical up to case, punctuation and spacing
-              styled    respaced / recapitalised / punctuated ("Oh! Lonesome Me", "C-MOON", "Ball Breaker")
+              styled    respaced / recapitalised / punctuated ("Kraftwerk" -> "Kraft Work", "Superfly" -> "Super Fly")
               trim      words dropped from the source ("Shine On You Crazy Diamond" -> "Crazy Diamond")
               number    plural <-> singular ("The Beach Boys" -> "Beach Boy")
               pun       sound-alike respelling ("Jailhouse Rock" -> "Jail House Lock")
-              add       word or suffix added ("Paper Moon" + "King", "Tomb of the Boom" + "1 2 3")
-              translate source rendered in another language ("Autumn Leaves" -> "Les Feuilles")
+              add       word or suffix added ("Gold Experience" + "Requiem")
+              translate source rendered in another language
               tarot+    tarot card + a descriptive word ("Hierophant" + "Green")
+
+Spoilers: docs/NAMES.md is public, and Parts 7+ are still airing or not yet animated.
+Every Stand counts toward the statistics, but only Parts 3-SAFE_MAX_PART are ever *named*
+in the output (examples and the full list). The table S below necessarily includes them.
 """
 import collections, json, re, sys
 
@@ -122,6 +126,13 @@ S = {  # name: (part, source, edits, original reference)
 
 
 MUSIC = {"band", "song", "album", "artist"}
+SAFE_MAX_PART = 6  # never name Stands from later Parts in the generated doc (see docstring)
+
+
+def examples(pred, k=5):
+    """Up to k spoiler-safe Stand names (Parts 3-SAFE_MAX_PART) matching pred(part, src, edits)."""
+    names = [n for n, v in sorted(S.items(), key=lambda kv: (kv[1][0], kv[0])) if v[0] <= SAFE_MAX_PART and pred(*v[:3])]
+    return ", ".join(f"*{n}*" for n in names[:k])
 
 
 def main():
@@ -166,25 +177,22 @@ def main():
     tot = collections.Counter(); [tot.update(c) for c in by_part.values()]
     T = sum(tot.values())
     w(f"| **All** | **{tot['music']} ({pct(tot['music'], T)})** | {tot['tarot']} | {tot['egypt']} | {tot['callback']} | {tot['original']} | {T} |\n")
+    n_cb = sum(v[1] == 'callback' for v in post3.values()); n_or = sum(v[1] == 'original' for v in post3.values())
     w(f"After Part 3 the rule is almost absolute: **{post3_music} of {len(post3)} ({pct(post3_music, len(post3))})** Stand names from Part 4 on are music references. "
-      f"The rest are callbacks to earlier Stands ({sum(v[1] == 'callback' for v in post3.values())}, e.g. *Chariot Requiem*, *D4C Love Train*) "
-      f"and a handful of originals ({sum(v[1] == 'original' for v in post3.values())}: *Aqua Necklace*, *Cream Starter*, *Mandom*, *Lazy Write-Down P*, *Dragon's Dream*, and JoJolion's card-suit Stands). "
+      f"The rest are callbacks to earlier Stands ({n_cb}, e.g. {examples(lambda p, src, ed: p >= 4 and src == 'callback', 2)}) "
+      f"and a handful of originals ({n_or}, e.g. {examples(lambda p, src, ed: p >= 4 and src == 'original', 3)}). "
       "Even Part 3 already slips one in: Vanilla Ice's *Cream*.\n")
     w("## What the music references point at\n")
     w("| Source | Stands | Share |\n|---|---|---|")
     for k, lab in (("song", "Song title"), ("band", "Band name"), ("album", "Album title"), ("artist", "Solo artist")):
         w(f"| {lab} | {src_n[k]} | {pct(src_n[k], len(music))} |")
     w(f"\nThe split changes over time. Parts 4–6 lean on **band names** (*Aerosmith*, *Metallica*, *Kiss*, *Whitesnake*); "
-      "Parts 7–9 use **no band names at all**, only song and album titles (*Tusk*, *Civil War*, *November Rain*).\n")
+      "Parts 7–9 use **no band names at all**, only song and album titles.\n")
     w("## How much Araki edits the reference\n")
     w(f"**{untouched} of {len(music)} ({pct(untouched, len(music))})** music names are lifted unchanged. The rest get one or more of these edits:\n")
     w("| Edit | Stands | Examples |\n|---|---|---|")
-    EX = {"styled": "Oh! Lonesome Me, C-MOON, TATOO YOU!, Ball Breaker, Under World",
-          "trim": "Crazy Diamond, Bites the Dust, Heaven's Door, Clash, Gold Experience",
-          "number": "Beach Boy, Spice Girl, Stray Cat, West End Girl, Smooth Operators",
-          "pun": "Jail House Lock, The Lock, The Hand, Little Feet, Nut King Call, Wonder of U",
-          "add": "Paper Moon King, Tomb of the Boom 1 2 3, Eclipse Eight, Point Blank Seal",
-          "translate": "Les Feuilles, Boku no Rhythm wo Kiitekure"}
+    EX = {k: examples(lambda p, src, ed, k=k: src in MUSIC and k in ed.split()) or "— (only in Parts 7+)"
+          for k in ("styled", "trim", "number", "pun", "add", "translate")}
     for k in ("styled", "trim", "number", "pun", "add", "translate"):
         w(f"| {k} | {edits[k]} | {EX[k]} |")
     w("\nThe puns mostly follow Japanese pronunciation: *r* and *l* swap (Rock → Lock), and \"You\" shrinks to \"U\".\n")
@@ -196,13 +204,15 @@ def main():
     w(f"Official English releases (VIZ, Netflix, the games) renamed **{renamed_music} of {len(music)} ({pct(renamed_music, len(music))})** music-named Stands to dodge trademarks, "
       f"against {renamed_other} of {len(S) - len(music)} of the others. A sample:\n")
     w("| Original | Localized |\n|---|---|")
-    for n in ["Crazy Diamond", "Killer Queen", "Gold Experience", "King Crimson", "Sticky Fingers", "Stone Free", "Dirty Deeds Done Dirt Cheap", "Tusk", "Soft & Wet", "Wonder of U"]:
-        if n in eng: w(f"| {n} | {eng[n]} |")
+    for n in ["Crazy Diamond", "Killer Queen", "Gold Experience", "King Crimson", "Sticky Fingers", "Stone Free", "Dirty Deeds Done Dirt Cheap", "Soft & Wet", "The World", "Star Platinum"]:
+        if n in eng and S[n][0] <= SAFE_MAX_PART: w(f"| {n} | {eng[n]} |")
     w("\nStandle uses Araki's names everywhere, and generated names copy his originals, not the localizations.\n")
     w("## The full list\n")
     w("| Part | Stand | Source | Edits | Reference |\n|---|---|---|---|---|")
+    later = sum(v[0] > SAFE_MAX_PART for v in S.values())
     for n, (p, src, ed, ref) in sorted(S.items(), key=lambda kv: (kv[1][0], kv[0])):
-        w(f"| {p} | {n} | {src} | {ed or '—'} | {ref or '—'} |")
+        if p <= SAFE_MAX_PART: w(f"| {p} | {n} | {src} | {ed or '—'} | {ref or '—'} |")
+    w(f"\n_The {later} Stands from Parts {SAFE_MAX_PART + 1}–9 are counted in every statistic above but not listed, to keep this page spoiler-free for anime watchers._")
     open(sys.argv[2], "w").write("\n".join(L) + "\n")
     print("music", len(music), "of", len(S), dict(src_n), dict(edits), "untouched", untouched, "renamed", renamed_music, renamed_other, "no page:", missing)
 
