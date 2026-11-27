@@ -18,8 +18,9 @@ the Stand's name, cross-checked against the wiki's `namesake` field.
               tarot+    tarot card + a descriptive word ("Hierophant" + "Green")
 
 Spoilers: docs/NAMES.md is public, and Parts 7+ are still airing or not yet animated.
-Every Stand counts toward the statistics, but only Parts 3-SAFE_MAX_PART are ever *named*
-in the output (examples and the full list). The table S below necessarily includes them.
+Every Stand counts toward the statistics, but only Parts 3-SAFE_MAX_PART are named in the
+open. Later Stands appear only inside collapsed <details> blocks (GitHub's click-to-reveal).
+The table S below necessarily includes them.
 """
 import collections, json, re, sys
 
@@ -129,10 +130,24 @@ MUSIC = {"band", "song", "album", "artist"}
 SAFE_MAX_PART = 6  # never name Stands from later Parts in the generated doc (see docstring)
 
 
-def examples(pred, k=5):
-    """Up to k spoiler-safe Stand names (Parts 3-SAFE_MAX_PART) matching pred(part, src, edits)."""
-    names = [n for n, v in sorted(S.items(), key=lambda kv: (kv[1][0], kv[0])) if v[0] <= SAFE_MAX_PART and pred(*v[:3])]
+def examples(pred, k=5, spoilers=False):
+    """Up to k Stand names matching pred(part, src, edits): Parts 3-SAFE_MAX_PART, or later Parts if spoilers."""
+    ok = (lambda p: p > SAFE_MAX_PART) if spoilers else (lambda p: p <= SAFE_MAX_PART)
+    names = [n for n, v in sorted(S.items(), key=lambda kv: (kv[1][0], kv[0])) if ok(v[0]) and pred(*v[:3])]
     return ", ".join(f"*{n}*" for n in names[:k])
+
+
+SPOILER = f"⚠️ Spoilers (Part {SAFE_MAX_PART + 1}+)"
+
+
+def spoiler_block(title, lines):
+    """Collapsed click-to-reveal block. The blank line after </summary> lets markdown render inside."""
+    return [f"<details>\n<summary>{SPOILER}: {title}</summary>\n", *lines, "\n</details>\n"]
+
+
+def spoiler_inline(text):
+    """One-line collapsed block, usable inside a table cell."""
+    return f"<details><summary>{SPOILER}</summary>{text}</details>" if text else ""
 
 
 def main():
@@ -182,19 +197,23 @@ def main():
       f"The rest are callbacks to earlier Stands ({n_cb}, e.g. {examples(lambda p, src, ed: p >= 4 and src == 'callback', 2)}) "
       f"and a handful of originals ({n_or}, e.g. {examples(lambda p, src, ed: p >= 4 and src == 'original', 3)}). "
       "Even Part 3 already slips one in: Vanilla Ice's *Cream*.\n")
+    L.extend(spoiler_block("later callbacks and originals", [
+        f"- Callbacks: {examples(lambda p, src, ed: src == 'callback', 20, spoilers=True)}",
+        f"- Originals: {examples(lambda p, src, ed: src == 'original', 20, spoilers=True)}"]))
     w("## What the music references point at\n")
     w("| Source | Stands | Share |\n|---|---|---|")
     for k, lab in (("song", "Song title"), ("band", "Band name"), ("album", "Album title"), ("artist", "Solo artist")):
         w(f"| {lab} | {src_n[k]} | {pct(src_n[k], len(music))} |")
     w(f"\nThe split changes over time. Parts 4–6 lean on **band names** (*Aerosmith*, *Metallica*, *Kiss*, *Whitesnake*); "
       "Parts 7–9 use **no band names at all**, only song and album titles.\n")
+    L.extend(spoiler_block("examples from Parts 7–9", [examples(lambda p, src, ed: src in MUSIC, 8, spoilers=True)]))
     w("## How much Araki edits the reference\n")
     w(f"**{untouched} of {len(music)} ({pct(untouched, len(music))})** music names are lifted unchanged. The rest get one or more of these edits:\n")
-    w("| Edit | Stands | Examples |\n|---|---|---|")
-    EX = {k: examples(lambda p, src, ed, k=k: src in MUSIC and k in ed.split()) or "— (only in Parts 7+)"
-          for k in ("styled", "trim", "number", "pun", "add", "translate")}
+    w("| Edit | Stands | Examples | Later Parts |\n|---|---|---|---|")
     for k in ("styled", "trim", "number", "pun", "add", "translate"):
-        w(f"| {k} | {edits[k]} | {EX[k]} |")
+        safe = examples(lambda p, src, ed, k=k: src in MUSIC and k in ed.split()) or "— (only in later Parts)"
+        later = examples(lambda p, src, ed, k=k: src in MUSIC and k in ed.split(), 4, spoilers=True)
+        w(f"| {k} | {edits[k]} | {safe} | {spoiler_inline(later)} |")
     w("\nThe puns mostly follow Japanese pronunciation: *r* and *l* swap (Rock → Lock), and \"You\" shrinks to \"U\".\n")
     w("| Words in the name | Stands |\n|---|---|")
     for k in sorted(words): w(f"| {k}{'+' if k == 5 else ''} | {words[k]} |")
@@ -206,13 +225,20 @@ def main():
     w("| Original | Localized |\n|---|---|")
     for n in ["Crazy Diamond", "Killer Queen", "Gold Experience", "King Crimson", "Sticky Fingers", "Stone Free", "Dirty Deeds Done Dirt Cheap", "Soft & Wet", "The World", "Star Platinum"]:
         if n in eng and S[n][0] <= SAFE_MAX_PART: w(f"| {n} | {eng[n]} |")
+    later_loc = [f"| {n} | {eng[n]} |" for n, v in sorted(S.items(), key=lambda kv: (kv[1][0], kv[0]))
+                 if v[0] > SAFE_MAX_PART and n in eng][:8]
+    if later_loc: w(""); L.extend(spoiler_block("localizations from later Parts", ["| Original | Localized |", "|---|---|", *later_loc]))
     w("\nStandle uses Araki's names everywhere, and generated names copy his originals, not the localizations.\n")
     w("## The full list\n")
     w("| Part | Stand | Source | Edits | Reference |\n|---|---|---|---|---|")
     later = sum(v[0] > SAFE_MAX_PART for v in S.values())
     for n, (p, src, ed, ref) in sorted(S.items(), key=lambda kv: (kv[1][0], kv[0])):
         if p <= SAFE_MAX_PART: w(f"| {p} | {n} | {src} | {ed or '—'} | {ref or '—'} |")
-    w(f"\n_The {later} Stands from Parts {SAFE_MAX_PART + 1}–9 are counted in every statistic above but not listed, to keep this page spoiler-free for anime watchers._")
+    w("")
+    L.extend(spoiler_block(f"the {later} Stands from Parts {SAFE_MAX_PART + 1}–9", [
+        "| Part | Stand | Source | Edits | Reference |", "|---|---|---|---|---|",
+        *[f"| {p} | {n} | {src} | {ed or '—'} | {ref or '—'} |"
+          for n, (p, src, ed, ref) in sorted(S.items(), key=lambda kv: (kv[1][0], kv[0])) if p > SAFE_MAX_PART]]))
     open(sys.argv[2], "w").write("\n".join(L) + "\n")
     print("music", len(music), "of", len(S), dict(src_n), dict(edits), "untouched", untouched, "renamed", renamed_music, renamed_other, "no page:", missing)
 

@@ -51,7 +51,7 @@ function study(label: string, dist: Distribution, pool: CanonStand[]): Report {
     le2: sum((d) => d <= 2),
     ge5: sum((d) => d >= 5),
     never: pool.filter((s) => !wins.get(s.name)).map((s) => s.name),
-    top: [...wins].sort((a, b) => b[1] - a[1]).filter(([n]) => isSafe(n)).slice(0, 3),
+    top: [...wins].sort((a, b) => b[1] - a[1]),
     effective: Math.exp(entropy),
     hist,
   };
@@ -70,7 +70,8 @@ const out: string[] = [];
 const log = (s = "") => { out.push(s); console.log(s); };
 
 // Spoiler safety: this doc is public, and Parts 7+ are still airing (or not animated yet).
-// Only Stands from Parts 3–6 are ever named; later ones are counted but not named.
+// Only Stands from Parts 3–6 are named in the open. Later ones go inside collapsed
+// <details> blocks (GitHub's click-to-reveal), via spoilerBlock().
 const SAFE_MAX_PART = 6;
 const PART_OF = new Map(STANDS.map((s) => [s.name, s.part]));
 const isSafe = (name: string) => (PART_OF.get(name) ?? 99) <= SAFE_MAX_PART;
@@ -78,8 +79,15 @@ const safeList = (names: string[], sep = ", ") => {
   const shown = names.filter(isSafe);
   const hidden = names.length - shown.length;
   if (!hidden) return shown.join(sep);
-  const rest = `${hidden} from Part ${SAFE_MAX_PART + 1}+ (not named, to avoid spoilers)`;
+  const rest = `${hidden} from Part ${SAFE_MAX_PART + 1}+ (see the spoiler block below)`;
   return shown.length ? `${shown.join(sep)}, plus ${rest}` : rest;
+};
+// Collapsed click-to-reveal section. The blank line after </summary> lets markdown render inside.
+const spoilerBlock = (title: string, lines: string[]) => {
+  log(`<details>\n<summary>⚠️ Spoilers (Part ${SAFE_MAX_PART + 1}+): ${title}</summary>\n`);
+  lines.forEach((l) => log(l));
+  log("\n</details>");
+  log();
 };
 
 log("# Standle data & balance analysis");
@@ -109,6 +117,7 @@ const twinText = twins
   .join("; ");
 log(`Distinct stat lines: **${distinct}** out of ${STANDS.length}. Exact twins include ${twinText}.`);
 log();
+spoilerBlock("every exact twin", twins.map(([line, ns]) => `- ${line}: ${ns.join(" = ")}`));
 log("### Canon grade frequencies per stat");
 log();
 log("| Stat | A | B | C | D | E | None | ∞ | ? |");
@@ -140,8 +149,11 @@ log(`Shipped config, steps histogram: ${[...shipped.hist].filter(([, p]) => p >=
 log();
 log(`Stands that can never be the closest match: uniform/canon A–E rolls lock out **${reports[0].never.length}** Stands (${safeList(reports[0].never)}), all of which have a None/∞ stat. The 2% bizarre-grade chance brings that to **${shipped.never.length}** for the shipped config.`);
 log();
-log(`Most frequent reveals from Parts 3–6 (shipped): ${shipped.top.map(([n, p]) => `${n} (${pct(p)})`).join(", ")}.`);
+if (reports[0].never.some((n) => !isSafe(n))) spoilerBlock("the full lockout list", [reports[0].never.join(", ")]);
+log(`Most frequent reveals from Parts 3–6 (shipped): ${shipped.top.filter(([n]) => isSafe(n)).slice(0, 3).map(([n, p]) => `${n} (${pct(p)})`).join(", ")}.`);
 log();
+spoilerBlock("most frequent reveals, all Parts", ["| Stand | Part | Reveal chance |", "|---|---|---|",
+  ...shipped.top.slice(0, 10).map(([n, p]) => `| ${n} | ${PART_OF.get(n)} | ${pct(p)} |`)]);
 log(`**Bottom line:** with every Part allowed, ${pct(shipped.le2)} of days are within two grade steps of a real Stand, and ${pct(shipped.exact)} (about one day in ${Math.round(1 / shipped.exact)}) are an exact canon stat line. Canon weighting roughly doubles the share of close matches compared with uniform rolls, and it doesn't cost variety: reveals spread over ~${shipped.effective.toFixed(0)} effective Stands.`);
 log();
 log("## Spoiler filter impact (shipped config)");

@@ -29,4 +29,4 @@ The [dev log](standle/DEVLOG.md) explains how it was built and the problems alon
 
 ## Spoilers
 
-The READMEs, dev log, and docs only name Stands from Parts 3–6, so they're safe for anime watchers. The generators (`standle/scripts/analyze.ts`, `names_analysis.py`) enforce this with `SAFE_MAX_PART`. The game's data files (`standle/src/data/`, `standle/data/`) and the naming table in `standle/scripts/names_analysis.py` necessarily list every Stand. Avoid opening those if you're watching Part 7+ as it airs.
+The READMEs, dev log, and docs are safe for anime watchers. Only Stands from Parts 3–6 are named in the open. Everything from Part 7 on sits inside collapsed **⚠️ Spoilers** sections that stay hidden until you click them. The generators (`standle/scripts/analyze.ts`, `names_analysis.py`) enforce this with `SAFE_MAX_PART`. The game's data files (`standle/src/data/`, `standle/data/`) and the naming table in `standle/scripts/names_analysis.py` necessarily list every Stand. Avoid opening those if you're watching Part 7+ as it airs.
