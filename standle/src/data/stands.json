@@ -1,0 +1,3644 @@
+[
+ {
+  "id": "20th-century-boy",
+  "name": "20th Century BOY",
+  "jp": "トウェンティースセンチュリーボーイ",
+  "user": "Magent Magent",
+  "part": 7,
+  "stats": [
+   "None",
+   "C",
+   "None",
+   "A",
+   "D",
+   "C"
+  ],
+  "img": "stands/20th-century-boy.webp",
+  "cutout": true,
+  "page": "20th Century BOY",
+  "anime": [],
+  "wiki": "https://jojowiki.com/20th_Century_BOY"
+ },
+ {
+  "id": "achtung-baby",
+  "name": "Achtung Baby",
+  "jp": "アクトン・ベイビー",
+  "user": "Shizuka Joestar",
+  "part": 4,
+  "stats": [
+   "E",
+   "E",
+   "None",
+   "A",
+   "E",
+   "A"
+  ],
+  "img": "stands/achtung-baby.webp",
+  "cutout": true,
+  "page": "Achtung Baby",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 13
+   }
+  ],
+  "wiki": "https://jojowiki.com/Achtung_Baby"
+ },
+ {
+  "id": "aerosmith",
+  "name": "Aerosmith",
+  "jp": "エアロスミス",
+  "user": "Narancia Ghirga",
+  "part": 5,
+  "stats": [
+   "B",
+   "B",
+   "B",
+   "C",
+   "E",
+   "C"
+  ],
+  "img": "stands/aerosmith.webp",
+  "cutout": false,
+  "page": "Aerosmith",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 9
+   }
+  ],
+  "wiki": "https://jojowiki.com/Aerosmith"
+ },
+ {
+  "id": "anubis",
+  "name": "Anubis",
+  "jp": "アヌビス神",
+  "user": "Caravan Serai",
+  "part": 3,
+  "stats": [
+   "B",
+   "B",
+   "E",
+   "A",
+   "E",
+   "C"
+  ],
+  "img": "stands/anubis.webp",
+  "cutout": true,
+  "page": "Anubis",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 28
+   }
+  ],
+  "wiki": "https://jojowiki.com/Anubis"
+ },
+ {
+  "id": "aqua-necklace",
+  "name": "Aqua Necklace",
+  "jp": "アクア・ネックレス",
+  "user": "Anjuro \"Angelo\" Katagiri",
+  "part": 4,
+  "stats": [
+   "C",
+   "C",
+   "A",
+   "A",
+   "C",
+   "E"
+  ],
+  "img": "stands/aqua-necklace.webp",
+  "cutout": true,
+  "page": "Aqua Necklace",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 1
+   }
+  ],
+  "wiki": "https://jojowiki.com/Aqua_Necklace"
+ },
+ {
+  "id": "atom-heart-father",
+  "name": "Atom Heart Father",
+  "jp": "アトム・ハート・ファーザー",
+  "user": "Yoshihiro Kira",
+  "part": 4,
+  "stats": [
+   "E",
+   "E",
+   "None",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/atom-heart-father.webp",
+  "cutout": true,
+  "page": "Atom Heart Father",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 25
+   }
+  ],
+  "wiki": "https://jojowiki.com/Atom_Heart_Father"
+ },
+ {
+  "id": "atum",
+  "name": "Atum",
+  "jp": "アトゥム神",
+  "user": "Telence T. D'Arby",
+  "part": 3,
+  "stats": [
+   "D",
+   "C",
+   "D",
+   "B",
+   "D",
+   "D"
+  ],
+  "img": "stands/atum.webp",
+  "cutout": true,
+  "page": "Atum",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 40
+   }
+  ],
+  "wiki": "https://jojowiki.com/Atum"
+ },
+ {
+  "id": "baby-face",
+  "name": "Baby Face",
+  "jp": "ベイビィ・フェイス",
+  "user": "Melone",
+  "part": 5,
+  "stats": [
+   "A",
+   "B",
+   "A",
+   "A",
+   "C",
+   "C"
+  ],
+  "img": "stands/baby-face.webp",
+  "cutout": true,
+  "page": "Baby Face",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 17
+   }
+  ],
+  "wiki": "https://jojowiki.com/Baby_Face"
+ },
+ {
+  "id": "bad-company",
+  "name": "Bad Company",
+  "jp": "バッド・カンパニー",
+  "user": "Keicho Nijimura",
+  "part": 4,
+  "stats": [
+   "B",
+   "B",
+   "C",
+   "B",
+   "C",
+   "C"
+  ],
+  "img": "stands/bad-company.webp",
+  "cutout": true,
+  "page": "Bad Company",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 4
+   }
+  ],
+  "wiki": "https://jojowiki.com/Bad_Company"
+ },
+ {
+  "id": "ball-breaker",
+  "name": "Ball Breaker",
+  "jp": "ボール・ブレイカー",
+  "user": "Gyro Zeppeli",
+  "part": 7,
+  "stats": [
+   "A",
+   "A",
+   "D",
+   "B",
+   "C",
+   "B"
+  ],
+  "img": "stands/ball-breaker.webp",
+  "cutout": true,
+  "page": "Ball Breaker",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Ball_Breaker"
+ },
+ {
+  "id": "bastet",
+  "name": "Bastet",
+  "jp": "バステト女神",
+  "user": "Mariah",
+  "part": 3,
+  "stats": [
+   "E",
+   "E",
+   "B",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/bastet.webp",
+  "cutout": true,
+  "page": "Bastet",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 30
+   }
+  ],
+  "wiki": "https://jojowiki.com/Bastet"
+ },
+ {
+  "id": "beach-boy",
+  "name": "Beach Boy",
+  "jp": "ビーチ・ボーイ",
+  "user": "Pesci",
+  "part": 5,
+  "stats": [
+   "C",
+   "B",
+   "B",
+   "C",
+   "C",
+   "A"
+  ],
+  "img": "stands/beach-boy.webp",
+  "cutout": true,
+  "page": "Beach Boy",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 14
+   }
+  ],
+  "wiki": "https://jojowiki.com/Beach_Boy"
+ },
+ {
+  "id": "black-sabbath",
+  "name": "Black Sabbath",
+  "jp": "ブラック・サバス",
+  "user": "Polpo",
+  "part": 5,
+  "stats": [
+   "E",
+   "A",
+   "A",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/black-sabbath.webp",
+  "cutout": true,
+  "page": "Black Sabbath",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 3
+   }
+  ],
+  "wiki": "https://jojowiki.com/Black_Sabbath"
+ },
+ {
+  "id": "bohemian-rhapsody",
+  "name": "Bohemian Rhapsody",
+  "jp": "ボヘミアン・ラプソディー",
+  "user": "Ungalo",
+  "part": 6,
+  "stats": [
+   "None",
+   "None",
+   "∞",
+   "A",
+   "None",
+   "None"
+  ],
+  "img": "stands/bohemian-rhapsody.webp",
+  "cutout": true,
+  "page": "Bohemian Rhapsody",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 25
+   }
+  ],
+  "wiki": "https://jojowiki.com/Bohemian_Rhapsody"
+ },
+ {
+  "id": "boku-no-rhythm-wo-kiitekure",
+  "name": "Boku no Rhythm wo Kiitekure",
+  "jp": "ボクのリズムを聴いてくれ",
+  "user": "Oyecomova",
+  "part": 7,
+  "stats": [
+   "B",
+   "C",
+   "C",
+   "B",
+   "E",
+   "C"
+  ],
+  "img": "stands/boku-no-rhythm-wo-kiitekure.webp",
+  "cutout": true,
+  "page": "Boku no Rhythm wo Kiitekure",
+  "anime": [
+   {
+    "series": "SBR",
+    "ep": 5
+   }
+  ],
+  "wiki": "https://jojowiki.com/Boku_no_Rhythm_wo_Kiitekure"
+ },
+ {
+  "id": "born-this-way",
+  "name": "Born This Way",
+  "jp": "ボーン・ディス・ウェイ",
+  "user": "Kei Nijimura",
+  "part": 8,
+  "stats": [
+   "C",
+   "B",
+   "A",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/born-this-way.webp",
+  "cutout": true,
+  "page": "Born This Way",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Born_This_Way"
+ },
+ {
+  "id": "boy-ii-man",
+  "name": "Boy II Man",
+  "jp": "ボーイ・ツー・マン",
+  "user": "Ken Oyanagi",
+  "part": 4,
+  "stats": [
+   "C",
+   "B",
+   "C",
+   "A",
+   "C",
+   "C"
+  ],
+  "img": "stands/boy-ii-man.webp",
+  "cutout": true,
+  "page": "Boy II Man",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 26
+   }
+  ],
+  "wiki": "https://jojowiki.com/Boy_II_Man"
+ },
+ {
+  "id": "burning-down-the-house",
+  "name": "Burning Down the House",
+  "jp": "バーニング・ダウン・ザ・ハウス",
+  "user": "Emporio Alnino",
+  "part": 6,
+  "stats": [
+   "None",
+   "None",
+   "None",
+   "None",
+   "None",
+   "None"
+  ],
+  "img": "stands/burning-down-the-house.webp",
+  "cutout": true,
+  "page": "Burning Down the House",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 10
+   }
+  ],
+  "wiki": "https://jojowiki.com/Burning_Down_the_House"
+ },
+ {
+  "id": "california-king-bed",
+  "name": "California King Bed",
+  "jp": "カリフォルニア・キング・ベッドちゃん",
+  "user": "Daiya Higashikata",
+  "part": 8,
+  "stats": [
+   "None",
+   "None",
+   "E",
+   "B",
+   "E",
+   "E"
+  ],
+  "img": "stands/california-king-bed.webp",
+  "cutout": true,
+  "page": "California King Bed",
+  "anime": [],
+  "wiki": "https://jojowiki.com/California_King_Bed"
+ },
+ {
+  "id": "catch-the-rainbow",
+  "name": "Catch the Rainbow",
+  "jp": "キャッチ・ザ・レインボー",
+  "user": "Blackmore",
+  "part": 7,
+  "stats": [
+   "C",
+   "C",
+   "B",
+   "B",
+   "D",
+   "D"
+  ],
+  "img": "stands/catch-the-rainbow.webp",
+  "cutout": true,
+  "page": "Catch the Rainbow",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Catch_the_Rainbow"
+ },
+ {
+  "id": "chariot-requiem",
+  "name": "Chariot Requiem",
+  "jp": "チャリオッツ・レクイエム",
+  "user": "Jean Pierre Polnareff",
+  "part": 5,
+  "stats": [
+   "E",
+   "E",
+   "A",
+   "A",
+   "E",
+   "A"
+  ],
+  "img": "stands/chariot-requiem.webp",
+  "cutout": true,
+  "page": "Chariot Requiem",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 33
+   }
+  ],
+  "wiki": "https://jojowiki.com/Chariot_Requiem"
+ },
+ {
+  "id": "cheap-trick",
+  "name": "Cheap Trick",
+  "jp": "チープ・トリック",
+  "user": "Masazo Kinoto",
+  "part": 4,
+  "stats": [
+   "E",
+   "E",
+   "E",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/cheap-trick.webp",
+  "cutout": true,
+  "page": "Cheap Trick",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 33
+   }
+  ],
+  "wiki": "https://jojowiki.com/Cheap_Trick"
+ },
+ {
+  "id": "chocolate-disco",
+  "name": "Chocolate Disco",
+  "jp": "チョコレート・ディスコ",
+  "user": "D-I-S-C-O",
+  "part": 7,
+  "stats": [
+   "None",
+   "C",
+   "C",
+   "B",
+   "A",
+   "D"
+  ],
+  "img": "stands/chocolate-disco.webp",
+  "cutout": true,
+  "page": "Chocolate Disco",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Chocolate_Disco"
+ },
+ {
+  "id": "cinderella",
+  "name": "Cinderella",
+  "jp": "シンデレラ",
+  "user": "Aya Tsuji",
+  "part": 4,
+  "stats": [
+   "D",
+   "C",
+   "C",
+   "C",
+   "A",
+   "C"
+  ],
+  "img": "stands/cinderella.webp",
+  "cutout": true,
+  "page": "Cinderella",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 20
+   }
+  ],
+  "wiki": "https://jojowiki.com/Cinderella"
+ },
+ {
+  "id": "civil-war",
+  "name": "Civil War",
+  "jp": "シビル・ウォー",
+  "user": "Axl RO",
+  "part": 7,
+  "stats": [
+   "None",
+   "C",
+   "C",
+   "B",
+   "C",
+   "None"
+  ],
+  "img": "stands/civil-war.webp",
+  "cutout": true,
+  "page": "Civil War",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Civil_War"
+ },
+ {
+  "id": "clash",
+  "name": "Clash",
+  "jp": "クラッシュ",
+  "user": "Squalo",
+  "part": 5,
+  "stats": [
+   "D",
+   "A",
+   "B",
+   "A",
+   "A",
+   "C"
+  ],
+  "img": "stands/clash.webp",
+  "cutout": true,
+  "page": "Clash",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 22
+   }
+  ],
+  "wiki": "https://jojowiki.com/Clash"
+ },
+ {
+  "id": "crazy-diamond",
+  "name": "Crazy Diamond",
+  "jp": "クレイジー・ダイヤモンド",
+  "user": "Josuke Higashikata",
+  "part": 4,
+  "stats": [
+   "A",
+   "A",
+   "D",
+   "B",
+   "B",
+   "C"
+  ],
+  "img": "stands/crazy-diamond.webp",
+  "cutout": true,
+  "page": "Crazy Diamond",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 1
+   }
+  ],
+  "wiki": "https://jojowiki.com/Crazy_Diamond"
+ },
+ {
+  "id": "cream",
+  "name": "Cream",
+  "jp": "クリーム",
+  "user": "Vanilla Ice",
+  "part": 3,
+  "stats": [
+   "B",
+   "B",
+   "D",
+   "C",
+   "C",
+   "D"
+  ],
+  "img": "stands/cream.webp",
+  "cutout": true,
+  "page": "Cream",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 42
+   }
+  ],
+  "wiki": "https://jojowiki.com/Cream"
+ },
+ {
+  "id": "cream-starter",
+  "name": "Cream Starter",
+  "jp": "クリーム・スターター",
+  "user": "Hot Pants",
+  "part": 7,
+  "stats": [
+   "D",
+   "C",
+   "C",
+   "A",
+   "E",
+   "B"
+  ],
+  "img": "stands/cream-starter.webp",
+  "cutout": true,
+  "page": "Cream Starter",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Cream_Starter"
+ },
+ {
+  "id": "dark-blue-moon",
+  "name": "Dark Blue Moon",
+  "jp": "ダークブルームーン",
+  "user": "Imposter Captain Tennille",
+  "part": 3,
+  "stats": [
+   "C",
+   "C",
+   "C",
+   "B",
+   "C",
+   "D"
+  ],
+  "img": "stands/dark-blue-moon.webp",
+  "cutout": true,
+  "page": "Dark Blue Moon",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 6
+   }
+  ],
+  "wiki": "https://jojowiki.com/Dark_Blue_Moon"
+ },
+ {
+  "id": "death-thirteen",
+  "name": "Death Thirteen",
+  "jp": "デスサーティーン",
+  "user": "Mannish Boy",
+  "part": 3,
+  "stats": [
+   "C",
+   "C",
+   "E",
+   "B",
+   "D",
+   "B"
+  ],
+  "img": "stands/death-thirteen.webp",
+  "cutout": true,
+  "page": "Death Thirteen",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 19
+   }
+  ],
+  "wiki": "https://jojowiki.com/Death_Thirteen"
+ },
+ {
+  "id": "dirty-deeds-done-dirt-cheap",
+  "name": "Dirty Deeds Done Dirt Cheap",
+  "jp": "いともたやすく行われるえげつない行為",
+  "user": "Funny Valentine",
+  "part": 7,
+  "stats": [
+   "A",
+   "A",
+   "C",
+   "A",
+   "A",
+   "A"
+  ],
+  "img": "stands/dirty-deeds-done-dirt-cheap.webp",
+  "cutout": true,
+  "page": "Dirty Deeds Done Dirt Cheap",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Dirty_Deeds_Done_Dirt_Cheap"
+ },
+ {
+  "id": "diver-down",
+  "name": "Diver Down",
+  "jp": "ダイバー・ダウン",
+  "user": "Narciso Anasui",
+  "part": 6,
+  "stats": [
+   "A",
+   "A",
+   "E",
+   "C",
+   "B",
+   "B"
+  ],
+  "img": "stands/diver-down.webp",
+  "cutout": true,
+  "page": "Diver Down",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 15
+   }
+  ],
+  "wiki": "https://jojowiki.com/Diver_Down"
+ },
+ {
+  "id": "dragon-s-dream",
+  "name": "Dragon's Dream",
+  "jp": "ドラゴンズ・ドリーム",
+  "user": "Kenzou",
+  "part": 6,
+  "stats": [
+   "None",
+   "None",
+   "None",
+   "A",
+   "None",
+   "None"
+  ],
+  "img": "stands/dragon-s-dream.webp",
+  "cutout": true,
+  "page": "Dragon's Dream",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 17
+   }
+  ],
+  "wiki": "https://jojowiki.com/Dragon's_Dream"
+ },
+ {
+  "id": "earth-wind-and-fire",
+  "name": "Earth Wind and Fire",
+  "jp": "アース・ウィンド・アンド・ファイヤー",
+  "user": "Mikitaka Hazekura",
+  "part": 4,
+  "stats": [
+   "C",
+   "C",
+   "None",
+   "A",
+   "C",
+   "C"
+  ],
+  "img": "stands/earth-wind-and-fire.webp",
+  "cutout": true,
+  "page": "Earth Wind and Fire",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 27
+   }
+  ],
+  "wiki": "https://jojowiki.com/Earth_Wind_and_Fire"
+ },
+ {
+  "id": "ebony-devil",
+  "name": "Ebony Devil",
+  "jp": "エボニーデビル",
+  "user": "Devo the Cursed",
+  "part": 3,
+  "stats": [
+   "D",
+   "D",
+   "A",
+   "B",
+   "D",
+   "B"
+  ],
+  "img": "stands/ebony-devil.webp",
+  "cutout": true,
+  "page": "Ebony Devil",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 7
+   }
+  ],
+  "wiki": "https://jojowiki.com/Ebony_Devil"
+ },
+ {
+  "id": "echoes-act1",
+  "name": "Echoes ACT1",
+  "jp": "エコーズ ACT1",
+  "user": "Koichi Hirose",
+  "part": 4,
+  "stats": [
+   "E",
+   "E",
+   "B",
+   "B",
+   "C",
+   "A"
+  ],
+  "img": "stands/echoes-act1.webp",
+  "cutout": true,
+  "page": "Echoes",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 4,
+    "note": "Egg"
+   },
+   {
+    "series": "DU",
+    "ep": 6,
+    "note": "ACT1"
+   },
+   {
+    "series": "DU",
+    "ep": 9,
+    "note": "ACT2"
+   },
+   {
+    "series": "DU",
+    "ep": 23,
+    "note": "ACT3"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Echoes"
+ },
+ {
+  "id": "echoes-act2",
+  "name": "Echoes ACT2",
+  "jp": "エコーズ ACT2",
+  "user": "Koichi Hirose",
+  "part": 4,
+  "stats": [
+   "C",
+   "D",
+   "B",
+   "B",
+   "C",
+   "A"
+  ],
+  "img": "stands/echoes-act2.webp",
+  "cutout": true,
+  "page": "Echoes",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 4,
+    "note": "Egg"
+   },
+   {
+    "series": "DU",
+    "ep": 6,
+    "note": "ACT1"
+   },
+   {
+    "series": "DU",
+    "ep": 9,
+    "note": "ACT2"
+   },
+   {
+    "series": "DU",
+    "ep": 23,
+    "note": "ACT3"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Echoes"
+ },
+ {
+  "id": "echoes-act3",
+  "name": "Echoes ACT3",
+  "jp": "エコーズ ACT3",
+  "user": "Koichi Hirose",
+  "part": 4,
+  "stats": [
+   "B",
+   "B",
+   "C",
+   "B",
+   "C",
+   "A"
+  ],
+  "img": "stands/echoes-act3.webp",
+  "cutout": true,
+  "page": "Echoes",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 4,
+    "note": "Egg"
+   },
+   {
+    "series": "DU",
+    "ep": 6,
+    "note": "ACT1"
+   },
+   {
+    "series": "DU",
+    "ep": 9,
+    "note": "ACT2"
+   },
+   {
+    "series": "DU",
+    "ep": 23,
+    "note": "ACT3"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Echoes"
+ },
+ {
+  "id": "echoes-act3-part-5",
+  "name": "Echoes ACT3 (Part 5)",
+  "jp": "エコーズ ACT3",
+  "user": "Koichi Hirose",
+  "part": 5,
+  "stats": [
+   "A",
+   "C",
+   "D",
+   "C",
+   "C",
+   "B"
+  ],
+  "img": "stands/echoes-act3-part-5.webp",
+  "cutout": true,
+  "page": "Echoes",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 4,
+    "note": "Egg"
+   },
+   {
+    "series": "DU",
+    "ep": 6,
+    "note": "ACT1"
+   },
+   {
+    "series": "DU",
+    "ep": 9,
+    "note": "ACT2"
+   },
+   {
+    "series": "DU",
+    "ep": 23,
+    "note": "ACT3"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Echoes"
+ },
+ {
+  "id": "emperor",
+  "name": "Emperor",
+  "jp": "エンペラー",
+  "user": "Hol Horse",
+  "part": 3,
+  "stats": [
+   "B",
+   "B",
+   "B",
+   "C",
+   "E",
+   "E"
+  ],
+  "img": "stands/emperor.webp",
+  "cutout": true,
+  "page": "Emperor",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 10
+   }
+  ],
+  "wiki": "https://jojowiki.com/Emperor"
+ },
+ {
+  "id": "d4c-love-train",
+  "name": "D4C Love Train",
+  "jp": "ディー・フォー・シー-ラブトレイン-",
+  "user": "Funny Valentine",
+  "part": 7,
+  "stats": [
+   "A",
+   "A",
+   "C",
+   "A",
+   "A",
+   "C"
+  ],
+  "img": "stands/d4c-love-train.webp",
+  "cutout": false,
+  "page": "D4C Love Train",
+  "anime": [],
+  "wiki": "https://jojowiki.com/D4C_Love_Train"
+ },
+ {
+  "id": "empress",
+  "name": "Empress",
+  "jp": "エンプレス",
+  "user": "Nena",
+  "part": 3,
+  "stats": [
+   "C",
+   "E",
+   "A",
+   "A",
+   "D",
+   "D"
+  ],
+  "img": "stands/empress.webp",
+  "cutout": true,
+  "page": "Empress",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 12
+   }
+  ],
+  "wiki": "https://jojowiki.com/Empress"
+ },
+ {
+  "id": "enigma",
+  "name": "Enigma",
+  "jp": "エニグマ",
+  "user": "Terunosuke Miyamoto",
+  "part": 4,
+  "stats": [
+   "E",
+   "E",
+   "C",
+   "A",
+   "C",
+   "C"
+  ],
+  "img": "stands/enigma.webp",
+  "cutout": true,
+  "page": "Enigma",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 32
+   }
+  ],
+  "wiki": "https://jojowiki.com/Enigma"
+ },
+ {
+  "id": "foo-fighters",
+  "name": "Foo Fighters",
+  "jp": "フー・ファイターズ",
+  "user": "Whitesnake's Unknown Victim",
+  "part": 6,
+  "stats": [
+   "B",
+   "A",
+   "C",
+   "A",
+   "C",
+   "B"
+  ],
+  "img": "stands/foo-fighters.webp",
+  "cutout": true,
+  "page": "Foo Fighters (Stand)",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 7
+   },
+   {
+    "series": "SO",
+    "ep": 8,
+    "note": "Full"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Foo_Fighters_(Stand)"
+ },
+ {
+  "id": "fun-fun-fun",
+  "name": "Fun Fun Fun",
+  "jp": "ファン・ファン・ファン",
+  "user": "Ojiro Sasame",
+  "part": 8,
+  "stats": [
+   "E",
+   "C",
+   "D",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/fun-fun-fun.webp",
+  "cutout": true,
+  "page": "Fun Fun Fun",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Fun_Fun_Fun"
+ },
+ {
+  "id": "geb",
+  "name": "Geb",
+  "jp": "ゲブ神",
+  "user": "N'Doul",
+  "part": 3,
+  "stats": [
+   "C",
+   "B",
+   "A",
+   "B",
+   "D",
+   "D"
+  ],
+  "img": "stands/geb.webp",
+  "cutout": true,
+  "page": "Geb",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 24,
+    "note": "Glimpse"
+   },
+   {
+    "series": "SC",
+    "ep": 25
+   }
+  ],
+  "wiki": "https://jojowiki.com/Geb"
+ },
+ {
+  "id": "gold-experience",
+  "name": "Gold Experience",
+  "jp": "ゴールド・エクスペリエンス",
+  "user": "Giorno Giovanna",
+  "part": 5,
+  "stats": [
+   "C",
+   "A",
+   "C",
+   "D",
+   "C",
+   "A"
+  ],
+  "img": "stands/gold-experience.webp",
+  "cutout": true,
+  "page": "Gold Experience",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 1
+   }
+  ],
+  "wiki": "https://jojowiki.com/Gold_Experience"
+ },
+ {
+  "id": "gold-experience-original",
+  "name": "Gold Experience (Original)",
+  "jp": "ゴールド・エクスペリエンス",
+  "user": "Giorno Giovanna",
+  "part": 5,
+  "stats": [
+   "C",
+   "A",
+   "E",
+   "D",
+   "C",
+   "A"
+  ],
+  "img": "stands/gold-experience-original.webp",
+  "cutout": true,
+  "page": "Gold Experience",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 1
+   }
+  ],
+  "wiki": "https://jojowiki.com/Gold_Experience"
+ },
+ {
+  "id": "gold-experience-requiem",
+  "name": "Gold Experience Requiem",
+  "jp": "ゴールド・エクスペリエンス・レクイエム",
+  "user": "Giorno Giovanna",
+  "part": 5,
+  "stats": [
+   "None",
+   "None",
+   "None",
+   "None",
+   "None",
+   "None"
+  ],
+  "img": "stands/gold-experience-requiem.webp",
+  "cutout": true,
+  "page": "Gold Experience Requiem",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 37
+   }
+  ],
+  "wiki": "https://jojowiki.com/Gold_Experience_Requiem"
+ },
+ {
+  "id": "goo-goo-dolls",
+  "name": "Goo Goo Dolls",
+  "jp": "グーグー・ドールズ",
+  "user": "Gwess",
+  "part": 6,
+  "stats": [
+   "D",
+   "C",
+   "B",
+   "D",
+   "B",
+   "B"
+  ],
+  "img": "stands/goo-goo-dolls.webp",
+  "cutout": true,
+  "page": "Goo Goo Dolls",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 2
+   }
+  ],
+  "wiki": "https://jojowiki.com/Goo_Goo_Dolls"
+ },
+ {
+  "id": "green-day",
+  "name": "Green Day",
+  "jp": "グリーン・ディ",
+  "user": "Cioccolata",
+  "part": 5,
+  "stats": [
+   "A",
+   "C",
+   "A",
+   "A",
+   "E",
+   "A"
+  ],
+  "img": "stands/green-day.webp",
+  "cutout": true,
+  "page": "Green Day",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 29
+   }
+  ],
+  "wiki": "https://jojowiki.com/Green_Day"
+ },
+ {
+  "id": "hanged-man",
+  "name": "Hanged Man",
+  "jp": "ハングドマン",
+  "user": "J. Geil",
+  "part": 3,
+  "stats": [
+   "C",
+   "A",
+   "A",
+   "B",
+   "D",
+   "D"
+  ],
+  "img": "stands/hanged-man.webp",
+  "cutout": true,
+  "page": "Hanged Man",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 10
+   }
+  ],
+  "wiki": "https://jojowiki.com/Hanged_Man"
+ },
+ {
+  "id": "harvest",
+  "name": "Harvest",
+  "jp": "ハーヴェスト",
+  "user": "Shigekiyo \"Shigechi\" Yangu",
+  "part": 4,
+  "stats": [
+   "E",
+   "B",
+   "A",
+   "A",
+   "E",
+   "C"
+  ],
+  "img": "stands/harvest.webp",
+  "cutout": true,
+  "page": "Harvest",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 18
+   }
+  ],
+  "wiki": "https://jojowiki.com/Harvest"
+ },
+ {
+  "id": "heaven-s-door",
+  "name": "Heaven's Door",
+  "jp": "ヘブンズ・ドアー",
+  "user": "Rohan Kishibe",
+  "part": 4,
+  "stats": [
+   "D",
+   "B",
+   "B",
+   "B",
+   "C",
+   "A"
+  ],
+  "img": "stands/heaven-s-door.webp",
+  "cutout": true,
+  "page": "Heaven's Door",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 14
+   }
+  ],
+  "wiki": "https://jojowiki.com/Heaven's_Door"
+ },
+ {
+  "id": "hermit-purple",
+  "name": "Hermit Purple",
+  "jp": "ハーミットパープル",
+  "user": "Joseph Joestar",
+  "part": 3,
+  "stats": [
+   "D",
+   "C",
+   "D",
+   "A",
+   "D",
+   "E"
+  ],
+  "img": "stands/hermit-purple.webp",
+  "cutout": true,
+  "page": "Hermit Purple",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 1
+   }
+  ],
+  "wiki": "https://jojowiki.com/Hermit_Purple"
+ },
+ {
+  "id": "hey-ya",
+  "name": "Hey Ya!",
+  "jp": "ヘイ・ヤー",
+  "user": "Pocoloco",
+  "part": 7,
+  "stats": [
+   "E",
+   "E",
+   "E",
+   "B",
+   "E",
+   "E"
+  ],
+  "img": "stands/hey-ya.webp",
+  "cutout": true,
+  "page": "Hey Ya!",
+  "anime": [
+   {
+    "series": "SBR",
+    "ep": 1,
+    "note": "Voice only"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Hey_Ya!"
+ },
+ {
+  "id": "hierophant-green",
+  "name": "Hierophant Green",
+  "jp": "ハイエロファントグリーン",
+  "user": "Noriaki Kakyoin",
+  "part": 3,
+  "stats": [
+   "C",
+   "B",
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "img": "stands/hierophant-green.webp",
+  "cutout": true,
+  "page": "Hierophant Green",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 2
+   }
+  ],
+  "wiki": "https://jojowiki.com/Hierophant_Green"
+ },
+ {
+  "id": "high-priestess",
+  "name": "High Priestess",
+  "jp": "ハイプリエステス",
+  "user": "Midler",
+  "part": 3,
+  "stats": [
+   "C",
+   "B",
+   "A",
+   "A",
+   "D",
+   "D"
+  ],
+  "img": "stands/high-priestess.webp",
+  "cutout": true,
+  "page": "High Priestess",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 23
+   }
+  ],
+  "wiki": "https://jojowiki.com/High_Priestess"
+ },
+ {
+  "id": "highway-star",
+  "name": "Highway Star",
+  "jp": "ハイウェイ・スター",
+  "user": "Yuya Fungami",
+  "part": 4,
+  "stats": [
+   "C",
+   "B",
+   "A",
+   "A",
+   "E",
+   "C"
+  ],
+  "img": "stands/highway-star.webp",
+  "cutout": true,
+  "page": "Highway Star",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 28
+   }
+  ],
+  "wiki": "https://jojowiki.com/Highway_Star"
+ },
+ {
+  "id": "highway-to-hell",
+  "name": "Highway to Hell",
+  "jp": "ハイウェイ・トゥ・ヘル",
+  "user": "Whitesnake's Unknown Victim",
+  "part": 6,
+  "stats": [
+   "C",
+   "C",
+   "A",
+   "C",
+   "C",
+   "C"
+  ],
+  "img": "stands/highway-to-hell.webp",
+  "cutout": true,
+  "page": "Highway to Hell",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 6
+   }
+  ],
+  "wiki": "https://jojowiki.com/Highway_to_Hell"
+ },
+ {
+  "id": "horus",
+  "name": "Horus",
+  "jp": "ホルス神",
+  "user": "Pet Shop",
+  "part": 3,
+  "stats": [
+   "B",
+   "B",
+   "D",
+   "C",
+   "E",
+   "C"
+  ],
+  "img": "stands/horus.webp",
+  "cutout": true,
+  "page": "Horus",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 38
+   }
+  ],
+  "wiki": "https://jojowiki.com/Horus"
+ },
+ {
+  "id": "house-of-holy",
+  "name": "House of Holy",
+  "jp": "ハウス・オブ・ホーリー",
+  "user": "Dija Maker",
+  "part": 3,
+  "stats": [
+   "E",
+   "B",
+   "C",
+   "A",
+   "D",
+   "D"
+  ],
+  "img": "stands/house-of-holy.webp",
+  "cutout": true,
+  "page": "House of Holy",
+  "anime": [],
+  "wiki": "https://jojowiki.com/House_of_Holy"
+ },
+ {
+  "id": "in-a-silent-way",
+  "name": "In a Silent Way",
+  "jp": "イン・ア・サイレント・ウェイ",
+  "user": "Sandman",
+  "part": 7,
+  "stats": [
+   "C",
+   "C",
+   "D",
+   "A",
+   "D",
+   "B"
+  ],
+  "img": "stands/in-a-silent-way.webp",
+  "cutout": true,
+  "page": "In a Silent Way",
+  "anime": [],
+  "wiki": "https://jojowiki.com/In_a_Silent_Way"
+ },
+ {
+  "id": "jail-house-lock",
+  "name": "Jail House Lock",
+  "jp": "ジェイル・ハウス・ロック",
+  "user": "Miuccia Miuller",
+  "part": 6,
+  "stats": [
+   "None",
+   "C",
+   "B",
+   "A",
+   "None",
+   "None"
+  ],
+  "img": "stands/jail-house-lock.webp",
+  "cutout": true,
+  "page": "Jail House Lock",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 23
+   }
+  ],
+  "wiki": "https://jojowiki.com/Jail_House_Lock"
+ },
+ {
+  "id": "judgement",
+  "name": "Judgement",
+  "jp": "ジャッジメント",
+  "user": "Cameo",
+  "part": 3,
+  "stats": [
+   "B",
+   "B",
+   "C",
+   "B",
+   "D",
+   "D"
+  ],
+  "img": "stands/judgement.webp",
+  "cutout": true,
+  "page": "Judgement",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 21
+   }
+  ],
+  "wiki": "https://jojowiki.com/Judgement"
+ },
+ {
+  "id": "jumpin-jack-flash",
+  "name": "Jumpin' Jack Flash",
+  "jp": "ジャンピン・ジャック・フラッシュ",
+  "user": "Lang Rangler",
+  "part": 6,
+  "stats": [
+   "B",
+   "C",
+   "B",
+   "A",
+   "D",
+   "E"
+  ],
+  "img": "stands/jumpin-jack-flash.webp",
+  "cutout": true,
+  "page": "Jumpin' Jack Flash",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 10
+   }
+  ],
+  "wiki": "https://jojowiki.com/Jumpin'_Jack_Flash"
+ },
+ {
+  "id": "justice",
+  "name": "Justice",
+  "jp": "ジャスティス",
+  "user": "Enya the Hag",
+  "part": 3,
+  "stats": [
+   "D",
+   "E",
+   "A",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/justice.webp",
+  "cutout": true,
+  "page": "Justice",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 14
+   }
+  ],
+  "wiki": "https://jojowiki.com/Justice"
+ },
+ {
+  "id": "khnum",
+  "name": "Khnum",
+  "jp": "クヌム神",
+  "user": "Oingo",
+  "part": 3,
+  "stats": [
+   "E",
+   "E",
+   "E",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/khnum.webp",
+  "cutout": true,
+  "page": "Khnum",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 27
+   }
+  ],
+  "wiki": "https://jojowiki.com/Khnum"
+ },
+ {
+  "id": "killer-queen",
+  "name": "Killer Queen",
+  "jp": "キラークイーン",
+  "user": "Yoshikage Kira",
+  "part": 4,
+  "stats": [
+   "A",
+   "B",
+   "D",
+   "B",
+   "B",
+   "A"
+  ],
+  "img": "stands/killer-queen.webp",
+  "cutout": true,
+  "page": "Killer Queen",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 21
+   }
+  ],
+  "wiki": "https://jojowiki.com/Killer_Queen"
+ },
+ {
+  "id": "king-crimson",
+  "name": "King Crimson",
+  "jp": "キング・クリムゾン",
+  "user": "Diavolo",
+  "part": 5,
+  "stats": [
+   "A",
+   "A",
+   "E",
+   "E",
+   "?",
+   "?"
+  ],
+  "img": "stands/king-crimson.webp",
+  "cutout": true,
+  "page": "King Crimson",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 19,
+    "note": "Ability only"
+   },
+   {
+    "series": "GW",
+    "ep": 20,
+    "note": "Full"
+   }
+  ],
+  "wiki": "https://jojowiki.com/King_Crimson"
+ },
+ {
+  "id": "kiss",
+  "name": "Kiss",
+  "jp": "キッス",
+  "user": "Ermes Costello",
+  "part": 6,
+  "stats": [
+   "A",
+   "A",
+   "A",
+   "A",
+   "C",
+   "A"
+  ],
+  "img": "stands/kiss.webp",
+  "cutout": true,
+  "page": "Kiss",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 6
+   }
+  ],
+  "wiki": "https://jojowiki.com/Kiss"
+ },
+ {
+  "id": "kraft-work",
+  "name": "Kraft Work",
+  "jp": "クラフト・ワーク",
+  "user": "Sale",
+  "part": 5,
+  "stats": [
+   "A",
+   "A",
+   "E",
+   "C",
+   "E",
+   "E"
+  ],
+  "img": "stands/kraft-work.webp",
+  "cutout": true,
+  "page": "Kraft Work",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 8
+   }
+  ],
+  "wiki": "https://jojowiki.com/Kraft_Work"
+ },
+ {
+  "id": "limp-bizkit",
+  "name": "Limp Bizkit",
+  "jp": "リンプ・ビズキット",
+  "user": "Whitesnake's Unknown Victim",
+  "part": 6,
+  "stats": [
+   "None",
+   "B",
+   "B",
+   "A",
+   "C",
+   "E"
+  ],
+  "img": "stands/limp-bizkit.webp",
+  "cutout": true,
+  "page": "Limp Bizkit",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 13
+   }
+  ],
+  "wiki": "https://jojowiki.com/Limp_Bizkit"
+ },
+ {
+  "id": "little-feet",
+  "name": "Little Feet",
+  "jp": "リトル・フィート",
+  "user": "Formaggio",
+  "part": 5,
+  "stats": [
+   "D",
+   "B",
+   "E",
+   "A",
+   "D",
+   "C"
+  ],
+  "img": "stands/little-feet.webp",
+  "cutout": true,
+  "page": "Little Feet",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 9
+   }
+  ],
+  "wiki": "https://jojowiki.com/Little_Feet"
+ },
+ {
+  "id": "love-deluxe",
+  "name": "Love Deluxe",
+  "jp": "ラブ・デラックス",
+  "user": "Yukako Yamagishi",
+  "part": 4,
+  "stats": [
+   "B",
+   "B",
+   "C",
+   "A",
+   "E",
+   "B"
+  ],
+  "img": "stands/love-deluxe.webp",
+  "cutout": true,
+  "page": "Love Deluxe",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 8
+   }
+  ],
+  "wiki": "https://jojowiki.com/Love_Deluxe"
+ },
+ {
+  "id": "lovers",
+  "name": "Lovers",
+  "jp": "ラバーズ",
+  "user": "Steely Dan",
+  "part": 3,
+  "stats": [
+   "E",
+   "D",
+   "A",
+   "A",
+   "D",
+   "E"
+  ],
+  "img": "stands/lovers.webp",
+  "cutout": true,
+  "page": "Lovers",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 16
+   }
+  ],
+  "wiki": "https://jojowiki.com/Lovers"
+ },
+ {
+  "id": "made-in-heaven",
+  "name": "Made in Heaven",
+  "jp": "メイド・イン・ヘブン",
+  "user": "Enrico Pucci",
+  "part": 6,
+  "stats": [
+   "B",
+   "∞",
+   "C",
+   "A",
+   "C",
+   "A"
+  ],
+  "img": "stands/made-in-heaven.webp",
+  "cutout": true,
+  "page": "Made in Heaven",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 36
+   }
+  ],
+  "wiki": "https://jojowiki.com/Made_in_Heaven"
+ },
+ {
+  "id": "magician-s-red",
+  "name": "Magician's Red",
+  "jp": "マジシャンズレッド",
+  "user": "Muhammad Avdol",
+  "part": 3,
+  "stats": [
+   "B",
+   "B",
+   "C",
+   "B",
+   "C",
+   "D"
+  ],
+  "img": "stands/magician-s-red.webp",
+  "cutout": true,
+  "page": "Magician's Red",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 1
+   }
+  ],
+  "wiki": "https://jojowiki.com/Magician's_Red"
+ },
+ {
+  "id": "man-in-the-mirror",
+  "name": "Man in the Mirror",
+  "jp": "マン・イン・ザ・ミラー",
+  "user": "Illuso",
+  "part": 5,
+  "stats": [
+   "C",
+   "C",
+   "B",
+   "D",
+   "C",
+   "E"
+  ],
+  "img": "stands/man-in-the-mirror.webp",
+  "cutout": true,
+  "page": "Man in the Mirror",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 12
+   }
+  ],
+  "wiki": "https://jojowiki.com/Man_in_the_Mirror"
+ },
+ {
+  "id": "mandom",
+  "name": "Mandom",
+  "jp": "マンダム",
+  "user": "Ringo Roadagain",
+  "part": 7,
+  "stats": [
+   "None",
+   "A",
+   "None",
+   "E",
+   "None",
+   "C"
+  ],
+  "img": "stands/mandom.webp",
+  "cutout": true,
+  "page": "Mandom",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Mandom"
+ },
+ {
+  "id": "manhattan-transfer",
+  "name": "Manhattan Transfer",
+  "jp": "マンハッタン・トランスファー",
+  "user": "Johngalli A.",
+  "part": 6,
+  "stats": [
+   "E",
+   "E",
+   "A",
+   "A",
+   "A",
+   "C"
+  ],
+  "img": "stands/manhattan-transfer.webp",
+  "cutout": true,
+  "page": "Manhattan Transfer",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 3
+   }
+  ],
+  "wiki": "https://jojowiki.com/Manhattan_Transfer"
+ },
+ {
+  "id": "marilyn-manson",
+  "name": "Marilyn Manson",
+  "jp": "取り立て人 マリリン・マンソン",
+  "user": "Whitesnake's Unknown Victim",
+  "part": 6,
+  "stats": [
+   "E",
+   "A",
+   "A",
+   "A",
+   "A",
+   "C"
+  ],
+  "img": "stands/marilyn-manson.webp",
+  "cutout": true,
+  "page": "Marilyn Manson",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 9
+   }
+  ],
+  "wiki": "https://jojowiki.com/Marilyn_Manson"
+ },
+ {
+  "id": "metallica",
+  "name": "Metallica",
+  "jp": "メタリカ",
+  "user": "Risotto Nero",
+  "part": 5,
+  "stats": [
+   "C",
+   "C",
+   "C",
+   "A",
+   "C",
+   "C"
+  ],
+  "img": "stands/metallica.webp",
+  "cutout": true,
+  "page": "Metallica",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 18,
+    "note": "Ability only"
+   },
+   {
+    "series": "GW",
+    "ep": 27,
+    "note": "Full"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Metallica"
+ },
+ {
+  "id": "moody-blues",
+  "name": "Moody Blues",
+  "jp": "ムーディー・ブルース",
+  "user": "Leone Abbacchio",
+  "part": 5,
+  "stats": [
+   "C",
+   "C",
+   "A",
+   "A",
+   "C",
+   "C"
+  ],
+  "img": "stands/moody-blues.webp",
+  "cutout": true,
+  "page": "Moody Blues",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 5
+   }
+  ],
+  "wiki": "https://jojowiki.com/Moody_Blues"
+ },
+ {
+  "id": "mr-president",
+  "name": "Mr.President",
+  "jp": "ミスター・プレジデント",
+  "user": "Coco Jumbo",
+  "part": 5,
+  "stats": [
+   "E",
+   "E",
+   "E",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/mr-president.webp",
+  "cutout": false,
+  "page": "Mr.President",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 14
+   }
+  ],
+  "wiki": "https://jojowiki.com/Mr.President"
+ },
+ {
+  "id": "notorious-b-i-g",
+  "name": "Notorious B.I.G",
+  "jp": "ノトーリアス・ビッグ",
+  "user": "Carne",
+  "part": 5,
+  "stats": [
+   "A",
+   "∞",
+   "∞",
+   "∞",
+   "E",
+   "A"
+  ],
+  "img": "stands/notorious-b-i-g.webp",
+  "cutout": true,
+  "page": "Notorious B.I.G",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 24
+   }
+  ],
+  "wiki": "https://jojowiki.com/Notorious_B.I.G"
+ },
+ {
+  "id": "nut-king-call",
+  "name": "Nut King Call",
+  "jp": "ナット・キング・コール",
+  "user": "Joshu Higashikata",
+  "part": 8,
+  "stats": [
+   "C",
+   "D",
+   "C",
+   "A",
+   "E",
+   "A"
+  ],
+  "img": "stands/nut-king-call.webp",
+  "cutout": true,
+  "page": "Nut King Call",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Nut_King_Call"
+ },
+ {
+  "id": "oasis",
+  "name": "Oasis",
+  "jp": "オアシス",
+  "user": "Secco",
+  "part": 5,
+  "stats": [
+   "A",
+   "A",
+   "B",
+   "A",
+   "E",
+   "C"
+  ],
+  "img": "stands/oasis.webp",
+  "cutout": true,
+  "page": "Oasis",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 29
+   }
+  ],
+  "wiki": "https://jojowiki.com/Oasis"
+ },
+ {
+  "id": "oh-lonesome-me",
+  "name": "Oh! Lonesome Me",
+  "jp": "オー! ロンサム・ミー",
+  "user": "Mountain Tim",
+  "part": 7,
+  "stats": [
+   "E",
+   "C",
+   "C",
+   "B",
+   "C",
+   "D"
+  ],
+  "img": "stands/oh-lonesome-me.webp",
+  "cutout": true,
+  "page": "Oh! Lonesome Me",
+  "anime": [
+   {
+    "series": "SBR",
+    "ep": 2,
+    "note": "Ability only"
+   },
+   {
+    "series": "SBR",
+    "ep": 3,
+    "note": "Full"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Oh!_Lonesome_Me"
+ },
+ {
+  "id": "osiris",
+  "name": "Osiris",
+  "jp": "オシリス神",
+  "user": "Daniel J. D'Arby",
+  "part": 3,
+  "stats": [
+   "E",
+   "D",
+   "D",
+   "C",
+   "D",
+   "D"
+  ],
+  "img": "stands/osiris.webp",
+  "cutout": true,
+  "page": "Osiris",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 34
+   }
+  ],
+  "wiki": "https://jojowiki.com/Osiris"
+ },
+ {
+  "id": "paisley-park",
+  "name": "Paisley Park",
+  "jp": "ペイズリー・パーク",
+  "user": "Yasuho Hirose",
+  "part": 8,
+  "stats": [
+   "None",
+   "None",
+   "A",
+   "A",
+   "D",
+   "C"
+  ],
+  "img": "stands/paisley-park.webp",
+  "cutout": true,
+  "page": "Paisley Park",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Paisley_Park"
+ },
+ {
+  "id": "paper-moon-king",
+  "name": "Paper Moon King",
+  "jp": "ペーパー・ムーン・キング",
+  "user": "Tsurugi Higashikata",
+  "part": 8,
+  "stats": [
+   "E",
+   "E",
+   "C",
+   "C",
+   "B",
+   "E"
+  ],
+  "img": "stands/paper-moon-king.webp",
+  "cutout": true,
+  "page": "Paper Moon King",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Paper_Moon_King"
+ },
+ {
+  "id": "pearl-jam",
+  "name": "Pearl Jam",
+  "jp": "パール・ジャム",
+  "user": "Tonio Trussardi",
+  "part": 4,
+  "stats": [
+   "E",
+   "C",
+   "B",
+   "A",
+   "E",
+   "C"
+  ],
+  "img": "stands/pearl-jam.webp",
+  "cutout": true,
+  "page": "Pearl Jam",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 10
+   }
+  ],
+  "wiki": "https://jojowiki.com/Pearl_Jam"
+ },
+ {
+  "id": "planet-waves",
+  "name": "Planet Waves",
+  "jp": "プラネット・ウェイブス",
+  "user": "Whitesnake's Unknown Victim",
+  "part": 6,
+  "stats": [
+   "A",
+   "B",
+   "A",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/planet-waves.webp",
+  "cutout": true,
+  "page": "Planet Waves",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 16
+   }
+  ],
+  "wiki": "https://jojowiki.com/Planet_Waves"
+ },
+ {
+  "id": "purple-haze",
+  "name": "Purple Haze",
+  "jp": "パープル・ヘイズ",
+  "user": "Pannacotta Fugo",
+  "part": 5,
+  "stats": [
+   "A",
+   "B",
+   "C",
+   "E",
+   "E",
+   "B"
+  ],
+  "img": "stands/purple-haze.webp",
+  "cutout": true,
+  "page": "Purple Haze",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 12
+   }
+  ],
+  "wiki": "https://jojowiki.com/Purple_Haze"
+ },
+ {
+  "id": "ratt",
+  "name": "Ratt",
+  "jp": "ラット",
+  "user": "Bug-Eaten",
+  "part": 4,
+  "stats": [
+   "B",
+   "C",
+   "D",
+   "B",
+   "E",
+   "C"
+  ],
+  "img": "stands/ratt.webp",
+  "cutout": true,
+  "page": "Ratt",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 16
+   }
+  ],
+  "wiki": "https://jojowiki.com/Ratt"
+ },
+ {
+  "id": "red-hot-chili-pepper",
+  "name": "Red Hot Chili Pepper",
+  "jp": "レッド・ホット・チリ・ペッパー",
+  "user": "Akira Otoishi",
+  "part": 4,
+  "stats": [
+   "A",
+   "A",
+   "A",
+   "A",
+   "C",
+   "A"
+  ],
+  "img": "stands/red-hot-chili-pepper.webp",
+  "cutout": true,
+  "page": "Red Hot Chili Pepper",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 5
+   }
+  ],
+  "wiki": "https://jojowiki.com/Red_Hot_Chili_Pepper"
+ },
+ {
+  "id": "rolling-stones",
+  "name": "Rolling Stones",
+  "jp": "ローリング・ストーン",
+  "user": "Scolippi",
+  "part": 5,
+  "stats": [
+   "None",
+   "B",
+   "A",
+   "A",
+   "E",
+   "None"
+  ],
+  "img": "stands/rolling-stones.webp",
+  "cutout": true,
+  "page": "Rolling Stones",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 38
+   }
+  ],
+  "wiki": "https://jojowiki.com/Rolling_Stones"
+ },
+ {
+  "id": "scary-monsters",
+  "name": "Scary Monsters",
+  "jp": "スケアリー モンスターズ",
+  "user": "Dr. Ferdinand",
+  "part": 7,
+  "stats": [
+   "B",
+   "B",
+   "D",
+   "A",
+   "C",
+   "B"
+  ],
+  "img": "stands/scary-monsters.webp",
+  "cutout": true,
+  "page": "Scary Monsters",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Scary_Monsters"
+ },
+ {
+  "id": "sethan",
+  "name": "Sethan",
+  "jp": "セト神",
+  "user": "Alessi",
+  "part": 3,
+  "stats": [
+   "D",
+   "D",
+   "E",
+   "C",
+   "D",
+   "D"
+  ],
+  "img": "stands/sethan.webp",
+  "cutout": true,
+  "page": "Sethan",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 31
+   }
+  ],
+  "wiki": "https://jojowiki.com/Sethan"
+ },
+ {
+  "id": "sex-pistols",
+  "name": "Sex Pistols",
+  "jp": "セックス・ピストルズ",
+  "user": "Guido Mista",
+  "part": 5,
+  "stats": [
+   "E",
+   "C",
+   "B",
+   "A",
+   "A",
+   "B"
+  ],
+  "img": "stands/sex-pistols.webp",
+  "cutout": true,
+  "page": "Sex Pistols",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 7
+   }
+  ],
+  "wiki": "https://jojowiki.com/Sex_Pistols"
+ },
+ {
+  "id": "silver-chariot",
+  "name": "Silver Chariot",
+  "jp": "シルバーチャリオッツ",
+  "user": "Jean Pierre Polnareff",
+  "part": 3,
+  "stats": [
+   "C",
+   "A",
+   "C",
+   "B",
+   "B",
+   "C"
+  ],
+  "img": "stands/silver-chariot.webp",
+  "cutout": true,
+  "page": "Silver Chariot",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 4
+   }
+  ],
+  "wiki": "https://jojowiki.com/Silver_Chariot"
+ },
+ {
+  "id": "sky-high",
+  "name": "Sky High",
+  "jp": "スカイ・ハイ",
+  "user": "Rikiel",
+  "part": 6,
+  "stats": [
+   "None",
+   "None",
+   "B",
+   "C",
+   "None",
+   "None"
+  ],
+  "img": "stands/sky-high.webp",
+  "cutout": true,
+  "page": "Sky High",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 27
+   }
+  ],
+  "wiki": "https://jojowiki.com/Sky_High"
+ },
+ {
+  "id": "soft-wet",
+  "name": "Soft & Wet",
+  "jp": "ソフト＆ウェット",
+  "user": "Josuke Higashikata",
+  "part": 8,
+  "stats": [
+   "C",
+   "B",
+   "D",
+   "B",
+   "C",
+   "A"
+  ],
+  "img": "stands/soft-wet.webp",
+  "cutout": true,
+  "page": "Soft & Wet",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Soft_%26_Wet"
+ },
+ {
+  "id": "soft-machine",
+  "name": "Soft Machine",
+  "jp": "ソフト・マシーン",
+  "user": "Mario Zucchero",
+  "part": 5,
+  "stats": [
+   "A",
+   "C",
+   "E",
+   "A",
+   "D",
+   "E"
+  ],
+  "img": "stands/soft-machine.webp",
+  "cutout": true,
+  "page": "Soft Machine",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 5
+   }
+  ],
+  "wiki": "https://jojowiki.com/Soft_Machine"
+ },
+ {
+  "id": "spice-girl",
+  "name": "Spice Girl",
+  "jp": "スパイス・ガール",
+  "user": "Trish Una",
+  "part": 5,
+  "stats": [
+   "A",
+   "A",
+   "C",
+   "B",
+   "D",
+   "C"
+  ],
+  "img": "stands/spice-girl.webp",
+  "cutout": true,
+  "page": "Spice Girl",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 16,
+    "note": "Glimpse"
+   },
+   {
+    "series": "GW",
+    "ep": 25,
+    "note": "Full"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Spice_Girl"
+ },
+ {
+  "id": "star-platinum",
+  "name": "Star Platinum",
+  "jp": "スタープラチナ",
+  "user": "Jotaro Kujo",
+  "part": 3,
+  "stats": [
+   "A",
+   "A",
+   "C",
+   "A",
+   "A",
+   "A"
+  ],
+  "img": "stands/star-platinum.webp",
+  "cutout": true,
+  "page": "Star Platinum",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 1
+   }
+  ],
+  "wiki": "https://jojowiki.com/Star_Platinum"
+ },
+ {
+  "id": "star-platinum-stone-ocean",
+  "name": "Star Platinum (Stone Ocean)",
+  "jp": "スタープラチナ",
+  "user": "Jotaro Kujo",
+  "part": 6,
+  "stats": [
+   "A",
+   "A",
+   "C",
+   "E",
+   "A",
+   "C"
+  ],
+  "img": "stands/star-platinum-stone-ocean.webp",
+  "cutout": true,
+  "page": "Star Platinum",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 1
+   }
+  ],
+  "wiki": "https://jojowiki.com/Star_Platinum"
+ },
+ {
+  "id": "sticky-fingers",
+  "name": "Sticky Fingers",
+  "jp": "スティッキィ・フィンガーズ",
+  "user": "Bruno Bucciarati",
+  "part": 5,
+  "stats": [
+   "A",
+   "A",
+   "C",
+   "D",
+   "C",
+   "D"
+  ],
+  "img": "stands/sticky-fingers.webp",
+  "cutout": true,
+  "page": "Sticky Fingers",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 1,
+    "note": "Glimpse"
+   },
+   {
+    "series": "GW",
+    "ep": 2,
+    "note": "Full"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Sticky_Fingers"
+ },
+ {
+  "id": "sticky-fingers-original",
+  "name": "Sticky Fingers (Original)",
+  "jp": "スティッキィ・フィンガーズ",
+  "user": "Bruno Bucciarati",
+  "part": 5,
+  "stats": [
+   "A",
+   "A",
+   "E",
+   "D",
+   "C",
+   "D"
+  ],
+  "img": "stands/sticky-fingers-original.webp",
+  "cutout": true,
+  "page": "Sticky Fingers",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 1,
+    "note": "Glimpse"
+   },
+   {
+    "series": "GW",
+    "ep": 2,
+    "note": "Full"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Sticky_Fingers"
+ },
+ {
+  "id": "stone-free",
+  "name": "Stone Free",
+  "jp": "ストーン・フリー",
+  "user": "Jolyne Cujoh",
+  "part": 6,
+  "stats": [
+   "A",
+   "B",
+   "C",
+   "A",
+   "C",
+   "A"
+  ],
+  "img": "stands/stone-free.webp",
+  "cutout": true,
+  "page": "Stone Free",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 1
+   }
+  ],
+  "wiki": "https://jojowiki.com/Stone_Free"
+ },
+ {
+  "id": "stray-cat",
+  "name": "Stray Cat",
+  "jp": "ストレイ・キャット",
+  "user": "Former Tama",
+  "part": 4,
+  "stats": [
+   "B",
+   "E",
+   "None",
+   "A",
+   "E",
+   "C"
+  ],
+  "img": "stands/stray-cat.webp",
+  "cutout": true,
+  "page": "Stray Cat",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 30
+   }
+  ],
+  "wiki": "https://jojowiki.com/Stray_Cat"
+ },
+ {
+  "id": "strength",
+  "name": "Strength",
+  "jp": "ストレングス",
+  "user": "Forever",
+  "part": 3,
+  "stats": [
+   "B",
+   "D",
+   "D",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/strength.webp",
+  "cutout": true,
+  "page": "Strength",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 6
+   }
+  ],
+  "wiki": "https://jojowiki.com/Strength"
+ },
+ {
+  "id": "sugar-mountain",
+  "name": "Sugar Mountain",
+  "jp": "シュガー・マウンテンの泉",
+  "user": "Great Tree",
+  "part": 7,
+  "stats": [
+   "E",
+   "E",
+   "E",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/sugar-mountain.webp",
+  "cutout": true,
+  "page": "Sugar Mountain (Stand)",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Sugar_Mountain_(Stand)"
+ },
+ {
+  "id": "sun",
+  "name": "Sun",
+  "jp": "サン",
+  "user": "Arabia Fats",
+  "part": 3,
+  "stats": [
+   "B",
+   "E",
+   "A",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/sun.webp",
+  "cutout": true,
+  "page": "Sun",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 18
+   }
+  ],
+  "wiki": "https://jojowiki.com/Sun"
+ },
+ {
+  "id": "super-fly",
+  "name": "Super Fly",
+  "jp": "スーパーフライ",
+  "user": "Toyohiro Kanedaichi",
+  "part": 4,
+  "stats": [
+   "E",
+   "E",
+   "None",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/super-fly.webp",
+  "cutout": true,
+  "page": "Super Fly",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 31
+   }
+  ],
+  "wiki": "https://jojowiki.com/Super_Fly"
+ },
+ {
+  "id": "surface",
+  "name": "Surface",
+  "jp": "サーフィス",
+  "user": "Toshikazu Hazamada",
+  "part": 4,
+  "stats": [
+   "B",
+   "B",
+   "C",
+   "B",
+   "C",
+   "C"
+  ],
+  "img": "stands/surface.webp",
+  "cutout": true,
+  "page": "Surface",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 7
+   }
+  ],
+  "wiki": "https://jojowiki.com/Surface"
+ },
+ {
+  "id": "survivor",
+  "name": "Survivor",
+  "jp": "サバイバー",
+  "user": "Unnamed Mountain Lodge Owner",
+  "part": 6,
+  "stats": [
+   "E",
+   "E",
+   "E",
+   "C",
+   "E",
+   "E"
+  ],
+  "img": "stands/survivor.webp",
+  "cutout": true,
+  "page": "Survivor",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 15
+   }
+  ],
+  "wiki": "https://jojowiki.com/Survivor"
+ },
+ {
+  "id": "bites-the-dust",
+  "name": "Bites the Dust",
+  "jp": "バイツァ・ダスト",
+  "user": "Yoshikage Kira",
+  "part": 4,
+  "stats": [
+   "B",
+   "B",
+   "A",
+   "A",
+   "D",
+   "A"
+  ],
+  "img": "stands/bites-the-dust.webp",
+  "cutout": true,
+  "page": "Bites the Dust",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 35
+   }
+  ],
+  "wiki": "https://jojowiki.com/Bites_the_Dust"
+ },
+ {
+  "id": "sheer-heart-attack",
+  "name": "Sheer Heart Attack",
+  "jp": "シアーハートアタック",
+  "user": "Yoshikage Kira",
+  "part": 4,
+  "stats": [
+   "A",
+   "C",
+   "A",
+   "A",
+   "E",
+   "A"
+  ],
+  "img": "stands/sheer-heart-attack.webp",
+  "cutout": true,
+  "page": "Sheer Heart Attack",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 22
+   }
+  ],
+  "wiki": "https://jojowiki.com/Sheer_Heart_Attack"
+ },
+ {
+  "id": "tatoo-you",
+  "name": "TATOO YOU!",
+  "jp": "タトゥー ユー！",
+  "user": "Eleven Men",
+  "part": 7,
+  "stats": [
+   "None",
+   "E",
+   "C",
+   "B",
+   "E",
+   "E"
+  ],
+  "img": "stands/tatoo-you.webp",
+  "cutout": true,
+  "page": "TATOO YOU!",
+  "anime": [],
+  "wiki": "https://jojowiki.com/TATOO_YOU!"
+ },
+ {
+  "id": "talking-head",
+  "name": "Talking Head",
+  "jp": "トーキング・ヘッド",
+  "user": "Tizzano",
+  "part": 5,
+  "stats": [
+   "E",
+   "E",
+   "B",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/talking-head.webp",
+  "cutout": true,
+  "page": "Talking Head",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 22
+   }
+  ],
+  "wiki": "https://jojowiki.com/Talking_Head"
+ },
+ {
+  "id": "tenore-sax",
+  "name": "Tenore Sax",
+  "jp": "ティナー・サックス",
+  "user": "Kenny G.",
+  "part": 3,
+  "stats": [
+   "E",
+   "E",
+   "D",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/tenore-sax.webp",
+  "cutout": true,
+  "page": "Tenore Sax",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 39
+   }
+  ],
+  "wiki": "https://jojowiki.com/Tenore_Sax"
+ },
+ {
+  "id": "the-fool",
+  "name": "The Fool",
+  "jp": "ザ・フール",
+  "user": "Iggy",
+  "part": 3,
+  "stats": [
+   "B",
+   "C",
+   "D",
+   "C",
+   "D",
+   "C"
+  ],
+  "img": "stands/the-fool.webp",
+  "cutout": true,
+  "page": "The Fool",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 25
+   }
+  ],
+  "wiki": "https://jojowiki.com/The_Fool"
+ },
+ {
+  "id": "the-grateful-dead",
+  "name": "The Grateful Dead",
+  "jp": "ザ・グレイトフル・デッド",
+  "user": "Prosciutto",
+  "part": 5,
+  "stats": [
+   "B",
+   "E",
+   "B",
+   "A",
+   "E",
+   "C"
+  ],
+  "img": "stands/the-grateful-dead.webp",
+  "cutout": true,
+  "page": "The Grateful Dead",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 14
+   }
+  ],
+  "wiki": "https://jojowiki.com/The_Grateful_Dead"
+ },
+ {
+  "id": "the-hand",
+  "name": "The Hand",
+  "jp": "ザ・ハンド",
+  "user": "Okuyasu Nijimura",
+  "part": 4,
+  "stats": [
+   "B",
+   "B",
+   "D",
+   "C",
+   "C",
+   "C"
+  ],
+  "img": "stands/the-hand.webp",
+  "cutout": true,
+  "page": "The Hand",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 3
+   }
+  ],
+  "wiki": "https://jojowiki.com/The_Hand"
+ },
+ {
+  "id": "the-lock",
+  "name": "The Lock",
+  "jp": "ザ・ロック",
+  "user": "Tamami Kobayashi",
+  "part": 4,
+  "stats": [
+   "E",
+   "E",
+   "A",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/the-lock.webp",
+  "cutout": true,
+  "page": "The Lock",
+  "anime": [
+   {
+    "series": "DU",
+    "ep": 6
+   }
+  ],
+  "wiki": "https://jojowiki.com/The_Lock"
+ },
+ {
+  "id": "the-world",
+  "name": "The World",
+  "jp": "ザ・ワールド",
+  "user": "DIO",
+  "part": 3,
+  "stats": [
+   "A",
+   "A",
+   "C",
+   "A",
+   "B",
+   "B"
+  ],
+  "img": "stands/the-world.webp",
+  "cutout": true,
+  "page": "The World",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 7,
+    "note": "Glimpse"
+   },
+   {
+    "series": "SC",
+    "ep": 45,
+    "note": "Full"
+   }
+  ],
+  "wiki": "https://jojowiki.com/The_World"
+ },
+ {
+  "id": "ticket-to-ride",
+  "name": "Ticket to Ride",
+  "jp": "チケット・ゥ・ライド",
+  "user": "Lucy Steel",
+  "part": 7,
+  "stats": [
+   "E",
+   "E",
+   "E",
+   "C",
+   "E",
+   "C"
+  ],
+  "img": "stands/ticket-to-ride.webp",
+  "cutout": true,
+  "page": "Ticket to Ride",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Ticket_to_Ride"
+ },
+ {
+  "id": "tohth",
+  "name": "Tohth",
+  "jp": "トト神",
+  "user": "Boingo",
+  "part": 3,
+  "stats": [
+   "E",
+   "E",
+   "E",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/tohth.webp",
+  "cutout": true,
+  "page": "Tohth",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 26
+   }
+  ],
+  "wiki": "https://jojowiki.com/Tohth"
+ },
+ {
+  "id": "tomb-of-the-boom-1-2-3",
+  "name": "Tomb of the Boom 1 2 3",
+  "jp": "トゥーム・オブ・ザ・ブーム ワン・ツー・スリー",
+  "user": "Boomboom Family s|Collectively",
+  "part": 7,
+  "stats": [
+   "D",
+   "C",
+   "C",
+   "B",
+   "C",
+   "C"
+  ],
+  "img": "stands/tomb-of-the-boom-1-2-3.webp",
+  "cutout": true,
+  "page": "Tomb of the Boom 1 2 3",
+  "anime": [
+   {
+    "series": "SBR",
+    "ep": 3,
+    "note": "2 & Ability of 1"
+   },
+   {
+    "series": "SBR",
+    "ep": 4,
+    "note": "1 & 3"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Tomb_of_the_Boom_1_2_3"
+ },
+ {
+  "id": "tower-of-gray",
+  "name": "Tower of Gray",
+  "jp": "タワー・オブ・グレー",
+  "user": "Gray Fly",
+  "part": 3,
+  "stats": [
+   "E",
+   "A",
+   "A",
+   "C",
+   "E",
+   "E"
+  ],
+  "img": "stands/tower-of-gray.webp",
+  "cutout": true,
+  "page": "Tower of Gray",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 3
+   }
+  ],
+  "wiki": "https://jojowiki.com/Tower_of_Gray"
+ },
+ {
+  "id": "tubular-bells",
+  "name": "Tubular Bells",
+  "jp": "チューブラー・ベルズ",
+  "user": "Mike O.",
+  "part": 7,
+  "stats": [
+   "D",
+   "D",
+   "D",
+   "A",
+   "E",
+   "B"
+  ],
+  "img": "stands/tubular-bells.webp",
+  "cutout": true,
+  "page": "Tubular Bells",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Tubular_Bells"
+ },
+ {
+  "id": "tusk-act1",
+  "name": "Tusk ACT1",
+  "jp": "タスク ACT1",
+  "user": "Johnny Joestar",
+  "part": 7,
+  "stats": [
+   "E",
+   "E",
+   "E",
+   "B",
+   "E",
+   "A"
+  ],
+  "img": "stands/tusk-act1.webp",
+  "cutout": true,
+  "page": "Tusk",
+  "anime": [
+   {
+    "series": "SBR",
+    "ep": 4,
+    "note": "Ability only"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Tusk"
+ },
+ {
+  "id": "tusk-act2",
+  "name": "Tusk ACT2",
+  "jp": "タスク ACT2",
+  "user": "Johnny Joestar",
+  "part": 7,
+  "stats": [
+   "D",
+   "D",
+   "D",
+   "C",
+   "C",
+   "A"
+  ],
+  "img": "stands/tusk-act2.webp",
+  "cutout": true,
+  "page": "Tusk",
+  "anime": [
+   {
+    "series": "SBR",
+    "ep": 4,
+    "note": "Ability only"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Tusk"
+ },
+ {
+  "id": "tusk-act3",
+  "name": "Tusk ACT3",
+  "jp": "タスク ACT3",
+  "user": "Johnny Joestar",
+  "part": 7,
+  "stats": [
+   "D",
+   "D",
+   "D",
+   "D",
+   "C",
+   "A"
+  ],
+  "img": "stands/tusk-act3.webp",
+  "cutout": true,
+  "page": "Tusk",
+  "anime": [
+   {
+    "series": "SBR",
+    "ep": 4,
+    "note": "Ability only"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Tusk"
+ },
+ {
+  "id": "tusk-act4",
+  "name": "Tusk ACT4",
+  "jp": "タスク ACT4",
+  "user": "Johnny Joestar",
+  "part": 7,
+  "stats": [
+   "A",
+   "B",
+   "C",
+   "A",
+   "B",
+   "E"
+  ],
+  "img": "stands/tusk-act4.webp",
+  "cutout": true,
+  "page": "Tusk",
+  "anime": [
+   {
+    "series": "SBR",
+    "ep": 4,
+    "note": "Ability only"
+   }
+  ],
+  "wiki": "https://jojowiki.com/Tusk"
+ },
+ {
+  "id": "under-world",
+  "name": "Under World",
+  "jp": "アンダー・ワールド",
+  "user": "Donatello Versus",
+  "part": 6,
+  "stats": [
+   "None",
+   "C",
+   "A",
+   "C",
+   "None",
+   "None"
+  ],
+  "img": "stands/under-world.webp",
+  "cutout": true,
+  "page": "Under World",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 28
+   }
+  ],
+  "wiki": "https://jojowiki.com/Under_World"
+ },
+ {
+  "id": "weather-report",
+  "name": "Weather Report",
+  "jp": "ウェザー・リポート",
+  "user": "Weather Report",
+  "part": 6,
+  "stats": [
+   "A",
+   "B",
+   "C",
+   "A",
+   "E",
+   "A"
+  ],
+  "img": "stands/weather-report.webp",
+  "cutout": true,
+  "page": "Weather Report (Stand)",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 10
+   }
+  ],
+  "wiki": "https://jojowiki.com/Weather_Report_(Stand)"
+ },
+ {
+  "id": "wheel-of-fortune",
+  "name": "Wheel of Fortune",
+  "jp": "ホウィール・オブ・フォーチュン",
+  "user": "ZZ",
+  "part": 3,
+  "stats": [
+   "B",
+   "D",
+   "D",
+   "A",
+   "E",
+   "D"
+  ],
+  "img": "stands/wheel-of-fortune.webp",
+  "cutout": true,
+  "page": "Wheel of Fortune",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 12,
+    "note": "Disguised"
+   },
+   {
+    "series": "SC",
+    "ep": 13
+   }
+  ],
+  "wiki": "https://jojowiki.com/Wheel_of_Fortune"
+ },
+ {
+  "id": "white-album",
+  "name": "White Album",
+  "jp": "ホワイト・アルバム",
+  "user": "Ghiaccio",
+  "part": 5,
+  "stats": [
+   "A",
+   "C",
+   "C",
+   "A",
+   "E",
+   "E"
+  ],
+  "img": "stands/white-album.webp",
+  "cutout": true,
+  "page": "White Album",
+  "anime": [
+   {
+    "series": "GW",
+    "ep": 18
+   }
+  ],
+  "wiki": "https://jojowiki.com/White_Album"
+ },
+ {
+  "id": "wired",
+  "name": "Wired",
+  "jp": "ワイアード",
+  "user": "Pork Pie Hat Kid",
+  "part": 7,
+  "stats": [
+   "D",
+   "B",
+   "B",
+   "B",
+   "D",
+   "D"
+  ],
+  "img": "stands/wired.webp",
+  "cutout": false,
+  "page": "Wired",
+  "anime": [],
+  "wiki": "https://jojowiki.com/Wired"
+ },
+ {
+  "id": "yellow-temperance",
+  "name": "Yellow Temperance",
+  "jp": "イエローテンパランス",
+  "user": "Rubber Soul",
+  "part": 3,
+  "stats": [
+   "D",
+   "C",
+   "E",
+   "A",
+   "E",
+   "D"
+  ],
+  "img": "stands/yellow-temperance.webp",
+  "cutout": true,
+  "page": "Yellow Temperance",
+  "anime": [
+   {
+    "series": "SC",
+    "ep": 8,
+    "note": "Disguised"
+   },
+   {
+    "series": "SC",
+    "ep": 9
+   }
+  ],
+  "wiki": "https://jojowiki.com/Yellow_Temperance"
+ },
+ {
+  "id": "yo-yo-ma",
+  "name": "Yo-Yo Ma",
+  "jp": "ヨーヨーマッ",
+  "user": "D an G",
+  "part": 6,
+  "stats": [
+   "C",
+   "D",
+   "A",
+   "A",
+   "D",
+   "C"
+  ],
+  "img": "stands/yo-yo-ma.webp",
+  "cutout": true,
+  "page": "Yo-Yo Ma",
+  "anime": [
+   {
+    "series": "SO",
+    "ep": 19
+   }
+  ],
+  "wiki": "https://jojowiki.com/Yo-Yo_Ma"
+ }
+]

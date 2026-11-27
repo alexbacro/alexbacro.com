@@ -1,0 +1,34 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Standle: raw scrape cache + full-size art (regenerate with `npm run data` in standle/)
+standle/data/raw/
+
+# Standle: Stand art is copyrighted (JoJo's Bizarre Encyclopedia / Araki / Shueisha),
+# so it isn't redistributed here. `npm run data` downloads it locally.
+standle/public/stands/
+
+# Local Netlify folder
+.netlify

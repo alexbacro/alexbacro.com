@@ -1,0 +1,31 @@
+{
+  "name": "jojo-standle",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "analyze": "node scripts/analyze.ts",
+    "data": "python3 scripts/fetch_wiki.py data/raw/wikitext.json && python3 scripts/parse_infobox.py data/raw/wikitext.json data/raw/parsed.json && python3 scripts/curate.py data/raw/parsed.json data/stands.raw.json && node scripts/build_assets.mjs && npm run names",
+    "names": "python3 scripts/names_analysis.py data/raw/wikitext.json docs/NAMES.md && python3 scripts/build_songbank.py"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.88.0",
+    "sharp": "^0.35.5",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.5"
+  }
+}
