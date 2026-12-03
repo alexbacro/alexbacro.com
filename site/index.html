@@ -1,100 +1,166 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="first-visit">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Alex Bacro</title>
-    <meta name="description" content="Alex Bacro" />
+    <meta name="description" content="Alex Bacro's projects: Standle, a chessboard, and a record player." />
+    <meta name="theme-color" content="#0f2726" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/theme.css" />
+    <script>
+      // The hard cut from dusk to night plays once per tab session, and never with reduced motion.
+      try {
+        if (sessionStorage.getItem("cut") || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.remove("first-visit");
+        }
+      } catch (e) { document.documentElement.classList.remove("first-visit"); }
+    </script>
     <style>
-      :root {
-        --ink: #111;
-        --paper: #fff;
-        --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+      html, body { height: 100%; }
+      body { overflow: hidden; }
+
+      .scene {
+        position: fixed; inset: 0;
+        display: grid; grid-template-rows: 1fr auto;
       }
-      * { box-sizing: border-box; }
-      html, body { margin: 0; height: 100%; }
-      body {
-        background: var(--paper);
-        color: var(--ink);
-        font-family: var(--font);
-        -webkit-font-smoothing: antialiased;
+
+      /* ---- sky and trees (SVG drawn by scene.js) ---- */
+      .land { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .sky-night { transition: none; }
+      .dusk-only { opacity: 0; }
+      .first-visit .dusk-only { opacity: 1; }
+      .first-visit .night-only { opacity: 0; }
+      .first-visit .crowns { fill: var(--dusk-foliage) !important; } /* beats the inline fill */
+      .first-visit .trunks { stroke: var(--dusk-foliage) !important; }
+
+      /* ---- the sun: the one moving thing ---- */
+      .sun {
+        position: absolute; left: 0; top: 0;
+        width: var(--sun-d); height: var(--sun-d); border-radius: 50%;
+        background: var(--red);
+        /* painted, not glowing: a barely-there darker rim like Magritte's flat disc */
+        box-shadow: inset 0 0 0 1px rgba(120, 18, 8, 0.25);
+        will-change: transform;
+        pointer-events: none;
       }
-      .frame {
-        min-height: 100%;
-        border: 1.5px solid var(--ink);
+      .first-visit .sun { visibility: hidden; }
+
+      /* ---- the name, in the sky ---- */
+      .name {
+        position: relative; z-index: 2;
+        align-self: start;
         margin: 0;
-        display: grid;
-        grid-template-rows: auto 1fr auto;
+        padding: clamp(28px, 6vh, 72px) clamp(24px, 6vw, 96px) 0;
+        font-family: var(--display); font-weight: 400;
+        font-size: clamp(56px, 11vw, 168px);
+        line-height: 0.86; letter-spacing: -0.015em;
+        color: var(--stone);
       }
-      @media (min-width: 640px) {
-        body { padding: 20px; }
-        .frame { min-height: calc(100vh - 40px); }
+      .first-visit .name { color: var(--dusk-ink); }
+
+      /* ---- the parapet: the projects are carved into it ---- */
+      .wall {
+        position: relative; z-index: 2;
+        background-color: var(--stone);
+        color: var(--wall-ink);
+        /* coping stone on top, then courses of blocks */
+        background-image:
+          linear-gradient(to bottom, var(--stone-light) 0 14px, var(--stone-shadow) 14px 16px, transparent 16px),
+          repeating-linear-gradient(to bottom, transparent 0 calc(var(--course) - 1px), var(--joint) calc(var(--course) - 1px) var(--course));
+        background-position: 0 0, 0 16px;
+        --course: 46px;
+        padding: 40px clamp(24px, 6vw, 96px) max(26px, env(safe-area-inset-bottom));
       }
-      header, footer {
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 14px 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      .first-visit .wall { background-color: var(--dusk-stone); }
+      .wall::before {
+        /* staggered vertical joints, offset every other course */
+        content: ""; position: absolute; inset: 16px 0 0 0; pointer-events: none;
+        background-image:
+          repeating-linear-gradient(to right, transparent 0 calc(var(--block) - 1px), var(--joint) calc(var(--block) - 1px) var(--block));
+        -webkit-mask: repeating-linear-gradient(to bottom, #000 0 var(--course), transparent var(--course) calc(var(--course) * 2));
+                mask: repeating-linear-gradient(to bottom, #000 0 var(--course), transparent var(--course) calc(var(--course) * 2));
+        --block: 168px;
       }
-      header { border-bottom: 1.5px solid var(--ink); }
-      footer { border-top: 1.5px solid var(--ink); }
-      main {
-        display: flex; flex-direction: column; justify-content: center;
-        padding: clamp(32px, 8vw, 96px) clamp(20px, 6vw, 72px);
-        gap: clamp(28px, 5vw, 48px);
+      .wall::after {
+        content: ""; position: absolute; inset: 16px 0 0 0; pointer-events: none;
+        background-image:
+          repeating-linear-gradient(to right, transparent 0 calc(var(--block) / 2 - 1px), var(--joint) calc(var(--block) / 2 - 1px) calc(var(--block) / 2), transparent calc(var(--block) / 2) var(--block));
+        -webkit-mask: repeating-linear-gradient(to bottom, transparent 0 var(--course), #000 var(--course) calc(var(--course) * 2));
+                mask: repeating-linear-gradient(to bottom, transparent 0 var(--course), #000 var(--course) calc(var(--course) * 2));
+        --block: 168px;
       }
-      h1 {
-        margin: 0; font-size: clamp(56px, 13vw, 160px); line-height: 0.88;
-        font-weight: 800; letter-spacing: -0.04em;
+
+      .works {
+        position: relative; z-index: 1;
+        list-style: none; margin: 0; padding: 0;
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 6px clamp(24px, 4vw, 56px);
+        max-width: 980px;
       }
-      .rule { height: 0; border-top: 1.5px solid var(--ink); }
-      .projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 640px; }
-      .project {
-        display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
-        padding: 18px 20px; border: 1.5px solid var(--ink);
-        color: var(--ink); text-decoration: none;
-        transition: background 0.15s ease, color 0.15s ease;
+      .works a {
+        display: block; padding: 10px 0 12px;
+        color: inherit; text-decoration: none;
       }
-      .project:hover, .project:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
-      .project svg { width: 44px; height: 44px; stroke: currentColor; fill: none; stroke-width: 1.5; }
-      .project b { display: block; font-size: 22px; letter-spacing: -0.01em; }
-      .project span { font-size: 14px; opacity: 0.7; }
-      .arrow { font-size: 22px; transition: transform 0.15s ease; }
-      .project:hover .arrow { transform: translateX(4px); }
+      .works b {
+        display: block;
+        font-family: var(--display); font-weight: 400;
+        font-size: clamp(26px, 2.6vw, 34px); line-height: 1.05;
+        /* carved: a light lower edge, a dark upper edge */
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45), 0 -1px 0 rgba(0, 0, 0, 0.18);
+        transition: color 160ms ease;
+      }
+      .works span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; color: var(--wall-ink-soft); max-width: 34ch; }
+      @media (hover: hover) and (pointer: fine) {
+        .works a:hover b { color: var(--red-deep); }
+      }
+      .works a:focus-visible { outline: 2px solid var(--red-deep); outline-offset: 4px; }
+
+      .urn { position: absolute; z-index: 3; width: clamp(54px, 6vw, 88px); left: clamp(18px, 4vw, 64px); bottom: 100%; margin-bottom: -2px; display: block; }
+      .urn path { fill: var(--stone); }
+      .first-visit .urn path { fill: var(--dusk-stone); }
+
+      .grain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; opacity: 0.16; mix-blend-mode: multiply; }
+
+      @media (max-width: 640px) {
+        .wall { --course: 40px; padding-top: 34px; }
+        .works { grid-template-columns: 1fr; }
+        .works a { padding: 7px 0 8px; }
+        .works span { font-size: 14px; }
+        .urn { display: none; }
+      }
+      @media (max-height: 560px) and (min-width: 641px) {
+        .wall { padding-top: 26px; }
+        .works span { display: none; }
+      }
     </style>
   </head>
   <body>
-    <div class="frame">
-      <header>
-        <span>alexbacro.com</span>
-        <span>Est. 2026</span>
-      </header>
-      <main>
-        <h1>Alex<br />Bacro</h1>
-        <div class="rule"></div>
-        <ul class="projects">
-          <li>
-            <a class="project" href="/standle/">
-              <!-- line drawing of the Stand stat wheel -->
-              <svg viewBox="0 0 48 48" aria-hidden="true">
-                <circle cx="24" cy="24" r="22" />
-                <polygon points="24,6 39.6,15 39.6,33 24,42 8.4,33 8.4,15" />
-                <polygon points="24,10 35,19 33,30 24,36 14,31 12,18" />
-                <line x1="24" y1="6" x2="24" y2="42" />
-                <line x1="8.4" y1="15" x2="39.6" y2="33" />
-                <line x1="39.6" y1="15" x2="8.4" y2="33" />
-              </svg>
-              <div>
-                <b>Standle</b>
-                <span>A daily JoJo's Bizarre Adventure Stand roll.</span>
-              </div>
-              <span class="arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
+    <div class="scene">
+      <svg class="land" id="land" aria-hidden="true" preserveAspectRatio="xMidYMax slice"></svg>
+      <div class="sun" id="sun" aria-hidden="true"></div>
+
+      <h1 class="name">Alex<br />Bacro</h1>
+
+      <footer class="wall">
+        <svg class="urn" viewBox="0 0 80 96" aria-hidden="true">
+          <!-- a stone urn on the parapet, after the one in the painting -->
+          <path d="M6 8h68v5c0 18-14 30-24 33v4h6v6H24v-6h6v-4C20 43 6 31 6 13z M28 56h24l3 30h7v10H18V86h7z" />
+        </svg>
+        <ul class="works">
+          <li><a href="/standle/"><b>Standle</b><span>Roll a Stand once a day and see how it ranks.</span></a></li>
+          <li><a href="/chess/"><b>Chess</b><span>A board to play on, a Vienna course, and a king to push around.</span></a></li>
+          <li><a href="/records/"><b>Records</b><span>Drop the needle on a random song from my likes.</span></a></li>
         </ul>
-      </main>
-      <footer>
-        <span>© 2026 Alex Bacro</span>
       </footer>
     </div>
+
+    <svg class="grain" aria-hidden="true" width="100%" height="100%">
+      <filter id="grain-f"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -0.35" /></filter>
+      <rect width="100%" height="100%" filter="url(#grain-f)" />
+    </svg>
+
+    <script src="/scene.js"></script>
   </body>
 </html>
