@@ -6,9 +6,15 @@
 // each crown gets a hard-edged shadow on the side away from the light, a thin lit rim on the side
 // facing it, and the grove throws a hard shadow onto the far trees and the mist.
 //
-// Everything except the two discs is painted into one <canvas> at ~10 updates a second.
-// The trees are generated from a fixed seed (same grove on every visit), rasterised once per
-// resize into alpha masks, and tinted per frame, so a frame is a handful of blits.
+// The sun and moon are DOM discs moved with transform on every animation frame (sub-pixel, on
+// the compositor), so their motion is smooth. Everything else is painted into one <canvas> at
+// ~10 updates a second, and faster (up to every frame) when time runs fast enough for the light
+// to visibly move between paints. The trees are generated from a fixed seed (same grove on
+// every visit), rasterised once per resize into alpha masks, and tinted per paint, so a paint
+// is a handful of blits.
+//
+// The urn on the parapet is a time lever (the easter egg, never named in visible text): tip it
+// right and the day runs forward faster, tip it left and it runs backwards; further is faster.
 //
 // Debug: ?t=0.70 pins the solar time (0 midnight, .25 sunrise, .5 noon, .75 sunset).
 //        ?speed=20 runs the clock faster.
@@ -19,8 +25,8 @@
   const DAY_MS = 8 * 60 * 1000; // one full day and night, in real time
   const START_S = 0.655;        // a first visit opens in late afternoon; the red sky arrives within the minute
   const STILL_S = 0.70;         // reduced motion: a still sunset
-  const TICK_MS = 100;          // the light changes slowly; 10 updates a second is plenty
-  const STILL_PHASES = [0.70, 0.98, 0.29, 0.47]; // reduced motion: the easter egg steps through these
+  const TICK_MS = 100;          // the light changes slowly; at normal speed 10 paints a second is plenty
+  const STILL_PHASES = [0.29, 0.47, 0.70, 0.98]; // reduced motion: the urn and "heaven" step through these
 
   // The clock runs linearly; warp() maps it to solar time, lingering over the sunset
   // (solar .62 to .785 takes a third of the day, about 2.7 minutes).
@@ -158,7 +164,8 @@
   const moonShade = moon.firstElementChild;
   const nameEl = document.querySelector(".name");
   const wall = document.querySelector(".wall");
-  const urn = document.querySelector(".urn");
+  const lever = document.getElementById("lever");
+  const urn = document.getElementById("urn");
   const urnOff = document.getElementById("urn-off");
   const urnShade = document.getElementById("urn-shade");
   const urnGlint = document.getElementById("urn-glint");
@@ -195,12 +202,14 @@
     cv.width = G.cw; cv.height = G.ch;
     cv.style.height = h + "px";
     scratch.width = G.cw; scratch.height = G.ch;
-    if (getComputedStyle(urn).display !== "none") {
-      const ur = urn.getBoundingClientRect(), wr = wall.getBoundingClientRect();
-      G.urn = { x: ur.left - wr.left, w: ur.width, cx: ur.left + ur.width / 2, cy: ur.top + ur.height * 0.28 };
+    if (getComputedStyle(lever).display !== "none") {
+      // the lever box is never rotated (only the urn inside it is), so this is the upright urn
+      const ur = lever.getBoundingClientRect(), wr = wall.getBoundingClientRect();
+      G.urn = { x: ur.left - wr.left, w: ur.width, h: ur.height, px: ur.left + ur.width / 2, py: ur.bottom, d: ur.height * 0.72 };
     } else G.urn = null;
     clearTimeout(layout.t);
     layout.t = setTimeout(bake, L ? 120 : 0);
+    if (anims.length) stopGlide(); // the next tick rebuilds the segments for the new geometry
     if (L) render();
   }
 
@@ -299,127 +308,159 @@
     const moonP = arc((ms - 0.25) / 0.5);
     return { s, sunP, moonP };
   };
-
-  let lastName = "", lastStone = "", sunShown = null, moonShown = null;
-  function render() {
-    if (!G) return;
-    const { s, sunP, moonP } = bodyAt(clock);
-    const P = palette(s);
-    const dpr = G.dpr;
-
-    // the light: whichever of the sun or moon is up (they cross at the horizon, where both are ~0)
+  // the light: whichever of the sun or moon is up (they cross at the horizon, where both are ~0)
+  function lightOf({ sunP, moonP }) {
     const sunI = smooth(-0.03, 0.2, sunP.e), moonI = 0.55 * smooth(-0.03, 0.22, moonP.e);
-    const light = sunI >= moonI ? { ...sunP, I: sunI } : { ...moonP, I: moonI };
-    const lx = light.x * dpr, ly = light.y * dpr, I = light.I, e = Math.max(0, light.e);
+    const p = sunI >= moonI ? sunP : moonP;
+    return { x: p.x, y: p.y, e: Math.max(0, p.e), I: Math.max(sunI, moonI), sunI };
+  }
 
-    if (L) {
-      // sky: a diagonal from the top-left corner to the bottom-right
-      const g = ctx.createLinearGradient(0, 0, G.cw, G.ch);
-      g.addColorStop(0, P.top); g.addColorStop(0.4, P.upper); g.addColorStop(0.68, P.glow); g.addColorStop(0.92, P.haze); g.addColorStop(1, P.haze);
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, G.cw, G.ch);
+  // the sky, the grove and the light trails: the canvas
+  function paintSky(P, Lt) {
+    const dpr = G.dpr;
+    const lx = Lt.x * dpr, ly = Lt.y * dpr, I = Lt.I, e = Lt.e;
 
-      tint(L.far.cv, L.far.x, L.far.y, G.cw, G.ch, P.far, 1);
+    // sky: a diagonal from the top-left corner to the bottom-right
+    const g = ctx.createLinearGradient(0, 0, G.cw, G.ch);
+    g.addColorStop(0, P.top); g.addColorStop(0.4, P.upper); g.addColorStop(0.68, P.glow); g.addColorStop(0.92, P.haze); g.addColorStop(1, P.haze);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, G.cw, G.ch);
 
-      // the grove's cast shadow, thrown away from the light; long when the light is low
-      if (I > 0.02) {
-        const gx = (G.ox + GROVE.x * G.s) * dpr, gy = (G.oy + GROVE.y * G.s) * dpr;
-        let vx = gx - lx, vy = Math.max(0, gy - ly) * 0.5; // thrown sideways and down, never up the sky
-        const len = Math.hypot(vx, vy) || 1;
-        const reach = (60 + 260 * (1 - e)) * G.s * dpr;
-        vx = (vx / len) * reach; vy = (vy / len) * reach;
-        sctx.globalCompositeOperation = "source-over";
-        sctx.clearRect(0, 0, G.cw, G.ch);
-        sctx.drawImage(L.far.cv, L.far.x, L.far.y);
-        sctx.globalCompositeOperation = "source-in";
-        sctx.drawImage(L.caster, vx, vy);
-        sctx.fillStyle = P.shade;
-        sctx.fillRect(0, 0, G.cw, G.ch);
-        ctx.globalAlpha = I * 0.62;
-        ctx.drawImage(scratch, 0, 0);
-        ctx.globalAlpha = 1;
-      }
+    tint(L.far.cv, L.far.x, L.far.y, G.cw, G.ch, P.far, 1);
 
-      tint(L.trunks.cv, L.trunks.x, L.trunks.y, G.cw, G.ch, mixHex(P, "lit", "shade", 0.55), 1);
-
-      const leaf = mixHex(P, "lit", "rim", 0.16 + 0.12 * I);
-      const shadeA = I * 0.94;
-      const k = 0.42 + 0.36 * (1 - e); // how far round the crown the shadow reaches: more when the light is low
-      for (const c of L.crowns) {
-        const w = c.cv.width, h = c.cv.height;
-        // direction to the light, softened when the light sits right in front of the crown
-        let vx = lx - c.cx, vy = ly - c.cy;
-        const d = Math.max(Math.hypot(vx, vy), c.rx * 1.1);
-        vx /= d; vy /= d;
-        tint(c.cv, c.x, c.y, w, h, P.lit, 1);
-        tint(c.specks, c.x, c.y, w, h, leaf, 0.85);
-        crescent(c.cv, c.x, c.y, w, h, vx * c.rx * k, vy * c.ry * k, P.shade, shadeA);
-        const rim = c.rx * (0.035 + 0.045 * (1 - e));
-        crescent(c.cv, c.x, c.y, w, h, -vx * rim, -vy * rim, P.rim, I);
-      }
-
-      // Made in Heaven: the sun and moon smear into flat bands as the days fly by
-      if (logV > 3.5) {
-        const a = smooth(3.5, 5.5, logV), span = Math.min(0.13, (Math.exp(logV) * 1000 / DAY_MS) * 0.09);
-        ctx.lineCap = "round";
-        for (const [which, color, D, alpha] of [["sunP", getRed(), G.sunD, a], ["moonP", P.rim, G.moonD, a * 0.8]]) {
-          ctx.beginPath();
-          for (let i = 0; i <= 24; i++) {
-            const p = bodyAt(clock - span * (1 - i / 24))[which];
-            if (i) ctx.lineTo(p.x * dpr, p.y * dpr); else ctx.moveTo(p.x * dpr, p.y * dpr);
-          }
-          ctx.strokeStyle = color; ctx.lineWidth = D * dpr * 0.72; ctx.globalAlpha = alpha;
-          ctx.stroke();
-          ctx.globalAlpha = 1;
-        }
-      }
+    // the grove's cast shadow, thrown away from the light; long when the light is low
+    if (I > 0.02) {
+      const gx = (G.ox + GROVE.x * G.s) * dpr, gy = (G.oy + GROVE.y * G.s) * dpr;
+      let vx = gx - lx, vy = Math.max(0, gy - ly) * 0.5; // thrown sideways and down, never up the sky
+      const len = Math.hypot(vx, vy) || 1;
+      const reach = (60 + 260 * (1 - e)) * G.s * dpr;
+      vx = (vx / len) * reach; vy = (vy / len) * reach;
+      sctx.globalCompositeOperation = "source-over";
+      sctx.clearRect(0, 0, G.cw, G.ch);
+      sctx.drawImage(L.far.cv, L.far.x, L.far.y);
+      sctx.globalCompositeOperation = "source-in";
+      sctx.drawImage(L.caster, vx, vy);
+      sctx.fillStyle = P.shade;
+      sctx.fillRect(0, 0, G.cw, G.ch);
+      ctx.globalAlpha = I * 0.62;
+      ctx.drawImage(scratch, 0, 0);
+      ctx.globalAlpha = 1;
     }
 
-    // the discs
-    place(sun, sunP, G.sunD, v => (sunShown = v), sunShown);
-    place(moon, moonP, G.moonD, v => (moonShown = v), moonShown);
-    // the moon's phase: a flat shadow disc sliding across, never quite new
-    const ph = clock * 0.13 + 0.3, full = (1 - Math.cos(2 * Math.PI * ph)) / 2;
-    const side = Math.sin(2 * Math.PI * ph) >= 0 ? -1 : 1;
-    moonShade.style.transform = `translateX(${(side * (0.2 + 0.9 * full) * G.moonD).toFixed(1)}px)`;
+    tint(L.trunks.cv, L.trunks.x, L.trunks.y, G.cw, G.ch, mixHex(P, "lit", "shade", 0.55), 1);
 
-    // the name and the parapet take the light
+    const leaf = mixHex(P, "lit", "rim", 0.16 + 0.12 * I);
+    const shadeA = I * 0.94;
+    const k = 0.42 + 0.36 * (1 - e); // how far round the crown the shadow reaches: more when the light is low
+    for (const c of L.crowns) {
+      const w = c.cv.width, h = c.cv.height;
+      // direction to the light, softened when the light sits right in front of the crown
+      let vx = lx - c.cx, vy = ly - c.cy;
+      const d = Math.max(Math.hypot(vx, vy), c.rx * 1.1);
+      vx /= d; vy /= d;
+      tint(c.cv, c.x, c.y, w, h, P.lit, 1);
+      tint(c.specks, c.x, c.y, w, h, leaf, 0.85);
+      crescent(c.cv, c.x, c.y, w, h, vx * c.rx * k, vy * c.ry * k, P.shade, shadeA);
+      const rim = c.rx * (0.035 + 0.045 * (1 - e));
+      crescent(c.cv, c.x, c.y, w, h, -vx * rim, -vy * rim, P.rim, I);
+    }
+
+    // Made in Heaven: the sun and moon smear into flat bands behind them as the days fly by,
+    // whichever way time is running
+    const lr = Math.log(Math.max(1, Math.abs(rate)));
+    if (lr > 3.5) {
+      const a = smooth(3.5, 5.5, lr), dir = Math.sign(rate), span = Math.min(0.13, (Math.abs(rate) * 1000 / DAY_MS) * 0.09);
+      ctx.lineCap = "round";
+      for (const [which, color, D, alpha] of [["sunP", getRed(), G.sunD, a], ["moonP", P.rim, G.moonD, a * 0.8]]) {
+        ctx.beginPath();
+        for (let i = 0; i <= 24; i++) {
+          const p = bodyAt(clock - dir * span * (1 - i / 24))[which];
+          if (i) ctx.lineTo(p.x * dpr, p.y * dpr); else ctx.moveTo(p.x * dpr, p.y * dpr);
+        }
+        ctx.strokeStyle = color; ctx.lineWidth = D * dpr * 0.72; ctx.globalAlpha = alpha;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+
+  // the name and the parapet take the light
+  let lastName = "", lastStone = "";
+  function paintWall(P, Lt) {
     if (P.name !== lastName) { nameEl.style.color = P.name; lastName = P.name; }
     if (P.stone !== lastStone) {
       lastStone = P.stone;
       wall.style.setProperty("--stone", P.stone);
-      wall.style.setProperty("--stone-light", mixHex(P, "stone", "rim", 0.1 + 0.22 * sunI));
+      wall.style.setProperty("--stone-light", mixHex(P, "stone", "rim", 0.1 + 0.22 * Lt.sunI));
       wall.style.setProperty("--stone-shadow", mixHex(P, "stone", "shade", 0.32));
     }
+  }
 
-    // the urn: a hard shadow on the side away from the light, a glint on the side facing it,
-    // and a cast shadow down the coping
-    if (G.urn) {
-      let vx = light.x - G.urn.cx, vy = light.y - G.urn.cy;
-      const len = Math.hypot(vx, vy) || 1;
-      vx /= len; vy /= len;
-      const kk = 0.55 + 0.5 * (1 - e);
-      urnOff.setAttribute("transform", `translate(${(vx * 22 * kk).toFixed(1)} ${(vy * 15 * kk).toFixed(1)})`);
-      urnShade.style.fill = P.shade;
-      urnShade.style.opacity = (I * 0.72).toFixed(2);
-      urnGlint.setAttribute("transform", `translate(${(40 + vx * 21).toFixed(1)} ${(22 + Math.min(vy, -0.2) * 13).toFixed(1)}) rotate(${(Math.atan2(vy, vx) * 57.3 + 90).toFixed(0)}) scale(1.35)`);
-      urnGlint.style.fill = mixHex(P, "rim", "name", 0.5);
-      urnGlint.style.opacity = I.toFixed(2);
-      const f = G.urn.w / 80, x0 = G.urn.x + 20 * f, x1 = G.urn.x + 60 * f;
-      const lean = -vx * (8 + 46 * (1 - e)) * f, drop = 4 + 16 * (1 - e);
-      cast.setAttribute("points", `${f1(x0)},0 ${f1(x1)},0 ${f1(x1 + lean)},14 ${f1(x1 + lean * 1.3)},${f1(14 + drop)} ${f1(x0 + lean * 1.3)},${f1(14 + drop)} ${f1(x0 + lean)},14`);
-      cast.style.fill = P.shade;
-      cast.style.opacity = (I * 0.3).toFixed(2);
-    }
+  // the urn: a hard shadow on the side away from the light, a glint on the side facing it,
+  // and a cast shadow down the coping. Worked out in the urn's own tilted frame, so the
+  // shading stays put on the stone while it tips.
+  function paintUrn(P, Lt) {
+    if (!G.urn) return;
+    const U = G.urn, th = (shownTilt * Math.PI) / 180, c = Math.cos(th), sn = Math.sin(th);
+    const bx = U.px + U.d * sn, by = U.py - U.d * c; // the bowl's centre, swung about the foot
+    let vx = Lt.x - bx, vy = Lt.y - by;
+    const len = Math.hypot(vx, vy) || 1;
+    vx /= len; vy /= len;
+    const ux = c * vx + sn * vy, uy = -sn * vx + c * vy; // the light, seen from the tilted urn
+    const e = Lt.e, I = Lt.I;
+    const kk = 0.55 + 0.5 * (1 - e);
+    urnOff.setAttribute("transform", `translate(${(ux * 22 * kk).toFixed(2)} ${(uy * 15 * kk).toFixed(2)})`);
+    urnShade.style.fill = P.shade;
+    urnShade.style.opacity = (I * 0.72).toFixed(2);
+    urnGlint.setAttribute("transform", `translate(${(40 + ux * 21).toFixed(2)} ${(22 + Math.min(uy, -0.2) * 13).toFixed(2)}) rotate(${(Math.atan2(uy, ux) * 57.3 + 90).toFixed(1)}) scale(1.35)`);
+    urnGlint.style.fill = mixHex(P, "rim", "name", 0.5);
+    urnGlint.style.opacity = I.toFixed(2);
+    // the foot stays where it is; the shadow of the bowl swings with the tilt
+    const f = U.w / 80, x0 = U.x + 20 * f, x1 = U.x + 60 * f;
+    const lean = -vx * (8 + 46 * (1 - e)) * f + sn * U.h * 0.3, drop = 4 + 16 * (1 - e);
+    cast.setAttribute("points", `${f1(x0)},0 ${f1(x1)},0 ${f1(x1 + lean)},14 ${f1(x1 + lean * 1.3)},${f1(14 + drop)} ${f1(x0 + lean * 1.3)},${f1(14 + drop)} ${f1(x0 + lean)},14`);
+    cast.style.fill = P.shade;
+    cast.style.opacity = (I * 0.3).toFixed(2);
+  }
+
+  // the discs: every frame, transform only, sub-pixel
+  let sunShown = null, moonShown = null, sunTx = "", moonTx = "", shadeTx = "";
+  function placeDiscs({ sunP, moonP }, move) {
+    place(sun, sunP, G.sunD, v => (sunShown = v), sunShown, "sun", move);
+    place(moon, moonP, G.moonD, v => (moonShown = v), moonShown, "moon", move);
+    // the moon's phase: a flat shadow disc sliding across, never quite new
+    const ph = clock * 0.13 + 0.3, full = (1 - Math.cos(2 * Math.PI * ph)) / 2;
+    const side = Math.sin(2 * Math.PI * ph) >= 0 ? -1 : 1;
+    const tx = `translate3d(${(side * (0.2 + 0.9 * full) * G.moonD).toFixed(2)}px, 0, 0)`;
+    if (tx !== shadeTx) { moonShade.style.transform = tx; shadeTx = tx; }
+  }
+  function place(el, p, D, set, shown, which, move) {
+    const visible = p.y - D / 2 < G.wallTop + 4;
+    if (visible !== shown) { el.style.visibility = visible ? "" : "hidden"; set(visible); }
+    if (!visible || !move) return;
+    const tx = discTx(p, D);
+    if (which === "sun") { if (tx === sunTx) return; sunTx = tx; } else { if (tx === moonTx) return; moonTx = tx; }
+    el.style.transform = tx;
   }
   let red = "";
   function getRed() { return red || (red = getComputedStyle(root).getPropertyValue("--red").trim() || "#e0381f"); }
-  function place(el, p, D, set, shown) {
-    const visible = p.y - D / 2 < G.wallTop + 4;
-    if (visible !== shown) { el.style.visibility = visible ? "" : "hidden"; set(visible); }
-    if (visible) el.style.transform = `translate3d(${(p.x - D / 2).toFixed(1)}px, ${(p.y - D / 2).toFixed(1)}px, 0)`;
+
+  // full: repaint the canvas and the wall too; otherwise just the discs (and the urn if it
+  // moved). move: write the disc transforms (off while WAAPI glides them)
+  function frame(full, urnMoved, move = true) {
+    if (!G) return;
+    const B = bodyAt(clock);
+    placeDiscs(B, move);
+    if (!full && !urnMoved) return;
+    const P = palette(B.s), Lt = lightOf(B);
+    if (full) {
+      if (L) paintSky(P, Lt);
+      paintWall(P, Lt);
+    }
+    paintUrn(P, Lt);
   }
+  const render = () => frame(true, true);
 
   // ---------- the clock ----------
   let still = reduce.matches;
@@ -430,15 +471,14 @@
   } catch (e) { clock = unwarp(pinT ?? (still ? STILL_S : START_S)); }
   const save = () => { if (pinT === null && !still) try { sessionStorage.setItem("sky-clock", String(clock)); } catch (e) {} };
 
-  // Easter egg (Made in Heaven): time accelerates. Hold the sun or moon and it speeds up the
-  // longer you hold, or type "heaven" for a full run. logV is log(time multiplier).
+  // Typing "heaven" gives a full run: time accelerates for 3.6s up to the peak, holds, then
+  // eases back. logV is log(time multiplier).
   const LOG_MAX = Math.log(700); // at the peak a day passes in about 0.7s
   let logV = 0, egg = null;
   function stepEgg(dt) {
     if (!egg) return;
     const k = dt / 1000;
-    if (egg.mode === "hold") logV = Math.min(LOG_MAX, logV + k * 1.6);
-    else if (egg.mode === "auto") {
+    if (egg.mode === "auto") {
       egg.t += k;
       if (egg.t < 3.6) logV = Math.min(LOG_MAX, logV + k * (LOG_MAX / 3.6));
       else if (egg.t > 6) egg.mode = "fall";
@@ -448,78 +488,248 @@
     }
   }
 
-  let last = performance.now(), timer = 0, raf = 0;
-  function step(now) {
-    timer = raf = 0;
-    const dt = Math.min(250, now - last);
-    last = now;
-    stepEgg(dt);
-    const running = pinT === null || egg;
-    if (running) clock += (dt * Math.exp(logV) * (logV > 0 ? 1 : SPEED)) / DAY_MS;
-    render();
-    schedule();
+  // ---------- the lever ----------
+  // The tilt is the one source of truth: time speed is derived from it every frame, so speed
+  // eases back to normal exactly as the urn springs upright. While held, the urn follows the
+  // pointer 1:1 (rubber-banding past full tilt); on release a spring seeded with the release
+  // velocity brings it back, and it can be caught again mid-swing.
+  const MAX_TILT = 24;                       // degrees at full speed
+  const DEAD = 0.04;                         // the first ~1 degree does nothing
+  const OMEGA = (2 * Math.PI) / 0.5, ZETA = 0.7; // ~0.5s spring, bounce 0.3 (a small, heavy-ish object)
+  const KEY_RAMP = MAX_TILT / 1.4;           // keyboard: degrees per second while an arrow is held
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  let tilt = 0, tiltV = 0, shownTilt = 0;    // degrees, degrees/s; shown includes the hover wobble
+  let drag = null, keyDir = 0, wob = null, wobbled = false, stillArmed = true;
+
+  function leverRate() {
+    const u = Math.max(-1, Math.min(1, tilt / MAX_TILT));
+    const a = Math.max(0, Math.abs(u) - DEAD) / (1 - DEAD);
+    return a ? Math.sign(u) * (Math.exp(a * LOG_MAX) - 1) : 0;
   }
-  function schedule() {
-    clearTimeout(timer); cancelAnimationFrame(raf); timer = raf = 0;
-    if (document.hidden || still) return;
-    if (pinT !== null && !egg) return;
-    if (logV > 0.5) raf = requestAnimationFrame(step); // fast time needs every frame
-    else timer = setTimeout(() => step(performance.now()), TICK_MS);
+  function baseRate() { return logV > 0 ? Math.exp(logV) : pinT !== null ? 0 : SPEED; }
+  let rate = baseRate();
+
+  const band = raw => { // rubber-band past full tilt: a fifth of the motion, never more than 8 degrees over
+    const a = Math.abs(raw), over = a - MAX_TILT;
+    return over <= 0 ? raw : Math.sign(raw) * (MAX_TILT + 8 * (1 - 1 / (1 + over * 0.025)));
+  };
+  const leverBusy = () => !!(drag || keyDir || wob || tilt || tiltV);
+
+  function stepLever(dt) {
+    const k = dt / 1000, before = shownTilt;
+    if (drag) {
+      // tilt was set by the pointer
+    } else if (keyDir) {
+      tilt = Math.max(-MAX_TILT, Math.min(MAX_TILT, tilt + keyDir * KEY_RAMP * k));
+      tiltV = 0;
+    } else if (tilt || tiltV) {
+      // the spring home; reduced motion gets a quick critically damped settle, no bounce
+      const w = still ? 16 : OMEGA, z = still ? 1 : ZETA;
+      const n = Math.max(1, Math.ceil(k / 0.004)), h = k / n;
+      for (let i = 0; i < n; i++) { tiltV += (-w * w * tilt - 2 * z * w * tiltV) * h; tilt += tiltV * h; }
+      if (Math.abs(tilt) < 0.02 && Math.abs(tiltV) < 0.5) tilt = tiltV = 0;
+    }
+    let wv = 0;
+    if (wob) {
+      wob.t += k;
+      if (wob.t > 1.1) wob = null;
+      else wv = 1.6 * Math.sin((2 * Math.PI * wob.t) / 0.36) * Math.exp(-wob.t / 0.26);
+    }
+    shownTilt = tilt + wv;
+    if (shownTilt === before) return false;
+    urn.style.transform = shownTilt ? `rotate(${shownTilt.toFixed(3)}deg)` : "";
+    if (still) stillStep();
+    return true;
   }
 
-  function nextStill() { // reduced motion: no strobing, just the next phase of the day
-    const s = warp(clock);
-    const i = STILL_PHASES.findIndex(p => Math.abs(p - s) < 0.01);
-    clock = unwarp(STILL_PHASES[(i + 1) % STILL_PHASES.length]);
+  // reduced motion: no fast time; each tip past halfway steps one phase of the day that way
+  function stillStep() {
+    const u = tilt / MAX_TILT;
+    if (stillArmed && Math.abs(u) >= 0.5) { stillArmed = false; nextStill(Math.sign(u)); }
+    else if (Math.abs(u) < 0.2) stillArmed = true;
+  }
+  function nextStill(dir) { // no strobing, just the next (or previous) phase of the day
+    const s = warp(clock), n = STILL_PHASES.length;
+    let i = 0, best = 2;
+    STILL_PHASES.forEach((p, j) => { const d = Math.min(Math.abs(p - s), 1 - Math.abs(p - s)); if (d < best) { best = d; i = j; } });
+    clock = unwarp(STILL_PHASES[(i + dir + n) % n]);
     render();
   }
-  function press() {
-    if (still) return nextStill();
-    egg = { mode: "hold" };
-    last = performance.now();
-    schedule();
+
+  let ariaText = "";
+  function updateAria() {
+    const now = Math.round((tilt / MAX_TILT) * 100);
+    let text;
+    if (still) text = now > 20 ? "stepping the day forward" : now < -20 ? "stepping the day back" : "time still";
+    else {
+      const r = rate, m = Math.abs(r);
+      text = !leverRate() ? "time running normally"
+        : m < 1 ? "time nearly stopped"
+        : (r > 0 ? "time running forward" : "time running backwards") + (m < 4 ? ", slowly" : m < 60 ? ", fast" : ", very fast");
+    }
+    lever.setAttribute("aria-valuenow", String(Math.max(-100, Math.min(100, now))));
+    if (text !== ariaText) { lever.setAttribute("aria-valuetext", text); ariaText = text; }
   }
-  function release() { if (egg && egg.mode === "hold") egg.mode = "fall"; }
-  for (const d of [sun, moon]) {
-    d.addEventListener("pointerdown", e => {
-      if (e.button) return;
-      e.preventDefault();
-      try { d.setPointerCapture(e.pointerId); } catch (_) {}
-      press();
-    });
-    d.addEventListener("pointerup", release);
-    d.addEventListener("pointercancel", release);
-    d.addEventListener("lostpointercapture", release);
-    d.addEventListener("contextmenu", e => e.preventDefault());
+
+  function grab(e) {
+    if (e.button || drag) return;
+    e.preventDefault();
+    try { lever.setPointerCapture(e.pointerId); } catch (_) {}
+    // catch it wherever it is, mid-spring or mid-wobble
+    tilt = shownTilt; tiltV = 0; wob = null; keyDir = 0;
+    const R = Math.max(G.urn ? G.urn.py - e.clientY : 0, (G.urn ? G.urn.h : 60) * 0.55);
+    drag = { id: e.pointerId, x0: e.clientX, t0: tilt, R, samples: [[e.timeStamp, tilt]] };
+    root.classList.add("grabbing");
+    wake();
   }
+  function move(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    // the point you grabbed moves sideways with the pointer: angle about the foot, 1:1
+    tilt = band(drag.t0 + (Math.atan2(e.clientX - drag.x0, drag.R) * 180) / Math.PI);
+    const s = drag.samples;
+    s.push([e.timeStamp, tilt]);
+    while (s.length > 2 && e.timeStamp - s[0][0] > 90) s.shift();
+  }
+  function letGo(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    const s = drag.samples, a = s[0], b = s[s.length - 1];
+    const fresh = e && e.type === "pointerup" && e.timeStamp - b[0] < 60 && b[0] > a[0];
+    tiltV = !still && fresh ? Math.max(-480, Math.min(480, ((b[1] - a[1]) / (b[0] - a[0])) * 1000)) : 0;
+    drag = null;
+    root.classList.remove("grabbing");
+    wake();
+  }
+  lever.addEventListener("pointerdown", grab);
+  lever.addEventListener("pointermove", move);
+  lever.addEventListener("pointerup", letGo);
+  lever.addEventListener("pointercancel", letGo);
+  lever.addEventListener("lostpointercapture", letGo);
+  lever.addEventListener("contextmenu", e => e.preventDefault());
+  lever.addEventListener("dragstart", e => e.preventDefault());
+  lever.addEventListener("pointerenter", e => {
+    // the first time a mouse finds the urn, it rocks a degree or two on its foot
+    if (wobbled || drag || still || e.pointerType !== "mouse" || !fine.matches) return;
+    wobbled = true;
+    wob = { t: 0 };
+    wake();
+  });
+  lever.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    if (drag) return;
+    keyDir = e.key === "ArrowRight" ? 1 : -1;
+    wob = null;
+    wake();
+  });
+  lever.addEventListener("keyup", e => {
+    if ((e.key === "ArrowLeft" && keyDir === -1) || (e.key === "ArrowRight" && keyDir === 1)) { keyDir = 0; wake(); }
+  });
+  lever.addEventListener("blur", () => { if (keyDir) { keyDir = 0; wake(); } });
+
+  // ---------- the loop ----------
+  // Two cadences. At normal speed with the urn at rest ("calm"), a 10Hz timer advances the
+  // clock and repaints the canvas, and the discs glide between ticks on the compositor: each
+  // gets a one-second linear WAAPI segment along its arc, reissued before it runs out, so the
+  // main thread does almost nothing per frame. Otherwise (the urn moving, "heaven", fast debug
+  // speeds) a requestAnimationFrame loop moves the discs itself every frame, the canvas
+  // repaints on its own cadence (paintEvery), and the urn's shading follows its tilt.
+  const SEG_MS = 1000;
+  let last = 0, lastPaint = -Infinity, raf = 0, timer = 0, segEnd = 0, anims = [];
+  const isCalm = () => !still && !egg && !leverBusy() && Math.abs(baseRate()) <= 1.5;
+  // how often the canvas repaints in the fast loop: faster as time speeds up (the light moves
+  // visibly between paints), capped at 30 a second until the discs smear into trails (~33x),
+  // which are painted on the canvas and must keep up with the discs every frame
+  const paintEvery = m => (m > 33 ? 0 : Math.max(33, TICK_MS / Math.max(1, m)));
+
+  const discTx = (p, D) => `translate3d(${(p.x - D / 2).toFixed(2)}px, ${(p.y - D / 2).toFixed(2)}px, 0)`;
+  function glide(now) {
+    if (now < segEnd - TICK_MS * 1.5) return;
+    const a = bodyAt(clock), b = bodyAt(clock + (SEG_MS * rate) / DAY_MS);
+    const opts = { duration: SEG_MS, easing: "linear", fill: "forwards" };
+    const next = [
+      sun.animate([{ transform: discTx(a.sunP, G.sunD) }, { transform: discTx(b.sunP, G.sunD) }], opts),
+      moon.animate([{ transform: discTx(a.moonP, G.moonD) }, { transform: discTx(b.moonP, G.moonD) }], opts),
+    ];
+    anims.forEach(x => x.cancel());
+    anims = next;
+    segEnd = now + SEG_MS;
+  }
+  function stopGlide() { // hand the discs back to per-frame style writes, at the current time
+    if (!anims.length) return;
+    anims.forEach(x => x.cancel());
+    anims = []; segEnd = 0; sunTx = moonTx = "";
+    if (G) placeDiscs(bodyAt(clock), true);
+  }
+
+  function step(now) {
+    raf = timer = 0;
+    const dt = Math.min(250, Math.max(0, now - last));
+    last = now;
+    stepEgg(dt);
+    const urnMoved = stepLever(dt);
+    rate = baseRate() + leverRate();
+    if (!still) clock += (dt * rate) / DAY_MS;
+    let full;
+    if (G && isCalm()) {
+      full = true;
+      frame(true, urnMoved, false);
+      glide(now);
+    } else {
+      stopGlide();
+      full = !still && now - lastPaint >= paintEvery(Math.abs(rate)) - 4;
+      frame(full, urnMoved, true);
+    }
+    if (full) lastPaint = now;
+    if (urnMoved || full) updateAria();
+    next();
+  }
+  function next() {
+    if (!needsLoop()) return;
+    if (isCalm()) timer = setTimeout(() => step(performance.now()), anims.length ? TICK_MS : 0);
+    else raf = requestAnimationFrame(step);
+  }
+  function needsLoop() {
+    if (document.hidden) return false;
+    if (leverBusy()) return true;
+    return !still && (pinT === null || !!egg);
+  }
+  function wake() { // (re)start the loop from an event; switch a calm timer to frames at once
+    if (raf || !needsLoop()) return;
+    if (timer) {
+      if (isCalm()) return;
+      clearTimeout(timer); timer = 0;      // keep `last`: dt runs from the previous tick
+    } else last = performance.now();
+    next();
+  }
+  function sleep() { cancelAnimationFrame(raf); clearTimeout(timer); raf = timer = 0; stopGlide(); }
+
   let typed = "";
   addEventListener("keydown", e => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
     typed = (typed + e.key.toLowerCase()).slice(-6);
     if (typed !== "heaven") return;
     typed = "";
-    if (still) return nextStill();
+    if (still) return nextStill(1);
     egg = { mode: "auto", t: 0 };
-    last = performance.now();
-    schedule();
+    wake();
   });
 
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { save(); schedule(); }
-    else { last = performance.now(); schedule(); }
+    if (document.hidden) { save(); sleep(); }
+    else wake();
   });
   addEventListener("pagehide", save);
   reduce.addEventListener("change", () => {
     still = reduce.matches;
-    egg = null; logV = 0;
+    egg = null; logV = 0; wob = null;
     if (still && pinT === null) clock = unwarp(STILL_S);
+    rate = baseRate() + leverRate();
     render();
-    last = performance.now();
-    schedule();
+    sleep(); wake();
   });
 
   new ResizeObserver(layout).observe(wall);
   addEventListener("resize", layout);
   layout();
-  schedule();
+  wake();
 })();
