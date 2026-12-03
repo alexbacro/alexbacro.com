@@ -17,8 +17,9 @@ npm run demo       # re-render the three demo tracks and sleeves (already commit
 
 - **Drag the arm** onto the record. It follows the pointer 1:1, resists past its end stops, and settles with a little spring when you let go. Release it over the grooves and the cue lowers it. Release it anywhere else and it swings back to the rest. A flick toward the rest sends it home too.
 - **Tap the arm**, or focus it and press Enter/Space, to cue the lead-in automatically. Do the same while it's playing to lift it and send it home.
+- **The song starts as the stylus lands**, under the needle-drop thump and a short skid, then plays clean. No surface noise runs under it.
 - **Where you drop it is where the song starts.** The edge is the beginning, halfway in is halfway through. While it plays, the arm creeps inward with the song. At the end, it rides the locked groove (a soft thump every turn) until you lift it, or for 40 seconds.
-- Every drop is a new random song. The platter spins up when the arm leaves its rest and coasts down when it's back.
+- Every drop is a new random song. The platter turns at 45 rpm. It spins up when the arm leaves its rest and coasts down when it's back.
 - With `prefers-reduced-motion`, the platter doesn't visibly spin, the arm moves without springs, and the sleeve fades in instead of irising.
 
 ## Your own music
@@ -39,7 +40,7 @@ Code-complete, and off until `VITE_SPOTIFY_CLIENT_ID` is set. It needs Premium a
 |---|---|
 | `src/Turntable.tsx` | The deck: SVG plinth and tonearm, CSS platter and record, the drag gesture, platter inertia, one rAF loop that writes transforms directly |
 | `src/geometry.ts` | Arm pivot, length and angles, mapping between stylus radius and song position |
-| `src/audio/engine.ts` | Web Audio: needle-drop thump, skid, crackle bed, lift tick, locked groove, and the music bus the library plays through |
+| `src/audio/engine.ts` | Web Audio: needle-drop thump, skid, lift tick, locked groove, and the music bus the library plays through |
 | `src/sources/types.ts` | `MusicSource`, the one interface the page talks to |
 | `src/sources/library.ts` | The crate: `public/library/manifest.json` (or the demo) |
 | `src/sources/spotify.ts`, `spotifyAuth.ts` | Spotify liked songs through the Web Playback SDK, with PKCE sign-in |

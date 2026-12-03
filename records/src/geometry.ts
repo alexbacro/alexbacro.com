@@ -15,6 +15,10 @@ export const R = {
 export const PIVOT = { x: 842, y: 150 }
 export const ARM_LENGTH = 430 // pivot to stylus
 
+/** Platter speed. 45 rpm: a real speed, and it reads as turning where 33 1/3 looked sluggish. */
+export const RPM = 45
+export const REV_S = 60 / RPM // one revolution, in seconds
+
 export const REST_ANGLE = 90 // pointing straight down onto the arm rest
 export const DRAG_MIN = 86
 export const DRAG_MAX = 142

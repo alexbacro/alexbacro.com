@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import {
-  CENTER, DRAG_MAX, DRAG_MIN, LEAD_IN_ANGLE, PIVOT, R, REST_ANGLE, RUNOUT_ANGLE, VIEW,
+  CENTER, DRAG_MAX, DRAG_MIN, LEAD_IN_ANGLE, PIVOT, R, REST_ANGLE, RPM, RUNOUT_ANGLE, VIEW,
   angleForFraction, overGrooves, songFraction,
 } from './geometry'
 
@@ -24,10 +24,33 @@ interface Props {
 
 type Phase = 'rest' | 'held' | 'moving' | 'lowering' | 'playing' | 'landing'
 
-const RPM_DEG = (100 / 3) * 6 // 33 1/3 rpm in degrees per second
+const RPM_DEG = RPM * 6 // degrees per second
 const LIFT_UP_S = 0.12 // finger lift: quick
-const CUE_DOWN_S = 0.45 // damped cue: the stylus settles, it doesn't fall
+const CUE_DOWN_S = 0.2 // the cue lowers fast and eases onto the vinyl
+// The cue starts down once the arm is this close to where it's going; the spring finishes the
+// last fraction of a degree while the stylus lands. Waiting for a full settle read as lag.
+const LOWER_WITHIN_DEG = 1.5
+const LOWER_BELOW_DEG_S = 30
 const MAX_DROP_FRACTION = 0.9
+
+/** CSS cubic-bezier(x1, y1, x2, y2) as a function of progress 0..1. */
+function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
+  const bx = (t: number) => ((1 - 3 * x2 + 3 * x1) * t + (3 * x2 - 6 * x1)) * t * t + 3 * x1 * t
+  const by = (t: number) => ((1 - 3 * y2 + 3 * y1) * t + (3 * y2 - 6 * y1)) * t * t + 3 * y1 * t
+  const dx = (t: number) => (3 * (1 - 3 * x2 + 3 * x1) * t + 2 * (3 * x2 - 6 * x1)) * t + 3 * x1
+  return (x: number) => {
+    if (x <= 0) return 0
+    if (x >= 1) return 1
+    let t = x
+    for (let i = 0; i < 8; i++) {
+      const d = dx(t)
+      if (Math.abs(d) < 1e-6) break
+      t = Math.min(1, Math.max(0, t - (bx(t) - x) / d))
+    }
+    return by(t)
+  }
+}
+const easeOut = cubicBezier(0.23, 1, 0.32, 1) // --ease-out in site/theme.css
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 /** Past the end stops the arm moves a fifth as far: resistance, not a wall. */
@@ -47,7 +70,8 @@ export const Turntable = forwardRef<TurntableHandle, Props>(function Turntable(p
   const m = useRef({
     phase: 'rest' as Phase,
     angle: REST_ANGLE, vel: 0, target: REST_ANGLE, bounce: false,
-    lift: 0, liftGoal: 0,
+    lift: 0, liftGoal: 0, liftFrom: 0, liftT: 0,
+    settling: false,
     platter: 0, omega: 0, motor: false,
     grab: null as null | { id: number; a0: number; p0: number; x: number; y: number; t: number; moved: boolean; from: Phase },
     samples: [] as { a: number; t: number }[],
@@ -75,12 +99,20 @@ export const Turntable = forwardRef<TurntableHandle, Props>(function Turntable(p
     }
   }
 
+  const setLift = (goal: number) => {
+    if (goal === m.liftGoal) return
+    m.liftGoal = goal
+    m.liftFrom = m.lift
+    m.liftT = 0
+  }
+
   const goTo = (target: number, { bounce = false, velocity = m.vel } = {}) => {
     m.phase = 'moving'
     m.target = target
     m.bounce = bounce
     m.vel = velocity
-    m.liftGoal = 1
+    m.settling = true
+    setLift(1)
     kick()
   }
 
@@ -99,16 +131,16 @@ export const Turntable = forwardRef<TurntableHandle, Props>(function Turntable(p
     if (!m.motor && m.omega < 2) m.omega = 0
     m.platter = (m.platter + m.omega * dt) % 360
 
-    // ---- the lift (finger lift / cue) ----
+    // ---- the lift (finger lift / cue), ease-out both ways ----
     if (m.lift !== m.liftGoal) {
-      const rate = m.liftGoal > m.lift ? 1 / LIFT_UP_S : 1 / CUE_DOWN_S
-      m.lift = m.liftGoal > m.lift ? Math.min(m.liftGoal, m.lift + rate * dt) : Math.max(m.liftGoal, m.lift - rate * dt)
+      m.liftT += dt / (m.liftGoal > m.liftFrom ? LIFT_UP_S : CUE_DOWN_S)
+      m.lift = m.liftT >= 1 ? m.liftGoal : m.liftFrom + (m.liftGoal - m.liftFrom) * easeOut(m.liftT)
     }
 
     // ---- the arm ----
-    if (m.phase === 'moving') {
+    if (m.settling) {
       if (reduce) { m.angle = m.target; m.vel = 0 }
-      else if (m.lift < 0.85) { /* clear the groove before swinging */ }
+      else if (m.phase === 'moving' && m.lift < 0.85) { /* clear the groove before swinging */ }
       else {
         // release phase: a spring seeded with the gesture's velocity. Bounce only after a drag.
         const k = 160, c = 2 * Math.sqrt(k) * (m.bounce ? 0.78 : 1)
@@ -119,17 +151,22 @@ export const Turntable = forwardRef<TurntableHandle, Props>(function Turntable(p
       if (Math.abs(m.angle - m.target) < 0.05 && Math.abs(m.vel) < 0.6) {
         m.angle = m.target
         m.vel = 0
-        m.liftGoal = 0
+        m.settling = false
+      }
+    }
+    if (m.phase === 'moving') {
+      if (!m.settling || (Math.abs(m.angle - m.target) < LOWER_WITHIN_DEG && Math.abs(m.vel) < LOWER_BELOW_DEG_S)) {
+        setLift(0)
         m.phase = m.target === REST_ANGLE ? 'landing' : 'lowering'
       }
     } else if (m.phase === 'lowering' && m.lift === 0) {
       m.phase = 'playing'
       m.endedAt = 0
-      p.onNeedleDown(songFraction(m.angle))
-    } else if (m.phase === 'landing' && m.lift === 0) {
+      p.onNeedleDown(songFraction(m.target))
+    } else if (m.phase === 'landing' && m.lift === 0 && !m.settling) {
       m.phase = 'rest'
       m.motor = false
-    } else if (m.phase === 'playing') {
+    } else if (m.phase === 'playing' && !m.settling) {
       const pr = p.getProgress()
       if (pr && !pr.ended) m.angle = Math.max(m.angle, angleForFraction(pr.f)) // the groove only pulls inward
       if (pr?.ended) {
@@ -140,7 +177,7 @@ export const Turntable = forwardRef<TurntableHandle, Props>(function Turntable(p
     }
 
     draw()
-    const busy = m.omega > 0 || m.phase !== 'rest' || m.lift !== m.liftGoal
+    const busy = m.omega > 0 || m.phase !== 'rest' || m.lift !== m.liftGoal || m.settling
     m.raf = busy && !document.hidden ? requestAnimationFrame(step) : 0
     if (!m.raf) m.last = 0
   }
@@ -175,8 +212,9 @@ export const Turntable = forwardRef<TurntableHandle, Props>(function Turntable(p
     const from = m.phase
     pickUp(from)
     m.phase = 'held'
-    m.liftGoal = 1
+    setLift(1)
     m.vel = 0
+    m.settling = false
     m.grab = { id: e.pointerId, a0: m.angle, p0: pointerAngle(e), x: e.clientX, y: e.clientY, t: performance.now(), moved: false, from }
     m.samples = [{ a: m.angle, t: performance.now() }]
     kick()

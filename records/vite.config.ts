@@ -14,7 +14,7 @@ const siteFonts = (): Plugin => ({
   name: 'site-fonts',
   configureServer(server) {
     server.middlewares.use('/fonts', (req, res, next) => {
-      const file = path.resolve(__dirname, '../site/fonts', path.basename(req.url ?? ''))
+      const file = path.resolve(import.meta.dirname, '../site/fonts', path.basename(req.url ?? ''))
       if (!fs.existsSync(file)) return next()
       res.setHeader('Content-Type', 'font/woff2')
       fs.createReadStream(file).pipe(res)
@@ -25,6 +25,7 @@ const siteFonts = (): Plugin => ({
 export default defineConfig({
   base: '/records/',
   build: { outDir: 'dist', emptyOutDir: true },
-  server: { host: '127.0.0.1', port: 5174, strictPort: true },
+  // fs.allow: main.tsx imports ../../site/ (theme.css, home-name.js)
+  server: { host: '127.0.0.1', port: 5174, strictPort: true, fs: { allow: ['..'] } },
   plugins: [react(), siteFonts()],
 })

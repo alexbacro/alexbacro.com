@@ -1,9 +1,9 @@
 // The turntable's own sounds, all synthesized with Web Audio so there's nothing to license:
-// the needle-drop thump, a short skid (scratch), surface crackle, the lift tick, and the
-// locked groove at the end of a side. Music from the library source also runs through here
-// (the music bus) so it can be faded in under the crackle.
+// the needle-drop thump, a short skid (scratch), the lift tick, and the locked groove at the
+// end of a side. Music from the library source also runs through here (the music bus), so it
+// can come in under the tail of the drop.
 
-const REV = 60 / (100 / 3) // one revolution at 33 1/3 rpm = 1.8 s
+import { REV_S } from '../geometry'
 
 export class DeckAudio {
   ctx: AudioContext | null = null
@@ -13,8 +13,6 @@ export class DeckAudio {
   private noise!: AudioBuffer
   private scratchFwd!: AudioBuffer
   private scratchBack!: AudioBuffer
-  private crackleBuf!: AudioBuffer
-  private crackle: { src: AudioBufferSourceNode; gain: GainNode } | null = null
   private lockTimer = 0
 
   /** Create/resume the context. Call from inside a user gesture. */
@@ -47,7 +45,6 @@ export class DeckAudio {
     const n = this.noise.getChannelData(0)
     for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1
     ;[this.scratchFwd, this.scratchBack] = makeScratchBuffers(ctx)
-    this.crackleBuf = makeCrackle(ctx)
   }
 
   private noiseBurst(t: number, dur: number, filter: BiquadFilterOptions, peak: number, decay: number, dest: AudioNode = this.sfx) {
@@ -77,7 +74,7 @@ export class DeckAudio {
     o.stop(t + decay * 8)
   }
 
-  /** Needle meets vinyl: a woofer thump, the stylus tick, then a short skid before it settles. */
+  /** Needle meets vinyl: a woofer thump, the stylus tick, then a short skid. The music starts under it. */
   drop() {
     const ctx = this.unlock()
     const t = ctx.currentTime + 0.01
@@ -85,7 +82,6 @@ export class DeckAudio {
     this.noiseBurst(t, 0.12, { type: 'lowpass', frequency: 170, Q: 0.9 }, 0.9, 0.035) // the body of the bump
     this.noiseBurst(t, 0.03, { type: 'bandpass', frequency: 2600, Q: 0.8 }, 0.35, 0.004) // stylus contact
     this.scratch(t + 0.045)
-    this.startCrackle(t + 0.03)
   }
 
   /** A short two-stroke skid: tonal noise pushed forward fast then dragged back, through a vinyl-ish band. */
@@ -111,39 +107,6 @@ export class DeckAudio {
     stroke(this.scratchBack, t + 0.15, 0.09, [0.3, 1.1, 1.3, 0.5, 0.2], 0.45)
   }
 
-  private startCrackle(t: number) {
-    const ctx = this.ctx!
-    if (this.crackle) this.stopCrackle(0.02)
-    const src = new AudioBufferSourceNode(ctx, { buffer: this.crackleBuf, loop: true })
-    const hp = new BiquadFilterNode(ctx, { type: 'highpass', frequency: 260, Q: 0.7 })
-    const lp = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 9000, Q: 0.5 })
-    const gain = new GainNode(ctx, { gain: 0 })
-    gain.gain.setValueAtTime(0, t)
-    gain.gain.linearRampToValueAtTime(0.9, t + 0.06)
-    src.connect(hp).connect(lp).connect(gain).connect(this.sfx)
-    src.start(t, Math.random() * 3)
-    this.crackle = { src, gain }
-  }
-
-  /** Once the music is in, the crackle sits back to a bed under it. */
-  settleCrackle(level = 0.42, seconds = 2.5) {
-    if (!this.ctx || !this.crackle) return
-    const g = this.crackle.gain.gain, t = this.ctx.currentTime
-    g.cancelScheduledValues(t)
-    g.setValueAtTime(g.value, t)
-    g.linearRampToValueAtTime(level, t + seconds)
-  }
-
-  private stopCrackle(fade: number) {
-    if (!this.ctx || !this.crackle) return
-    const { src, gain } = this.crackle, t = this.ctx.currentTime
-    gain.gain.cancelScheduledValues(t)
-    gain.gain.setValueAtTime(gain.gain.value, t)
-    gain.gain.linearRampToValueAtTime(0, t + fade)
-    src.stop(t + fade + 0.05)
-    this.crackle = null
-  }
-
   /** Fade the library music bus in or out. */
   fadeMusic(to: number, seconds: number) {
     if (!this.ctx) return
@@ -155,27 +118,25 @@ export class DeckAudio {
     else g.linearRampToValueAtTime(to, t + seconds)
   }
 
-  /** Stylus leaves the groove: a small tick, the crackle stops. */
+  /** Stylus leaves the groove: a small tick. */
   lift() {
     if (!this.ctx) return
     const t = this.ctx.currentTime + 0.005
     this.stopLockedGroove()
-    this.stopCrackle(0.03)
     this.noiseBurst(t, 0.03, { type: 'bandpass', frequency: 3200, Q: 1 }, 0.16, 0.003)
     this.noiseBurst(t, 0.06, { type: 'lowpass', frequency: 140 }, 0.3, 0.015)
   }
 
-  /** End of the side: the stylus rides the locked groove, a soft thump every revolution. */
+  /** End of the side: the stylus rides the locked groove, a quiet thump every revolution. */
   lockedGroove() {
     if (!this.ctx || this.lockTimer) return
-    this.settleCrackle(0.75, 1.5)
     const beat = () => {
       const t = this.ctx!.currentTime + 0.02
-      this.thud(t, 70, 40, 0.28, 0.05)
-      this.noiseBurst(t, 0.04, { type: 'bandpass', frequency: 1800, Q: 0.9 }, 0.12, 0.006)
+      this.thud(t, 70, 40, 0.16, 0.05)
+      this.noiseBurst(t, 0.04, { type: 'bandpass', frequency: 1800, Q: 0.9 }, 0.06, 0.006)
     }
     beat()
-    this.lockTimer = window.setInterval(beat, REV * 1000)
+    this.lockTimer = window.setInterval(beat, REV_S * 1000)
   }
 
   stopLockedGroove() {
@@ -213,33 +174,4 @@ function onePoleBandpass(sr: number, f: number) {
     lp = (1 - k) * hpOut + k * lp
     return lp * 3
   }
-}
-
-/** Three revolutions of surface noise: hiss that breathes with the rotation, ticks, pops, one recurring blemish. */
-function makeCrackle(ctx: AudioContext) {
-  const sr = ctx.sampleRate, len = Math.floor(sr * REV * 3)
-  const buf = ctx.createBuffer(2, len, sr)
-  for (let ch = 0; ch < 2; ch++) {
-    const d = buf.getChannelData(ch)
-    let pink = 0
-    for (let i = 0; i < len; i++) {
-      const t = i / sr
-      pink = 0.97 * pink + 0.03 * (Math.random() * 2 - 1)
-      d[i] = pink * 0.045 * (1 + 0.3 * Math.sin((2 * Math.PI * t) / REV))
-    }
-    const impulse = (at: number, amp: number, width: number, ring: number) => {
-      const i0 = Math.floor(at * sr), sign = Math.random() < 0.5 ? -1 : 1
-      for (let k = 0; k < width + ring && i0 + k < len; k++) {
-        const v = k < width ? 1 - k / width : Math.exp(-(k - width) / (ring / 4)) * Math.sin(k * 1.9) * 0.4
-        d[i0 + k] += sign * amp * v
-      }
-    }
-    // fine ticks, mostly tiny, occasionally sharp
-    for (let t = 0; t < len / sr; t += -Math.log(Math.random()) / 55) impulse(t, 0.02 + 0.2 * Math.random() ** 4, 1 + Math.floor(Math.random() * 3), 12)
-    // softer, rounder pops
-    for (let t = 0; t < len / sr; t += -Math.log(Math.random()) / 1.4) impulse(t, 0.12 + 0.22 * Math.random(), 6 + Math.floor(Math.random() * 14), 60)
-    // one scuff on the disc, heard once per revolution, slightly louder on the left
-    for (let r = 0; r < 3; r++) impulse(0.41 + r * REV, ch === 0 ? 0.3 : 0.22, 9, 80)
-  }
-  return buf
 }

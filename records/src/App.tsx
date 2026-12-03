@@ -7,15 +7,14 @@ import type { MusicSource, Track } from './sources/types'
 import { Turntable, type TurntableHandle } from './Turntable'
 
 const SOURCE_KEY = 'records.source'
-const SONG_DELAY_MS = 900 // thump, skid, a beat of crackle, then the song
-const FADE_IN_MS = 2600
+// The song starts the moment the stylus lands, under the thump and skid. A short rise only
+// keeps it from clicking in; anything longer reads as a wait.
+const FADE_IN_MS = 150
 const RUNOUT_MS = 40_000 // an unattended locked groove gives up after this
 
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)')
 const useReducedMotion = () =>
   useSyncExternalStore((cb) => { motionQuery.addEventListener('change', cb); return () => motionQuery.removeEventListener('change', cb) }, () => motionQuery.matches)
-
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 export function App() {
   const deck = useMemo(() => new DeckAudio(), [])
@@ -54,16 +53,14 @@ export function App() {
     const drop = ++c.drop
     deck.drop()
     setNote(null)
-    const started = performance.now()
     const pending = c.pending ?? source.next()
     c.pending = null
     let track: Track
     try { track = await pending } catch (e) {
-      if (drop === c.drop) setNote((e as Error).message) // the needle stays in the groove, just crackle
+      if (drop === c.drop) setNote((e as Error).message) // the needle stays in the groove, silent
       return
     }
-    await wait(SONG_DELAY_MS - (performance.now() - started))
-    if (drop !== c.drop) { c.pending ??= Promise.resolve(track); return } // lifted before it started; keep it for next time
+    if (drop !== c.drop) { c.pending ??= Promise.resolve(track); return } // lifted before it loaded; keep it for next time
     source.onEnded = () => {
       if (drop !== c.drop) return
       c.ended = true
@@ -77,7 +74,6 @@ export function App() {
     if (drop !== c.drop) return source.stop()
     c.track = track
     c.ended = false
-    deck.settleCrackle()
     setShown(track)
     setArtShown(false)
     requestAnimationFrame(() => requestAnimationFrame(() => setArtShown(true))) // let the closed iris paint first
@@ -113,7 +109,7 @@ export function App() {
   const playing = artShown && shown
   return (
     <>
-      <a className="home" href="/">Alex Bacro</a>
+      <div className="home"><home-name></home-name></div>
       <main className="room">
         <Turntable
           ref={table}
