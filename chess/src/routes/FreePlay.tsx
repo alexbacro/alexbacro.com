@@ -84,7 +84,7 @@ export function FreePlay() {
           onMove={onMove}
           lastMove={last ? [last.from, last.to] : null}
           check={checkSquare(game)}
-          align="end"
+          align="center"
         />
       </div>
       <aside className="sidebar">

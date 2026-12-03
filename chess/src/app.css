@@ -33,8 +33,8 @@ h4 {
 }
 
 /* Board left, sidebar right. The board area gets all remaining space and the board
-   sizes itself from min(width, height) of that area, pushed against the sidebar so the
-   leftover width on the left holds the page name. Only when that gutter is too narrow
+   sizes itself from min(width, height) of that area and sits centred in it; the left
+   gutter holds the page name. Only when that gutter is too narrow
    for the name does the board area take top padding, and only as much as it needs. */
 .layout {
   --pad: 16px;
@@ -53,10 +53,11 @@ h4 {
   min-height: 0;
 }
 .layout > .board-area {
-  /* gutter = area width - area height; pad the top by whatever the gutter is short of the name */
+  /* the board is centred, so each side gutter is (area width - area height) / 2;
+     pad the top by whatever the left gutter is short of the name */
   padding-top: clamp(
     0px,
-    var(--name-w) - (100vw - 3 * var(--pad) - var(--side)) + (100dvh - 2 * var(--pad)),
+    2 * var(--name-w) - (100vw - 3 * var(--pad) - var(--side)) + (100dvh - 2 * var(--pad)),
     var(--name-h)
   );
 }

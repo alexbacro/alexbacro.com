@@ -293,7 +293,7 @@ export function Vienna() {
           arrows={session && !session.wrong && session.mode === 'learn' ? session.arrows : []}
           highlights={session && !session.wrong && session.mode === 'learn' ? session.highlights : []}
           ariaLabel="Lesson board"
-          align="end"
+          align="center"
         />
       </div>
       <aside className="sidebar lesson">
