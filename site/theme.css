@@ -1,7 +1,7 @@
 /* alexbacro.com shared design tokens.
    Served at /theme.css. Sub-apps (chess/, records/) link this file so every page reads as one site.
    Source of the look: Magritte's "The Banquet" (a flat red sun set in front of the trees)
-   plus a night-teal phone clip with a hard cut. See CLAUDE.md, "Design language". */
+   plus a night-teal phone clip, run through a slow day and night. See CLAUDE.md, "Design language". */
 
 @font-face {
   font-family: "Gloock";
@@ -31,12 +31,7 @@
   --wall-ink: #2d2c27;     /* text carved into stone */
   --wall-ink-soft: #5b5850;
 
-  /* dusk: shown only for the instant before the hard cut */
-  --dusk-sky-top: #6f7d90;
-  --dusk-sky-low: #c9c4bc;
-  --dusk-foliage: #4c5560;
-  --dusk-stone: #b9b7b0;
-  --dusk-ink: #e8e6e1;
+  --moon-shade: #7f8a82;   /* the flat phase shadow on the moon */
 
   --display: "Gloock", "Iowan Old Style", Georgia, serif;
   --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -60,4 +55,3 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-.first-visit body { background: var(--dusk-sky-top); }

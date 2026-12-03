@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="first-visit">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -9,14 +9,6 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/theme.css" />
-    <script>
-      // The hard cut from dusk to night plays once per tab session, and never with reduced motion.
-      try {
-        if (sessionStorage.getItem("cut") || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          document.documentElement.classList.remove("first-visit");
-        }
-      } catch (e) { document.documentElement.classList.remove("first-visit"); }
-    </script>
     <style>
       html, body { height: 100%; }
       body { overflow: hidden; }
@@ -26,26 +18,32 @@
         display: grid; grid-template-rows: 1fr auto;
       }
 
-      /* ---- sky and trees (SVG drawn by scene.js) ---- */
-      .land { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-      .sky-night { transition: none; }
-      .dusk-only { opacity: 0; }
-      .first-visit .dusk-only { opacity: 1; }
-      .first-visit .night-only { opacity: 0; }
-      .first-visit .crowns { fill: var(--dusk-foliage) !important; } /* beats the inline fill */
-      .first-visit .trunks { stroke: var(--dusk-foliage) !important; }
+      /* ---- sky and trees: one canvas painted by scene.js ---- */
+      .land { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; visibility: hidden; }
+      .ready .land { visibility: visible; } /* the whole scene appears at once, no fade */
 
-      /* ---- the sun: the one moving thing ---- */
+      /* ---- the sun and the moon: one moving system ---- */
+      .disc {
+        position: absolute; left: 0; top: 0; z-index: 1;
+        border-radius: 50%;
+        will-change: transform;
+        visibility: hidden;
+        touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+      }
+      .ready .disc { visibility: visible; }
       .sun {
-        position: absolute; left: 0; top: 0;
-        width: var(--sun-d); height: var(--sun-d); border-radius: 50%;
+        width: var(--sun-d); height: var(--sun-d);
         background: var(--red);
         /* painted, not glowing: a barely-there darker rim like Magritte's flat disc */
         box-shadow: inset 0 0 0 1px rgba(120, 18, 8, 0.25);
-        will-change: transform;
-        pointer-events: none;
       }
-      .first-visit .sun { visibility: hidden; }
+      .moon {
+        width: calc(var(--sun-d) * 0.78); height: calc(var(--sun-d) * 0.78);
+        background: var(--stone);
+        box-shadow: inset 0 0 0 1px rgba(45, 44, 39, 0.18);
+        overflow: hidden;
+      }
+      .moon i { position: absolute; inset: 0; border-radius: 50%; background: var(--moon-shade); will-change: transform; }
 
       /* ---- the name, in the sky ---- */
       .name {
@@ -58,7 +56,6 @@
         line-height: 0.86; letter-spacing: -0.015em;
         color: var(--stone);
       }
-      .first-visit .name { color: var(--dusk-ink); }
 
       /* ---- the parapet: the projects are carved into it ---- */
       .wall {
@@ -73,7 +70,6 @@
         --course: 46px;
         padding: 40px clamp(24px, 6vw, 96px) max(26px, env(safe-area-inset-bottom));
       }
-      .first-visit .wall { background-color: var(--dusk-stone); }
       .wall::before {
         /* staggered vertical joints, offset every other course */
         content: ""; position: absolute; inset: 16px 0 0 0; pointer-events: none;
@@ -112,14 +108,16 @@
         transition: color 160ms ease;
       }
       .works span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; color: var(--wall-ink-soft); max-width: 34ch; }
+      .wall { --wall-ink-soft: #4a4842; } /* the stone dims at night; this keeps the small print above 4.5:1 */
       @media (hover: hover) and (pointer: fine) {
         .works a:hover b { color: var(--red-deep); }
       }
       .works a:focus-visible { outline: 2px solid var(--red-deep); outline-offset: 4px; }
 
       .urn { position: absolute; z-index: 3; width: clamp(54px, 6vw, 88px); left: clamp(18px, 4vw, 64px); bottom: 100%; margin-bottom: -2px; display: block; }
-      .urn path { fill: var(--stone); }
-      .first-visit .urn path { fill: var(--dusk-stone); }
+      .urn { overflow: visible; }
+      .urn-body { fill: var(--stone); }
+      .urn-cast { position: absolute; left: 0; top: 0; width: 100%; height: 44px; z-index: 0; pointer-events: none; overflow: visible; mix-blend-mode: multiply; }
 
       .grain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; opacity: 0.16; mix-blend-mode: multiply; }
 
@@ -128,7 +126,7 @@
         .works { grid-template-columns: 1fr; }
         .works a { padding: 7px 0 8px; }
         .works span { font-size: 14px; }
-        .urn { display: none; }
+        .urn, .urn-cast { display: none; }
       }
       @media (max-height: 560px) and (min-width: 641px) {
         .wall { padding-top: 26px; }
@@ -138,15 +136,27 @@
   </head>
   <body>
     <div class="scene">
-      <svg class="land" id="land" aria-hidden="true" preserveAspectRatio="xMidYMax slice"></svg>
-      <div class="sun" id="sun" aria-hidden="true"></div>
+      <canvas class="land" id="sky" aria-hidden="true"></canvas>
+      <!-- the moon and sun. Hold either one, or type a certain word, and time runs faster. -->
+      <div class="disc moon" id="moon" aria-hidden="true"><i></i></div>
+      <div class="disc sun" id="sun" aria-hidden="true"></div>
 
       <h1 class="name">Alex<br />Bacro</h1>
 
       <footer class="wall">
+        <svg class="urn-cast" aria-hidden="true"><polygon id="urn-cast" points="" /></svg>
         <svg class="urn" viewBox="0 0 80 96" aria-hidden="true">
-          <!-- a stone urn on the parapet, after the one in the painting -->
-          <path d="M6 8h68v5c0 18-14 30-24 33v4h6v6H24v-6h6v-4C20 43 6 31 6 13z M28 56h24l3 30h7v10H18V86h7z" />
+          <!-- a stone urn on the parapet, after the one in the painting; scene.js swings its shadow and glint -->
+          <defs>
+            <path id="urn-shape" d="M6 8h68v5c0 18-14 30-24 33v4h6v6H24v-6h6v-4C20 43 6 31 6 13z M28 56h24l3 30h7v10H18V86h7z" />
+            <mask id="urn-m" maskUnits="userSpaceOnUse" x="-40" y="-40" width="160" height="176">
+              <use href="#urn-shape" fill="#fff" />
+              <use href="#urn-shape" id="urn-off" fill="#000" />
+            </mask>
+          </defs>
+          <use href="#urn-shape" class="urn-body" />
+          <use href="#urn-shape" id="urn-shade" mask="url(#urn-m)" style="opacity: 0" />
+          <path id="urn-glint" d="M-1.6 -4.2C-0.6 -4.6 0.6 -4.6 1.6 -4.2L1 3.6C0.3 4 -0.3 4 -1 3.6Z" style="opacity: 0" />
         </svg>
         <ul class="works">
           <li><a href="/standle/"><b>Standle</b><span>Roll a Stand once a day and see how it ranks.</span></a></li>

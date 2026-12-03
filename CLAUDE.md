@@ -40,7 +40,7 @@ npm run deploy                     # build + deploy to production
 
 ## Design language
 
-The look comes from two sources: René Magritte's *The Banquet* (a flat red sun painted *in front of* a dark grove, with a stone parapet and urn in the foreground) and a night-edit phone clip (teal-black buildings, one saturated red, a hard cut from plain daylight to the stylized night). The surreal rule: **one thing is in the wrong place, and everything around it is calm and believable.**
+The look comes from two sources: René Magritte's *The Banquet* (a flat red sun painted *in front of* a dark grove, with a stone parapet and urn in the foreground) and a night-edit phone clip (teal-black buildings, one saturated red, a hard cut from plain daylight to the stylized night). The day and night cycle also borrows hard cel shadows and racing sky colours from JoJo Part 6. The surreal rule: **one thing is in the wrong place, and everything around it is calm and believable.**
 
 ### Palette (tokens in `site/theme.css`)
 
@@ -66,12 +66,18 @@ Red is scarce on purpose. If a view has the sun, it gets no other red except int
 ### Composition
 
 - **Landing page:** a full-viewport scene. Sky with the name top-left, the grove, the sun in front, and the parapet along the bottom holding the projects as carved inscriptions. Left-aligned. The page doesn't scroll.
+- **The day and night cycle** (`site/scene.js`): the sun rises from behind the parapet on the right, arcs over the sky and sets in front of the grove behind the wall, then a stone moon (flat disc, flat phase shadow, no glow) does the same at night. The sky is a diagonal (dark top-left under the name, light bottom-right where the sun rises) keyed to solar time and interpolated in OKLab: night teal, dawn, a muted steel-blue day, golden hour, **the painting's red-into-orange sunset (lingered over, about a third of the day)**, a violet afterglow, the ember dusk, night. The sky behind the name stays dark enough for the light name at every hour, so the name never flips colour. The palette tokens above are the resting night and dusk. Keyframes live in `KEYS` in `scene.js`.
+- **Cel shading, after JoJo** (the Part 6 time-acceleration look, translated to flat paint): each crown gets a hard-edged shadow on the side away from the light, in a cool indigo (never black), plus a thin lit rim in the light's colour on the side facing it. The grove casts a hard shadow sideways onto the far trees, and the urn gets a hard shadow, a small glint, and a cast shadow down the coping. All of it swings with the sun or moon and fades out when neither is up.
 - **Inner pages:** a `--night` field, the work centered or held at a fixed width, and stone only where something is "built" (panels, controls). Flat fills, no drop shadows except the carved-text highlight on stone. Corners are square on stone and round only where the object is round (discs, records, the sun).
 - The surface is matte. A faint multiply grain (see `.grain` in `site/index.html`) may sit on top. No glassmorphism, glows, or neon.
 
 ### Motion
 
-**One moving element per page.** On the landing page it's the sun: it trails the mouse with heavy damping (~3% of the viewport at most) and drifts very slowly on its own. The only other motion is the **hard cut**, once per tab session: the scene opens in muted dusk, then snaps to night, with no fade. Both are skipped under `prefers-reduced-motion`.
+**One moving element per page.** On the landing page it's the sun and moon, and the light that follows them counts as the same system. One day takes `DAY_MS` (8 minutes). A first visit opens in late afternoon (`START_S`), so the red sky arrives within the first minute, and the clock carries over between page loads in sessionStorage. The canvas repaints at about 10fps and pauses while the tab is hidden. Under `prefers-reduced-motion` the scene is a still sunset.
+
+The easter egg (Made in Heaven, never named in visible text): hold the sun or moon and time accelerates exponentially the longer you hold, or type "heaven" for a full run (about 4s up to roughly a day every 0.7s, then it eases back). The discs smear into flat bands, and the sky strobes through the phases. Under reduced motion, either trigger just steps to the next phase. Debug: `?t=0.0–1.0` pins solar time (0 midnight, .25 sunrise, .5 noon, .75 sunset), and `?speed=N` runs the clock faster.
+
+**`<home-name>`** (`site/home-name.js`) is the shared link home on project pages: "Alex Bacro" in Gloock. On hover (fine pointers) or focus-visible, the same sun and moon orbit it on a tilted ellipse, passing behind and then in front of the letters. Import it once (`import '../../site/home-name.js'`), write `<home-name></home-name>`, and set `font-size` on it.
 
 On other pages, motion answers the user (a piece landing, a needle dropping). Ambient motion is limited to one element. Follow the vendored `animate` skill: only `transform`/`opacity`, the `--ease-out`/`--ease-in-out` tokens, hover motion gated behind `(hover: hover) and (pointer: fine)`, and reduced motion always handled. No fade-up-on-scroll and no hover lift on cards.
 
@@ -90,7 +96,7 @@ Vendored in `.claude/skills/` (sources and licenses in `SOURCES.md`). Use them f
 - `frontend-design`: run its plan → review → build → critique loop for new pages. The brief above wins wherever it pins something down.
 - `animate`, `choreograph`, `gestures`: motion rules (dragging chess pieces, the tonearm, the sun).
 
-**Check visually before calling UI done.** Screenshot at 1440×900 and 390×844 with Playwright, look at the result, and fix what's off. The landing page's hard cut means you need a screenshot at ~300ms (dusk) and one after ~2s (night).
+**Check visually before calling UI done.** Screenshot at 1440×900 and 390×844 with Playwright, look at the result, and fix what's off. On the landing page, pin the time with `?t=` and check at least dawn, day, sunset (`0.68`) and night.
 
 ## Assets and licenses
 
