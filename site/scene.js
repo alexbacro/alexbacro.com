@@ -161,7 +161,6 @@
   const ctx = cv.getContext("2d");
   const sun = document.getElementById("sun");
   const moon = document.getElementById("moon");
-  const moonShade = moon.firstElementChild;
   const nameEl = document.querySelector(".head"); // the name and the links under it
   const wall = document.querySelector(".wall");
   const lever = document.getElementById("lever");
@@ -474,18 +473,45 @@
     for (const an of [A.sun, A.moon]) an.updatePlaybackRate(r);
   }
 
-  // the moon's phase: a flat shadow disc, never quite new. It's a plain child painted into the
-  // moon's own layer (no will-change, 2D transform), so it can't drift against the disc. The
-  // phase is fixed for a whole night and only steps at solar noon, when the moon is below
-  // the horizon: a phase that crept while visible made the terminator shimmer on high-refresh
-  // screens.
-  let shadeX = NaN, NOON_C;
+  // the moon's phase: a flat shadow disc, never quite new. The lit disc, the shadow and the rim
+  // are painted together into ONE bitmap that becomes the moon's background, so the compositor
+  // slides a single texture: nothing inside the moon (no child, no rounded clip mask) can be
+  // rasterised or pixel-snapped separately and shimmer against the rim on high-refresh GPUs.
+  // The phase is fixed for a whole night and only steps at solar noon, when the moon is below
+  // the horizon, so the bitmap never changes while you can see it.
+  let moonKey = "", NOON_C;
+  const moonCv = document.createElement("canvas");
   function phase() {
     const night = Math.floor(clock - (NOON_C ??= unwarp(0.5))); // clock is warped; step at solar noon
     const ph = night * 0.13 + 0.3, full = (1 - Math.cos(2 * Math.PI * ph)) / 2;
     const side = Math.sin(2 * Math.PI * ph) >= 0 ? -1 : 1;
-    const x = Math.round(side * (0.2 + 0.9 * full) * G.moonD * 4) / 4;
-    if (x !== shadeX) { moonShade.style.transform = `translate(${x}px, 0)`; shadeX = x; }
+    const off = side * (0.2 + 0.9 * full); // shadow offset as a fraction of the diameter
+    const px = Math.max(1, devicePixelRatio || 1) * 2; // supersample: crisp at any zoom
+    const D = G.moonD, key = `${night}|${D}|${px}`;
+    if (key === moonKey) return;
+    moonKey = key;
+    const n = Math.round(D * px), r = n / 2, cs = getComputedStyle(root);
+    moonCv.width = moonCv.height = n;
+    const c = moonCv.getContext("2d");
+    c.clearRect(0, 0, n, n);
+    c.save();
+    c.beginPath(); c.arc(r, r, r, 0, 2 * Math.PI); c.clip();
+    c.fillStyle = cs.getPropertyValue("--stone").trim() || "#cfcbbd"; c.fillRect(0, 0, n, n);
+    c.fillStyle = cs.getPropertyValue("--moon-shade").trim() || "#7c8a82";
+    c.beginPath(); c.arc(r + off * n, r, r, 0, 2 * Math.PI); c.fill();
+    c.restore();
+    c.beginPath(); c.arc(r, r, r - px / 2, 0, 2 * Math.PI); // the faint painted rim
+    c.lineWidth = px; c.strokeStyle = "rgba(45, 44, 39, 0.18)"; c.stroke();
+    moonCv.toBlob(b => {
+      if (!b || moonKey !== key) return;
+      const url = URL.createObjectURL(b), prev = moon.dataset.url;
+      const img = new Image();
+      img.onload = () => { // swap only once decoded, so there's never a blank frame
+        moon.style.backgroundImage = `url(${url})`; moon.dataset.url = url;
+        if (prev) URL.revokeObjectURL(prev);
+      };
+      img.src = url;
+    });
   }
   let red = "";
   function getRed() { return red || (red = getComputedStyle(root).getPropertyValue("--red").trim() || "#e0381f"); }
