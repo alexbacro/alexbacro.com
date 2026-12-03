@@ -9,7 +9,7 @@ import { SAMPLES, SOUND_RECIPES, type SampleName, type SoundEvent } from './soun
 // - Mute is persisted in localStorage.
 
 const MUTE_KEY = 'chess:muted'
-const SOUND_DIR = `${import.meta.env.BASE_URL}sound/sfx/`
+const SOUND_DIR = `${import.meta.env.BASE_URL}sound/`
 const hasAudio = typeof window !== 'undefined' && 'AudioContext' in window
 
 let ctx: AudioContext | null = null
@@ -69,7 +69,10 @@ export function installSound() {
 }
 
 export function playSound(event: SoundEvent) {
-  if (muted || !ctx || !master) return
+  if (muted) return
+  // observable hook for tests and debugging (cheap: no listeners in normal use)
+  window.dispatchEvent(new CustomEvent('chess:sound', { detail: event }))
+  if (!ctx || !master) return
   if (ctx.state === 'suspended') void ctx.resume()
   const now = ctx.currentTime
   for (const layer of SOUND_RECIPES[event]) {

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react'
 import {
   SQUARES,
-  coordsToSquare,
   isLightSquare,
   needsPromotion,
   squareAtPoint,
@@ -32,6 +31,8 @@ export interface BoardProps {
   minSize?: number
   maxSize?: number
   ariaLabel?: string
+  /** Horizontal placement inside the available area: centred, or pushed to the right edge. */
+  align?: 'center' | 'end'
 }
 
 interface DragState {
@@ -118,6 +119,7 @@ export function Board({
   minSize = 200,
   maxSize = 1100,
   ariaLabel = 'Chess board',
+  align = 'center',
 }: BoardProps) {
   const fitRef = useRef<HTMLDivElement>(null)
   const boardRef = useRef<HTMLDivElement>(null)
@@ -134,7 +136,6 @@ export function Board({
   const [promo, setPromo] = useState<Promo | null>(null)
   const [marks, setMarks] = useState<string[]>([])
   const [userArrows, setUserArrows] = useState<BoardArrow[]>([])
-  const [cursor, setCursor] = useState<string | null>(null)
 
   // ---- sizing: square from min(width, height), clamped, snapped to whole device pixels per square
   useLayoutEffect(() => {
@@ -148,7 +149,7 @@ export function Board({
       const dpr = window.devicePixelRatio || 1
       const sqDev = Math.max(Math.floor((target * dpr) / 8), 8)
       const size = (sqDev * 8) / dpr
-      const left = Math.round(((w - size) / 2) * dpr) / dpr
+      const left = Math.round(((align === 'end' ? w - size : (w - size) / 2) * dpr)) / dpr
       const top = Math.round((Math.max(h - size, 0) / 2) * dpr) / dpr
       setLayout((l) => (l.size === size && l.left === left && l.top === top ? l : { size, left, top }))
     }
@@ -163,7 +164,7 @@ export function Board({
       window.removeEventListener('resize', measure)
       mq.removeEventListener('change', measure)
     }
-  }, [minSize, maxSize])
+  }, [minSize, maxSize, align])
 
   // ---- piece identity tracking for slide animations
   const trackedRef = useRef<Tracked[]>([])
@@ -209,16 +210,6 @@ export function Board({
     [dests, pieces, onMove],
   )
 
-  const clickSquare = useCallback(
-    (sq: string) => {
-      if (promo) return
-      if (selected && isDest(selected, sq)) commit(selected, sq, false)
-      else if (canMoveFrom(sq)) setSelected(sq === selected ? null : sq)
-      else setSelected(null)
-    },
-    [promo, selected, isDest, canMoveFrom, commit],
-  )
-
   // ---- drag rendering, done straight on the DOM in rAF so React never re-renders per frame
   const paintDrag = useCallback(() => {
     rafRef.current = 0
@@ -253,7 +244,6 @@ export function Board({
     const [x, y] = local(e, rect)
     const sq = squareAtPoint(x, y, layout.size, orientation)
     if (!sq) return
-    setCursor(null)
     if (e.button === 2) {
       const color: ArrowColor = e.shiftKey ? 'green' : e.ctrlKey || e.metaKey ? 'red' : e.altKey ? 'blue' : 'orange'
       rightRef.current = { from: sq, color }
@@ -337,26 +327,9 @@ export function Board({
     if (dragRef.current) endDrag()
   }
 
-  // ---- keyboard: arrows move a cursor, Enter/Space click, Escape clears
+  // ---- keyboard: arrow keys belong to the page (move navigation), so the board only handles Escape
   const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
-    const keys: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
-    if (promo) return
-    if (e.key in keys) {
-      e.preventDefault()
-      e.stopPropagation()
-      const start = cursor ?? selected ?? (orientation === 'w' ? 'e2' : 'e7')
-      const [c, r] = squareToCoords(start, orientation)
-      const [dc, dr] = keys[e.key]
-      const next = cursor ? coordsToSquare(Math.min(7, Math.max(0, c + dc)), Math.min(7, Math.max(0, r + dr)), orientation) : start
-      setCursor(next)
-    } else if ((e.key === 'Enter' || e.key === ' ') && cursor) {
-      e.preventDefault()
-      e.stopPropagation()
-      clickSquare(cursor)
-    } else if (e.key === 'Escape') {
-      setSelected(null)
-      setCursor(null)
-    }
+    if (e.key === 'Escape') setSelected(null)
   }
 
   const choosePromotion = (piece: (typeof PROMO_ORDER)[number] | null) => {
@@ -449,7 +422,6 @@ export function Board({
         onLostPointerCapture={onPointerCancel}
         onContextMenu={(e) => e.preventDefault()}
         onKeyDown={onKeyDown}
-        onBlur={() => setCursor(null)}
       >
         <div className="squares">{squares}</div>
         {tints.map((t, i) => (
@@ -470,19 +442,11 @@ export function Board({
             style={{ transform: translate(t.sq, orientation) }}
           />
         ))}
-        {cursor && <div className="cursor-sq" style={{ transform: translate(cursor, orientation) }} aria-hidden />}
         <Arrows arrows={[...arrows, ...userArrows]} orientation={orientation} />
         {dragCode && (
           <div ref={dragElRef} className={`drag-piece piece ${dragCode}`} style={{ width: ghostPx, height: ghostPx }} />
         )}
         {promoEl}
-        {cursor && (
-          <span className="sr-only" aria-live="polite">
-            {cursor}
-            {pieces.get(cursor) ? ` ${pieces.get(cursor)}` : ''}
-            {selected === cursor ? ' selected' : ''}
-          </span>
-        )}
       </div>
     </div>
   )

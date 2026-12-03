@@ -4,6 +4,7 @@ import {
   checkSquare,
   coordsToSquare,
   gameResult,
+  kingDests,
   legalDests,
   needsPromotion,
   piecesFromFen,
@@ -63,5 +64,23 @@ describe('move logic', () => {
     expect(checkSquare(g)).toBe('e1')
     expect(gameResult(g)).toMatch(/Black wins/)
     expect(gameResult(new Chess())).toBeNull()
+  })
+})
+
+describe('kingDests (chill board)', () => {
+  it('a centre king has 8 neighbours', () => expect(kingDests('e4').sort()).toEqual(['d3', 'd4', 'd5', 'e3', 'e5', 'f3', 'f4', 'f5']))
+  it('a corner king has 3', () => expect(kingDests('a1').sort()).toEqual(['a2', 'b1', 'b2']))
+  it('an edge king has 5 and never leaves the board', () => expect(kingDests('h5').sort()).toEqual(['g4', 'g5', 'g6', 'h4', 'h6']))
+  it('matches chess.js king moves on an otherwise empty board', () => {
+    for (const sq of ['e1', 'a8', 'd4', 'h3']) {
+      // chess.js needs a black king; park it far away so it never touches the white king's squares
+      const far = sq === 'a8' ? 'h1' : sq[0] < 'e' ? 'h8' : 'a8'
+      const g = new Chess()
+      g.clear()
+      g.put({ type: 'k', color: 'w' }, sq as never)
+      g.put({ type: 'k', color: 'b' }, far as never)
+      const moves = g.moves({ square: sq as never, verbose: true }).map((m) => m.to).sort()
+      expect(kingDests(sq).sort()).toEqual(moves)
+    }
   })
 })

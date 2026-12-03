@@ -33,9 +33,15 @@ h4 {
 }
 
 /* Board left, sidebar right. The board area gets all remaining space and the board
-   sizes itself from min(width, height) of that area. */
+   sizes itself from min(width, height) of that area, pushed against the sidebar so the
+   leftover width on the left holds the page name. Only when that gutter is too narrow
+   for the name does the board area take top padding, and only as much as it needs. */
 .layout {
   --pad: 16px;
+  --side: clamp(280px, 26vw, 360px);
+  --name-w: 168px; /* the name plus breathing room */
+  --name-h: 56px;
+  position: relative;
   display: flex;
   gap: var(--pad);
   height: 100dvh;
@@ -46,8 +52,16 @@ h4 {
   min-width: 0;
   min-height: 0;
 }
+.layout > .board-area {
+  /* gutter = area width - area height; pad the top by whatever the gutter is short of the name */
+  padding-top: clamp(
+    0px,
+    var(--name-w) - (100vw - 3 * var(--pad) - var(--side)) + (100dvh - 2 * var(--pad)),
+    var(--name-h)
+  );
+}
 .sidebar {
-  flex: 0 0 clamp(280px, 28vw, 400px);
+  flex: 0 0 var(--side);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -55,19 +69,59 @@ h4 {
   overflow: auto;
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 14px;
+  border-radius: 0;
+  padding: 16px;
 }
+
+/* the page name, top-left like the record player */
+.page-name {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--pad, 16px) + 2px);
+  left: calc(var(--pad, 16px) + 4px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.page-name home-name {
+  font-family: var(--display);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--stone);
+}
+.page-sub {
+  font-size: 14px;
+}
+.page-sub a {
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .page-sub a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
 @media (max-width: 760px) {
   .layout {
     --pad: 8px;
     flex-direction: column;
     height: auto;
     min-height: 100dvh;
+    padding-top: 0;
   }
-  .board-area {
+  .page-name {
+    position: static;
+    padding: 18px 6px 6px;
+  }
+  .page-name home-name {
+    font-size: 24px;
+  }
+  .layout > .board-area {
     flex: none;
-    height: min(calc(100vw - 2 * var(--pad)), calc(100dvh - 140px));
+    padding-top: 0;
+    height: min(calc(100vw - 2 * var(--pad)), calc(100dvh - 180px));
   }
   .sidebar {
     flex: none;
@@ -82,7 +136,7 @@ h4 {
   gap: 8px;
 }
 .side-head h1 {
-  font-size: 24px;
+  font-size: 26px;
   line-height: 1.1;
 }
 .links {
@@ -357,21 +411,34 @@ h4 {
   margin: 12px 0 0;
 }
 
-/* chill: only the board and a small back link */
+/* chill: only the board, the name and a small way back to the board */
 .chill {
+  --pad: 12px;
+  --name-w: 176px;
+  --name-h: 72px;
   height: 100dvh;
-  padding: 44px 12px 12px;
+  padding: var(--pad);
   position: relative;
 }
 .chill .board-area {
   height: 100%;
+  /* the board is centred, so the name has half the spare width to sit in */
+  padding-top: clamp(0px, 2 * var(--name-w) - (100vw - 2 * var(--pad)) + (100dvh - 2 * var(--pad)), var(--name-h));
 }
-.chill .back {
-  position: absolute;
-  top: 12px;
-  left: 14px;
-  font-size: 14px;
-  text-decoration: none;
+@media (max-width: 760px) {
+  .chill {
+    display: flex;
+    flex-direction: column;
+  }
+  .chill .page-name {
+    position: static;
+    padding: 18px 6px 12px;
+  }
+  .chill .board-area {
+    flex: none;
+    padding-top: 0;
+    height: min(calc(100vw - 2 * var(--pad)), calc(100dvh - 120px));
+  }
 }
 
 .notfound {
@@ -384,11 +451,152 @@ h4 {
   font-family: var(--body);
   font-weight: 500;
 }
-.chill .back {
-  font-family: var(--display);
-  font-size: 22px;
-  color: var(--stone);
-}
 .links a {
   white-space: nowrap;
+}
+
+/* ---- free board sidebar: the move list takes the room, the two ways out sit beneath it ---- */
+/* the move list is the sidebar's main content: it takes the free height and scrolls,
+   so the controls and the two panels beneath it keep their places as the game grows */
+.sidebar:not(.lesson) .movelist {
+  flex: 1 1 0;
+  min-height: 150px;
+  max-height: none;
+}
+.sidebar:not(.lesson) .movelist:has(.empty-note) {
+  display: grid;
+  place-items: center;
+}
+.movelist .empty-note {
+  padding: 12px 10px;
+}
+.hint-text .touch {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .hint-text .keys {
+    display: none;
+  }
+  .hint-text .touch {
+    display: inline;
+  }
+}
+@media (max-width: 760px) {
+  .sidebar:not(.lesson) .movelist {
+    flex: none;
+    min-height: 64px;
+    max-height: 220px;
+  }
+}
+.credit {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+.course-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.course-panels a {
+  display: grid;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  text-decoration: none;
+}
+.panel-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.panel-title {
+  font-family: var(--display);
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.panel-line {
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.mini-board,
+.mini-field {
+  display: grid;
+}
+.mini-sq {
+  position: relative;
+  aspect-ratio: 1;
+}
+.mini-sq .piece:not(.drag-piece):not(.promo-piece) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Vienna: the opening position cut into the stone, like an inscription on the parapet */
+.panel-vienna {
+  grid-template-columns: 128px 1fr;
+  background: var(--stone);
+  color: var(--wall-ink);
+}
+.panel-vienna .mini-board {
+  width: 128px;
+  outline: 1px solid var(--stone-shadow);
+}
+.panel-vienna .mini-sq.light {
+  background: var(--stone-light);
+}
+.panel-vienna .mini-sq.dark {
+  background: var(--stone-shadow);
+}
+.panel-vienna .panel-title {
+  color: var(--wall-ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35); /* the carved-text highlight */
+}
+.panel-vienna .panel-line {
+  color: var(--wall-ink-soft);
+}
+.panel-vienna:focus-visible {
+  outline: 2px solid var(--red-deep);
+  outline-offset: 2px;
+}
+
+/* Chill: a recessed patch of night with a few quiet squares and one king */
+.panel-chill {
+  grid-template-columns: 1fr 128px;
+  background: var(--night);
+  border: 1px solid var(--border);
+  color: var(--stone);
+}
+.panel-chill .panel-text {
+  order: -1;
+}
+.panel-chill .mini-field {
+  width: 128px;
+}
+.panel-chill .mini-sq.light {
+  background: var(--foliage-far);
+}
+.panel-chill .mini-sq.dark {
+  background: var(--foliage);
+}
+.panel-chill .panel-line {
+  color: var(--text-dim);
+}
+.panel-chill:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .course-panels a:hover .panel-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
 }

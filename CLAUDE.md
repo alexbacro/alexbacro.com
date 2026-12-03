@@ -95,7 +95,7 @@ Vendored in `.claude/skills/` (sources and licenses in `SOURCES.md`). Use them f
 ## Assets and licenses
 
 - Don't embed copyrighted artwork. *The Banquet* is still under copyright (Magritte, until 2037), so it's a reference only. Draw our own scene, as `site/scene.js` does.
-- Don't use chess.com assets (pieces, sounds, board art). The chess app uses Lichess's **SFX** sound set (AGPLv3+; Lichess's classic "standard" set is listed as non-free in lila's COPYING.md, so don't use it) and the cburnett pieces (CC BY-SA 3.0). Licenses are in `chess/ATTRIBUTION.md`, and the site needs a visible credit.
+- Don't use chess.com assets (pieces, sounds, board art). The chess app's sounds are cut from simone_ds's CC0 "chess pieces" recording on Freesound (Alex's pick; Lichess's "standard" set is non-free, so don't use it), and the pieces are cburnett (CC BY-SA 3.0). Licenses are in `chess/ATTRIBUTION.md`, and the site needs a visible credit.
 - Standle's Stand art isn't redistributed (it's gitignored, and `npm run data` fetches it).
 - Fonts are self-hosted in `site/fonts/` (OFL, latin subset).
 

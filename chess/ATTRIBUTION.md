@@ -1,8 +1,9 @@
 # Attribution
 
 Third-party assets bundled in the chess app, with exact sources and licenses.
-Assets were fetched from lichess-org/lila at commit
+The pieces were fetched from lichess-org/lila at commit
 [`5d8a1ba`](https://github.com/lichess-org/lila/tree/5d8a1bab01d99ea89ac8221c0c7d5a403ddfd2d7) (December 2026).
+A visible credit sits at the foot of the free board's sidebar (`src/routes/FreePlay.tsx`).
 
 ## Pieces: cburnett
 
@@ -18,23 +19,31 @@ Assets were fetched from lichess-org/lila at commit
   copy as GPLv2+, one of the same options.)
 - Changes: none (files copied as-is from lila).
 
-## Sounds: Lichess "SFX" sound theme
+## Sounds: "chess pieces.wav" by simone_ds
 
-- Files: `public/sound/sfx/{Move,Capture,Check,GenericNotify}.mp3`
-- Author: [Enigmahack](https://github.com/Enigmahack) (added to lila in July 2015)
-- Downloaded from: <https://github.com/lichess-org/lila/tree/5d8a1bab01d99ea89ac8221c0c7d5a403ddfd2d7/public/sound/sfx>
-- License: **GNU AGPL v3 or later**, per lila's
-  [COPYING.md](https://github.com/lichess-org/lila/blob/5d8a1bab01d99ea89ac8221c0c7d5a403ddfd2d7/COPYING.md)
-  ("public/sounds/sfx | Enigmahack | AGPLv3+"). Full text:
-  <https://www.gnu.org/licenses/agpl-3.0.html>. The MP3s are their own source form and are
-  redistributed unmodified; they are mixed at play time (pitch/gain/layering) in `src/lib/soundSelect.ts`.
+- Files: `public/sound/{move,capture,check,checkmate,end,promote,place}.mp3` (castling plays `move` twice)
+- Author: [simone_ds](https://freesound.org/people/simone_ds/) on Freesound
+- Original: <https://freesound.org/people/simone_ds/sounds/366065/> (uploaded 31 Oct 2016, 23.3 s,
+  "Chess pieces being moved on a board - the pieces being put down with varying levels of hardness")
+- License: **Creative Commons 0** (public domain dedication) on Freesound:
+  <https://creativecommons.org/publicdomain/zero/1.0/>. No attribution is required; it is credited anyway.
+- Downloaded from: Pixabay's mirror of the same recording, uploaded by the `freesound_community` account
+  and credited there to "simone_ds (Freesound)": <https://pixabay.com/sound-effects/chess-pieces-60890/>.
+  Pixabay lists its copy under the [Pixabay Content License](https://pixabay.com/service/license-summary/),
+  which also allows use inside a site like this one; the CC0 dedication on the original is the more
+  permissive of the two and is what we rely on.
+- Changes: each file is one hit cut from the recording with ffmpeg (6 ms pre-roll, fade-out,
+  peak-normalised to about -3 dBFS, mono, 64 kbps MP3). The full recording is not redistributed.
 
-### Why not Lichess's default ("standard") sounds
-
-Lila's COPYING.md lists **"The other sounds in public/sound"** under *Exceptions (non-free)*.
-Only the futuristic, nes, piano and sfx sets (AGPLv3+, Enigmahack) and lisp (CC BY-NC-SA 4.0)
-are given a license. `public/sound/standard/` (the familiar wooden Move/Capture sounds) has no
-stated license, so it is **not** used here.
+  | File | Hit (onset in the recording) |
+  |---|---|
+  | `move.mp3` | #2 (2.62 s) |
+  | `capture.mp3` | #10 (21.31 s) |
+  | `check.mp3` | #9 (18.77 s) |
+  | `checkmate.mp3` | #4 (8.17 s) |
+  | `end.mp3` (stalemate, draws) | #6 (12.25 s) |
+  | `promote.mp3` | #1 (1.20 s) |
+  | `place.mp3` (chill board, drag) | #8 (16.36 s) |
 
 ## Code
 

@@ -21,7 +21,7 @@ describe('selectSound', () => {
     const m = g.move('Rxh8+')
     expect(selectSound(m, { inCheck: g.inCheck(), gameOver: g.isGameOver() })).toBe('check')
   })
-  it('checkmate is game end', () => expect(soundAfter(['f3', 'e5', 'g4', 'Qh4#'])).toBe('end'))
+  it('checkmate has its own sound', () => expect(soundAfter(['f3', 'e5', 'g4', 'Qh4#'])).toBe('checkmate'))
   it('promotion', () => {
     const g = new Chess('8/4P3/8/8/8/k7/7p/K7 w - - 0 1')
     const m = g.move('e8=N')
@@ -37,6 +37,14 @@ describe('selectSound', () => {
     const m = g.move('Qb6')
     expect(g.isStalemate()).toBe(true)
     expect(selectSound(m, { inCheck: g.inCheck(), gameOver: g.isGameOver() })).toBe('end')
+  })
+  it('every sound event has a recipe', () => {
+    const events: SoundEvent[] = ['move', 'capture', 'check', 'castle', 'promote', 'checkmate', 'end', 'place']
+    for (const e of events) expect(SOUND_RECIPES[e]).toBeDefined()
+  })
+  it('castle is two clicks about 90ms apart', () => {
+    const [a, b] = SOUND_RECIPES.castle
+    expect((b.delay ?? 0) - (a.delay ?? 0)).toBeCloseTo(0.09, 2)
   })
   it('every recipe uses a known sample', () => {
     for (const layers of Object.values(SOUND_RECIPES)) {

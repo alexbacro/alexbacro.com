@@ -4,8 +4,11 @@ import { Board } from '../components/Board'
 import { MoveList } from '../components/MoveList'
 import { SoundToggle } from '../components/SoundToggle'
 import { checkSquare, gameResult, legalDests, piecesFromGame, tryMove, type Color } from '../lib/chess'
+import { ignoreKey, navSound, navTarget } from '../lib/nav'
 import { soundForMove } from '../lib/playMove'
-import { href, linkTo } from '../lib/router'
+import { playSound } from '../lib/sound'
+import { CoursePanels } from '../components/CoursePanels'
+import { PageName } from '../components/PageName'
 
 function replay(sans: string[], upto: number) {
   const g = new Chess()
@@ -36,14 +39,13 @@ export function FreePlay() {
     [sans, ply],
   )
 
+  /** Show position `to` (a view only; moves are never erased) with one sound. */
   const jump = useCallback(
     (to: number) => {
       const target = Math.max(0, Math.min(sans.length, to))
-      if (target === ply) return
-      if (target === ply + 1) {
-        const r = replay(sans, target)
-        if (r.last) soundForMove(r.game, r.last)
-      }
+      const sound = navSound(sans, ply, target)
+      if (!sound) return
+      playSound(sound)
       setPly(target)
     },
     [sans, ply],
@@ -54,15 +56,14 @@ export function FreePlay() {
     setPly(0)
   }
 
+  // Arrow keys work anywhere on the page (chess.com style): ← → step, ↑ start, ↓ latest.
+  // Holding a key repeats through the browser's key repeat, one sound per step.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLElement && e.target.closest('input, textarea, [role="dialog"]')) return
-      if (e.metaKey || e.ctrlKey || e.altKey) return
-      if (e.key === 'ArrowLeft') jump(ply - 1)
-      else if (e.key === 'ArrowRight') jump(ply + 1)
-      else if (e.key === 'Home') jump(0)
-      else if (e.key === 'End') jump(sans.length)
-      else if (e.key === 'f') setOrientation((o) => (o === 'w' ? 'b' : 'w'))
+      if (ignoreKey(e)) return
+      const target = navTarget(e.key, ply, sans.length)
+      if (target !== null) jump(target)
+      else if (e.key === 'f' && !e.repeat) setOrientation((o) => (o === 'w' ? 'b' : 'w'))
       else return
       e.preventDefault()
     }
@@ -74,6 +75,7 @@ export function FreePlay() {
 
   return (
     <div className="layout">
+      <PageName />
       <div className="board-area">
         <Board
           pieces={pieces}
@@ -82,27 +84,19 @@ export function FreePlay() {
           onMove={onMove}
           lastMove={last ? [last.from, last.to] : null}
           check={checkSquare(game)}
+          align="end"
         />
       </div>
       <aside className="sidebar">
         <header className="side-head">
           <h1>Board</h1>
-          <nav className="links">
-            <a href="/">Alex Bacro</a>
-            <a href={href('vienna')} onClick={linkTo('vienna')}>
-              Vienna course
-            </a>
-            <a href={href('chill')} onClick={linkTo('chill')}>
-              Chill
-            </a>
-          </nav>
+          <p className={`status${result ? ' over' : ''}`} aria-live="polite">
+            {status}
+          </p>
         </header>
-        <p className={`status${result ? ' over' : ''}`} aria-live="polite">
-          {status}
-        </p>
         <MoveList sans={sans} current={ply} onJump={jump} />
         <div className="toolbar">
-          <button type="button" className="btn" onClick={() => jump(0)} disabled={ply === 0} aria-label="First move" title="First (Home)">
+          <button type="button" className="btn" onClick={() => jump(0)} disabled={ply === 0} aria-label="Start position" title="Start (↑)">
             «
           </button>
           <button type="button" className="btn" onClick={() => jump(ply - 1)} disabled={ply === 0} aria-label="Previous move" title="Back (←)">
@@ -111,7 +105,7 @@ export function FreePlay() {
           <button type="button" className="btn" onClick={() => jump(ply + 1)} disabled={ply >= sans.length} aria-label="Next move" title="Forward (→)">
             ›
           </button>
-          <button type="button" className="btn" onClick={() => jump(sans.length)} disabled={ply >= sans.length} aria-label="Last move" title="Last (End)">
+          <button type="button" className="btn" onClick={() => jump(sans.length)} disabled={ply >= sans.length} aria-label="Latest move" title="Latest (↓)">
             »
           </button>
           <span className="spacer" />
@@ -123,7 +117,16 @@ export function FreePlay() {
           </button>
           <SoundToggle />
         </div>
-        <p className="hint-text">Drag or click to move. Right-click to draw arrows (Shift, Ctrl, Alt for colours). Arrow keys step through moves.</p>
+        <p className="hint-text">
+          <span className="keys">
+            Drag or click to move. Right-click draws arrows. ← and → step through the moves, ↑ jumps to the start and ↓ to the latest.
+          </span>
+          <span className="touch">Drag or tap to move. The buttons step through the moves.</span>
+        </p>
+        <CoursePanels />
+        <p className="credit">
+          Pieces by Colin M.L. Burnett (CC BY-SA 3.0). Sounds from a recording by simone_ds (CC0).
+        </p>
       </aside>
     </div>
   )

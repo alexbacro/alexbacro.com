@@ -70,7 +70,6 @@
 .tint,
 .hint,
 .hover-sq,
-.cursor-sq,
 .piece:not(.drag-piece):not(.promo-piece) {
   position: absolute;
   left: 0;
@@ -117,10 +116,6 @@
 .hover-sq {
   box-sizing: border-box;
   border: max(2px, calc(var(--sq) * 0.05)) solid var(--hover-outline);
-}
-.cursor-sq {
-  box-sizing: border-box;
-  border: max(2px, calc(var(--sq) * 0.05)) solid var(--focus-outline);
 }
 
 .piece {

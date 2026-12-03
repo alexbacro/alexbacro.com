@@ -102,3 +102,18 @@ export function gameResult(game: Chess): string | null {
   if (game.isDraw()) return 'Draw by the 50-move rule.'
   return null
 }
+
+/** Squares a lone king can step to: the (up to 8) neighbours on the board. */
+export function kingDests(sq: string): string[] {
+  const f = sq.charCodeAt(0) - 97
+  const r = Number(sq[1]) - 1
+  const out: string[] = []
+  for (let df = -1; df <= 1; df++)
+    for (let dr = -1; dr <= 1; dr++) {
+      if (!df && !dr) continue
+      const nf = f + df
+      const nr = r + dr
+      if (nf >= 0 && nf < 8 && nr >= 0 && nr < 8) out.push(`${FILES[nf]}${nr + 1}`)
+    }
+  return out
+}

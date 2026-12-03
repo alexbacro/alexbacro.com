@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { BoardArrow } from '../components/Arrows'
 import { Board } from '../components/Board'
 import { MoveList } from '../components/MoveList'
+import { PageName } from '../components/PageName'
 import { SoundToggle } from '../components/SoundToggle'
 import { course, usingPlaceholder } from '../lessons'
 import type { Line, Side, Step } from '../lessons/types'
@@ -279,6 +280,7 @@ export function Vienna() {
 
   return (
     <div className="layout">
+      <PageName />
       <div className="board-area">
         <Board
           pieces={pieces}
@@ -291,15 +293,15 @@ export function Vienna() {
           arrows={session && !session.wrong && session.mode === 'learn' ? session.arrows : []}
           highlights={session && !session.wrong && session.mode === 'learn' ? session.highlights : []}
           ariaLabel="Lesson board"
+          align="end"
         />
       </div>
       <aside className="sidebar lesson">
         <header className="side-head">
           <h1>{course.title}</h1>
           <nav className="links">
-            <a href="/">Alex Bacro</a>
             <a href={href('')} onClick={linkTo('')}>
-              Board
+              Back to the board
             </a>
           </nav>
         </header>

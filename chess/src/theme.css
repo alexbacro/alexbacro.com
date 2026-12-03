@@ -19,7 +19,7 @@
 
   --hint: rgba(0, 0, 0, 0.14); /* legal-move dots and capture rings */
   --hover-outline: rgba(255, 255, 255, 0.65); /* target square while dragging */
-  --focus-outline: #4da3ff; /* keyboard cursor */
+  --focus-outline: var(--stone); /* keyboard focus rings */
 
   --arrow-opacity: 0.8;
   --arrow-orange: #ffaa00;

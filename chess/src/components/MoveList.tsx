@@ -38,7 +38,7 @@ export function MoveList({
   }
   return (
     <ol ref={ref} className="movelist" aria-label="Moves">
-      {rows.length === 0 && <li className="empty-note">No moves yet</li>}
+      {rows.length === 0 && <li className="empty-note">Your moves appear here as you play.</li>}
       {rows.map((r) => (
         <li key={r.n}>
           <span className="num">{r.n}.</span>
