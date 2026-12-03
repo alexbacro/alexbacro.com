@@ -1,12 +1,11 @@
 import { Chess, type Move } from 'chess.js'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Board } from '../components/Board'
 import { MoveList } from '../components/MoveList'
 import { SoundToggle } from '../components/SoundToggle'
 import { checkSquare, gameResult, legalDests, piecesFromGame, tryMove, type Color } from '../lib/chess'
-import { ignoreKey, navSound, navTarget } from '../lib/nav'
 import { soundForMove } from '../lib/playMove'
-import { playSound } from '../lib/sound'
+import { useMoveNav } from '../lib/useMoveNav'
 import { CoursePanels } from '../components/CoursePanels'
 import { PageName } from '../components/PageName'
 
@@ -39,37 +38,22 @@ export function FreePlay() {
     [sans, ply],
   )
 
-  /** Show position `to` (a view only; moves are never erased) with one sound. */
-  const jump = useCallback(
-    (to: number) => {
-      const target = Math.max(0, Math.min(sans.length, to))
-      const sound = navSound(sans, ply, target)
-      if (!sound) return
-      playSound(sound)
-      setPly(target)
-    },
-    [sans, ply],
-  )
-
   const reset = () => {
     setSans([])
     setPly(0)
   }
 
-  // Arrow keys work anywhere on the page (chess.com style): ← → step, ↑ start, ↓ latest.
-  // Holding a key repeats through the browser's key repeat, one sound per step.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (ignoreKey(e)) return
-      const target = navTarget(e.key, ply, sans.length)
-      if (target !== null) jump(target)
-      else if (e.key === 'f' && !e.repeat) setOrientation((o) => (o === 'w' ? 'b' : 'w'))
-      else return
-      e.preventDefault()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [jump, ply, sans.length])
+  // Arrow keys work anywhere on the page (chess.com style): ← → step, ↑ start, ↓ latest. F flips.
+  const jump = useMoveNav({
+    sans,
+    ply,
+    onShow: setPly,
+    onOtherKey: (e) => {
+      if (e.key !== 'f' || e.repeat) return false
+      setOrientation((o) => (o === 'w' ? 'b' : 'w'))
+      return true
+    },
+  })
 
   const status = result ?? `${game.turn() === 'w' ? 'White' : 'Black'} to move${game.inCheck() ? ', in check' : ''}`
 

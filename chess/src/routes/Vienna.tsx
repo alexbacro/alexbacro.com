@@ -1,22 +1,33 @@
-import { Chess, type Move } from 'chess.js'
+import { Chess } from 'chess.js'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { BoardArrow } from '../components/Arrows'
 import { Board } from '../components/Board'
 import { MoveList } from '../components/MoveList'
 import { PageName } from '../components/PageName'
 import { SoundToggle } from '../components/SoundToggle'
 import { course, usingPlaceholder } from '../lessons'
-import type { Line, Side, Step } from '../lessons/types'
+import type { Line } from '../lessons/types'
 import { checkSquare, legalDests, piecesFromFen, tryMove } from '../lib/chess'
 import { isStepMove, replayLine, wrongFeedback } from '../lib/lesson'
+import {
+  applyStep,
+  canReview,
+  currentFen,
+  lastVisit,
+  moveLabel,
+  parseLast,
+  playCurrentStep,
+  restoreSession,
+  reviewView,
+  startSession,
+  USER,
+  type Mode,
+  type Session,
+} from '../lib/lessonSession'
 import { soundForMove } from '../lib/playMove'
 import { href, linkTo } from '../lib/router'
 import { isDue, loadJson, nextDue, review, saveJson, type SrsState } from '../lib/srs'
+import { useMoveNav } from '../lib/useMoveNav'
 
-type Mode = 'learn' | 'drill'
-type Phase = 'user' | 'auto' | 'done'
-
-const USER: Side = 'w'
 const AUTO_DELAY = { learn: 750, drill: 450 }
 const SNAP_BACK_MS = 650
 const DRILL_MAX_TRIES = 2
@@ -24,32 +35,6 @@ const DRILL_MAX_TRIES = 2
 const LEARNED_KEY = `chess:learned:${course.id}`
 const SRS_KEY = `chess:srs:${course.id}`
 const LAST_KEY = `chess:last:${course.id}`
-
-interface Ply {
-  san: string
-  from: string
-  to: string
-  fen: string // after the move
-}
-type FeedItem = { kind: 'summary' | 'prompt' | 'explain' | 'wrong' | 'done'; label?: string; text: string; side?: Side }
-
-interface Session {
-  id: number
-  line: Line
-  mode: Mode
-  initialFen: string
-  plies: Ply[]
-  startCount: number // plies that came from startMoves
-  stepIdx: number
-  phase: Phase
-  feed: FeedItem[]
-  arrows: BoardArrow[]
-  highlights: string[]
-  tries: number // wrong attempts on the current user step
-  userMoves: number
-  firstTry: number
-  wrong: { fen: string; from: string; to: string } | null
-}
 
 // validate every line once; broken lines are listed but disabled
 const lineErrors = new Map<string, string>()
@@ -63,94 +48,25 @@ for (const line of course.lines) {
 const playable = course.lines.filter((l) => !lineErrors.has(l.id))
 const chapters = [...new Set(course.lines.map((l) => l.chapter))]
 
-function moveLabel(plyIndex: number, san: string) {
-  const n = Math.floor(plyIndex / 2) + 1
-  return plyIndex % 2 === 0 ? `${n}. ${san}` : `${n}... ${san}`
-}
-
-const currentFen = (s: Session) => (s.plies.length ? s.plies[s.plies.length - 1].fen : s.initialFen)
-
-function phaseFor(line: Line, stepIdx: number): Phase {
-  if (stepIdx >= line.steps.length) return 'done'
-  return line.steps[stepIdx].side === USER ? 'user' : 'auto'
-}
-
-let sessionSeq = 0
-function startSession(line: Line, mode: Mode): Session {
-  const g = new Chess()
-  const plies: Ply[] = []
-  for (const san of line.startMoves) {
-    const m = g.move(san)
-    plies.push({ san: m.san, from: m.from, to: m.to, fen: g.fen() })
-  }
-  const s: Session = {
-    id: ++sessionSeq,
-    line,
-    mode,
-    initialFen: new Chess().fen(),
-    plies,
-    startCount: plies.length,
-    stepIdx: 0,
-    phase: phaseFor(line, 0),
-    feed: mode === 'learn' ? [{ kind: 'summary', text: line.summary }] : [],
-    arrows: [],
-    highlights: [],
-    tries: 0,
-    userMoves: 0,
-    firstTry: 0,
-    wrong: null,
-  }
-  return withPrompt(s)
-}
-
-function withPrompt(s: Session): Session {
-  if (s.mode !== 'learn' || s.phase !== 'user') return s
-  const step = s.line.steps[s.stepIdx]
-  return step.prompt ? { ...s, feed: [...s.feed, { kind: 'prompt', text: step.prompt }] } : s
-}
-
-/** Apply the current step's move (already validated) and advance. */
-function applyStep(s: Session, m: Move, fenAfter: string, opts: { clean: boolean }): Session {
-  const step: Step = s.line.steps[s.stepIdx]
-  const plies = [...s.plies, { san: m.san, from: m.from, to: m.to, fen: fenAfter }]
-  const hasVisuals = !!(step.arrows?.length || step.highlights?.length)
-  // a reply without its own visuals keeps the previous step's, so they don't vanish mid-read
-  const keep = !hasVisuals && step.side !== USER
-  const feed =
-    s.mode === 'learn'
-      ? [...s.feed.filter((f) => f.kind !== 'wrong'), { kind: 'explain' as const, label: moveLabel(plies.length - 1, m.san), text: step.explain, side: step.side }]
-      : s.feed
-  const stepIdx = s.stepIdx + 1
-  const next: Session = {
-    ...s,
-    plies,
-    stepIdx,
-    phase: phaseFor(s.line, stepIdx),
-    feed,
-    arrows: keep ? s.arrows : (step.arrows ?? []).map((a) => ({ ...a, color: a.color ?? 'green' })),
-    highlights: keep ? s.highlights : (step.highlights ?? []),
-    tries: 0,
-    userMoves: s.userMoves + (step.side === USER ? 1 : 0),
-    firstTry: s.firstTry + (step.side === USER && opts.clean ? 1 : 0),
-    wrong: null,
-  }
-  return withPrompt(next)
+/** Reopen the last line: at its end if it was finished, at the step reached if a Learn run was in progress. */
+function initialSession(): Session | null {
+  const last = parseLast(loadJson<unknown>(LAST_KEY, null))
+  const line = playable.find((l) => l.id === last?.id) ?? playable[0]
+  return line ? restoreSession(line, last) : null
 }
 
 export function Vienna() {
-  const [mode, setMode] = useState<Mode>('learn')
+  const [initial] = useState(initialSession)
+  const [mode, setMode] = useState<Mode>(initial?.mode ?? 'learn')
   const [learned, setLearned] = useState<string[]>(() => loadJson(LEARNED_KEY, []))
   const [srs, setSrs] = useState<SrsState>(() => loadJson(SRS_KEY, {}))
-  const [session, setSession] = useState<Session | null>(() => {
-    const lastId = loadJson<string | null>(LAST_KEY, null)
-    const line = playable.find((l) => l.id === lastId) ?? playable[0]
-    return line ? startSession(line, 'learn') : null
-  })
+  const [session, setSession] = useState<Session | null>(initial)
+  // the ply being looked back at, for one session; null (or another session's) means the live position
+  const [nav, setNav] = useState<{ id: number; ply: number } | null>(null)
   const feedRef = useRef<HTMLDivElement>(null)
   const finishedRef = useRef(0)
 
   const open = useCallback((line: Line, m: Mode) => {
-    saveJson(LAST_KEY, line.id)
     setMode(m)
     setSession(startSession(line, m))
   }, [])
@@ -158,20 +74,25 @@ export function Vienna() {
   const sessionRef = useRef(session)
   sessionRef.current = session
 
+  const liveLen = session?.plies.length ?? 0
+  const reviewOk = !!session && canReview(session) // Learn, or a finished drill
+  const navLive = reviewOk && !session?.wrong // held during a wrong move's snap-back
+  const reviewing = !!session && reviewOk && !!nav && nav.id === session.id && nav.ply < liveLen
+  const viewPly = reviewing ? nav!.ply : liveLen
+
   /** Play the current step's move for the user (Show me, or after too many drill misses). */
   const playStepFor = useCallback((s: Session, opts: { clean: boolean }) => {
-    const g = new Chess(currentFen(s))
-    const m = g.move(s.line.steps[s.stepIdx].san)
-    soundForMove(g, m)
-    setSession(applyStep({ ...s, wrong: null }, m, g.fen(), opts))
+    const { session: next, game, move } = playCurrentStep(s, opts)
+    soundForMove(game, move)
+    setSession(next)
   }, [])
 
-  // auto-play the side the user isn't playing
+  // auto-play the side the user isn't playing (held while looking back)
   useEffect(() => {
-    if (!session || session.phase !== 'auto' || session.wrong) return
+    if (!session || session.phase !== 'auto' || session.wrong || reviewing) return
     const t = setTimeout(() => playStepFor(session, { clean: true }), AUTO_DELAY[session.mode])
     return () => clearTimeout(t)
-  }, [session, playStepFor])
+  }, [session, reviewing, playStepFor])
 
   // snap a wrong move back; in drill, after too many misses, play the right move
   useEffect(() => {
@@ -188,9 +109,15 @@ export function Vienna() {
     return () => clearTimeout(t)
   }, [session, playStepFor])
 
-  // record results when a line finishes
+  // remember where we are, so a return opens the same line at the same point
+  const visit = session ? JSON.stringify(lastVisit(session)) : null
   useEffect(() => {
-    if (!session || session.phase !== 'done' || finishedRef.current === session.id) return
+    if (visit) saveJson(LAST_KEY, JSON.parse(visit))
+  }, [visit])
+
+  // record results when a line finishes (not when a finished line is reopened)
+  useEffect(() => {
+    if (!session || session.phase !== 'done' || session.resumed || finishedRef.current === session.id) return
     finishedRef.current = session.id
     const id = session.line.id
     if (session.mode === 'learn') {
@@ -210,10 +137,22 @@ export function Vienna() {
     }
   }, [session])
 
+  // review: arrow keys, the move list and the lesson text all jump the board to a ply
+  const sans = useMemo(() => session?.plies.map((p) => p.san) ?? [], [session?.plies])
+  const sessionId = session?.id
+  const show = useCallback(
+    (ply: number) => setNav(sessionId === undefined || ply >= liveLen ? null : { id: sessionId, ply }),
+    [sessionId, liveLen],
+  )
+  const jump = useMoveNav({ sans, ply: viewPly, onShow: show, enabled: navLive })
+
+  const view = session && reviewing ? reviewView(session, viewPly) : null
+  const feed = view ? view.feed : (session?.feed ?? [])
+
   useEffect(() => {
     const el = feedRef.current
     if (el) el.scrollTop = el.scrollHeight
-  }, [session?.feed.length])
+  }, [feed.length, viewPly])
 
   const showMe = useCallback(() => {
     const s = sessionRef.current
@@ -222,7 +161,7 @@ export function Vienna() {
 
   const onMove = useCallback(
     (from: string, to: string, promotion?: string) => {
-      if (!session || session.phase !== 'user' || session.wrong) return
+      if (!session || session.phase !== 'user' || session.wrong || reviewing) return
       const fen = currentFen(session)
       const g = new Chess(fen)
       const m = tryMove(g, from, to, promotion)
@@ -237,24 +176,30 @@ export function Vienna() {
       const text = session.mode === 'learn' ? wrongFeedback(step, m.san) : tries >= DRILL_MAX_TRIES ? 'Here is the move.' : 'Not the move. Try again.'
       const feed =
         session.mode === 'learn'
-          ? [...session.feed.filter((f) => f.kind !== 'wrong'), { kind: 'wrong' as const, label: m.san, text }]
+          ? [...session.feed.filter((f) => f.kind !== 'wrong'), { kind: 'wrong' as const, label: m.san, text, ply: session.plies.length }]
           : session.feed
       setSession({ ...session, tries, feed, wrong: { fen: g.fen(), from: m.from, to: m.to } })
     },
-    [session],
+    [session, reviewing],
   )
 
-  const fen = session ? (session.wrong?.fen ?? currentFen(session)) : new Chess().fen()
+  const fen = view ? view.fen : session ? (session.wrong?.fen ?? currentFen(session)) : new Chess().fen()
   const pieces = useMemo(() => piecesFromFen(fen), [fen])
   const game = useMemo(() => new Chess(fen), [fen])
-  const canMove = !!session && session.phase === 'user' && !session.wrong && !(session.mode === 'drill' && session.tries >= DRILL_MAX_TRIES)
+  const canMove =
+    !!session && !reviewing && session.phase === 'user' && !session.wrong && !(session.mode === 'drill' && session.tries >= DRILL_MAX_TRIES)
   const dests = useMemo(() => (canMove ? legalDests(game) : new Map<string, string[]>()), [canMove, game])
   const lastPly = session?.plies[session.plies.length - 1]
-  const lastMove: [string, string] | null = session?.wrong
-    ? [session.wrong.from, session.wrong.to]
-    : lastPly
-      ? [lastPly.from, lastPly.to]
-      : null
+  const lastMove: [string, string] | null = view
+    ? view.lastMove
+    : session?.wrong
+      ? [session.wrong.from, session.wrong.to]
+      : lastPly
+        ? [lastPly.from, lastPly.to]
+        : null
+  const liveVisuals = !!session && !session.wrong && session.mode === 'learn'
+  const arrows = view ? view.arrows : liveVisuals ? session!.arrows : []
+  const highlights = view ? view.highlights : liveVisuals ? session!.highlights : []
 
   const now = Date.now()
   const dueId = nextDue(
@@ -263,6 +208,8 @@ export function Vienna() {
     now,
   )
   const dueCount = playable.filter((l) => isDue(srs[l.id], now)).length
+  // a reopened drill wasn't replayed here, so its score comes from the stored record
+  const resumedAcc = session?.resumed && session.mode === 'drill' ? srs[session.line.id]?.lastAccuracy : undefined
   const accuracy = session && session.userMoves ? Math.round((session.firstTry / session.userMoves) * 100) : null
 
   const userStepsTotal = session ? session.line.steps.filter((s) => s.side === USER).length : 0
@@ -270,7 +217,10 @@ export function Vienna() {
 
   let status = ''
   if (session) {
-    if (session.phase === 'done') status = 'Line complete.'
+    if (reviewing) {
+      const at = viewPly ? `Looking back at ${moveLabel(viewPly - 1, session.plies[viewPly - 1].san)}.` : 'Looking back at the start.'
+      status = session.phase === 'done' ? at : `${at} Go to the last move to carry on.`
+    } else if (session.phase === 'done') status = 'Line complete.'
     else if (session.wrong) status = session.mode === 'drill' ? 'Not the move.' : 'Try again.'
     else if (session.phase === 'user') status = 'Your move (White).'
     else status = 'Black is replying…'
@@ -290,8 +240,8 @@ export function Vienna() {
           interactive={canMove}
           lastMove={lastMove}
           check={checkSquare(game)}
-          arrows={session && !session.wrong && session.mode === 'learn' ? session.arrows : []}
-          highlights={session && !session.wrong && session.mode === 'learn' ? session.highlights : []}
+          arrows={arrows}
+          highlights={highlights}
           ariaLabel="Lesson board"
           align="center"
         />
@@ -334,17 +284,32 @@ export function Vienna() {
             <p className={`status${session.wrong ? ' bad' : ''}`}>{status}</p>
 
             <div className="feed" ref={feedRef}>
-              {session.feed.map((f, i) => (
-                <div key={i} className={`feed-item ${f.kind}`}>
-                  {f.label && <span className="feed-label">{f.label}</span>}
-                  <span>{f.text}</span>
-                </div>
-              ))}
-              {session.phase === 'done' && (
+              {feed.map((f, i) => {
+                const viewing = reviewing && f.kind === 'explain' && f.ply === viewPly
+                const cls = `feed-item ${f.kind}${viewing ? ' viewing' : ''}`
+                const body = (
+                  <>
+                    {f.label && <span className="feed-label">{f.label}</span>}
+                    <span>{f.text}</span>
+                  </>
+                )
+                return f.kind === 'explain' && reviewOk ? (
+                  <button key={i} type="button" className={cls} onClick={() => jump(f.ply)} aria-current={viewing || undefined}>
+                    {body}
+                  </button>
+                ) : (
+                  <div key={i} className={cls}>
+                    {body}
+                  </div>
+                )
+              })}
+              {session.phase === 'done' && !reviewing && (
                 <div className="feed-item done">
-                  {session.mode === 'drill' && (
+                  {session.mode === 'drill' && (resumedAcc !== undefined || !session.resumed) && (
                     <p className="score">
-                      Accuracy: {accuracy ?? 100}% ({session.firstTry}/{session.userMoves} first try)
+                      {resumedAcc !== undefined
+                        ? `Accuracy: ${Math.round(resumedAcc * 100)}% first try`
+                        : `Accuracy: ${accuracy ?? 100}% (${session.firstTry}/${session.userMoves} first try)`}
                     </p>
                   )}
                   {session.line.takeaways.length > 0 && (
@@ -363,7 +328,7 @@ export function Vienna() {
 
             <div className="toolbar">
               {session.phase !== 'done' && (
-                <button type="button" className="btn" onClick={showMe} disabled={session.phase !== 'user' || !!session.wrong}>
+                <button type="button" className="btn" onClick={showMe} disabled={session.phase !== 'user' || !!session.wrong || reviewing}>
                   Show me
                 </button>
               )}
@@ -383,7 +348,31 @@ export function Vienna() {
               <span className="spacer" />
               <SoundToggle />
             </div>
-            <MoveList sans={session.plies.map((p) => p.san)} current={session.plies.length} />
+            <MoveList sans={sans} current={viewPly} onJump={reviewOk ? jump : undefined} />
+            {reviewOk ? (
+              <div className="toolbar nav-row">
+                <button type="button" className="btn" onClick={() => jump(0)} disabled={viewPly === 0} aria-label="Start position" title="Start (↑)">
+                  «
+                </button>
+                <button type="button" className="btn" onClick={() => jump(viewPly - 1)} disabled={viewPly === 0} aria-label="Previous move" title="Back (←)">
+                  ‹
+                </button>
+                <button type="button" className="btn" onClick={() => jump(viewPly + 1)} disabled={viewPly >= liveLen} aria-label="Next move" title="Forward (→)">
+                  ›
+                </button>
+                <button type="button" className="btn" onClick={() => jump(liveLen)} disabled={viewPly >= liveLen} aria-label="Latest move" title="Latest (↓)">
+                  »
+                </button>
+              </div>
+            ) : null}
+            {reviewOk ? (
+              <p className="hint-text">
+                <span className="keys">Click a move or use the arrow keys to look back. ↑ goes to the start, ↓ to the latest move.</span>
+                <span className="touch">Tap a move or use the buttons to look back.</span>
+              </p>
+            ) : (
+              <p className="hint-text">Looking back through the moves opens once the drill is done.</p>
+            )}
           </section>
         )}
 
@@ -418,7 +407,11 @@ export function Vienna() {
                             {err ? '!' : learned.includes(l.id) ? '✓' : ''}
                           </span>
                           <span className="line-title">{l.title}</span>
-                          {rec && <span className="dim small">{Math.round(rec.lastAccuracy * 100)}%</span>}
+                          {mode === 'drill' && rec && (
+                            <span className="dim small" title="First-try accuracy on your last drill of this line">
+                              last {Math.round(rec.lastAccuracy * 100)}%
+                            </span>
+                          )}
                           {mode === 'drill' && isDue(rec, now) && !err && <span className="due">due</span>}
                         </button>
                       </li>

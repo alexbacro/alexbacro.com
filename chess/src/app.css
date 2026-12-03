@@ -343,6 +343,34 @@ h4 {
 .feed-item.wrong {
   border-left-color: var(--bad);
 }
+/* in Learn (and a finished drill) each explanation is a way back to its move */
+button.feed-item {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  text-align: left;
+  border: 0;
+  border-left: 3px solid var(--border);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  button.feed-item:hover {
+    background: var(--panel-2);
+  }
+}
+button.feed-item:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 1px;
+}
+.feed-item.viewing {
+  background: var(--panel-2);
+  border-left-color: var(--good);
+}
+.nav-row .btn {
+  min-width: 40px;
+}
 .feed-label {
   font-weight: 700;
   margin-right: 6px;
