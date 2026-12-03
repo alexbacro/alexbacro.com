@@ -1,0 +1,50 @@
+/*
+ * All colours and fonts for the chess app live here. Restyle by editing these variables
+ * (or overriding them on a parent element, e.g. a [data-theme] wrapper).
+ */
+:root {
+  /* ---- board (classic green/cream) ---- */
+  --sq-light: #eeeed2;
+  --sq-dark: #769656;
+  --coord-on-light: #769656; /* coordinate text sits in the opposite square colour */
+  --coord-on-dark: #eeeed2;
+  --coord-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --coord-weight: 600;
+
+  --hl-last: rgba(255, 255, 51, 0.5); /* from/to squares of the last move */
+  --hl-select: rgba(255, 255, 51, 0.5); /* selected piece */
+  --hl-lesson: rgba(80, 170, 255, 0.42); /* squares tinted by a lesson step */
+  --hl-mark: rgba(235, 97, 80, 0.8); /* right-click square marks */
+  --hl-check: radial-gradient(ellipse at center, rgba(255, 0, 0, 0.9) 0%, rgba(231, 0, 0, 0.6) 30%, rgba(169, 0, 0, 0) 72%);
+
+  --hint: rgba(0, 0, 0, 0.14); /* legal-move dots and capture rings */
+  --hover-outline: rgba(255, 255, 255, 0.65); /* target square while dragging */
+  --focus-outline: #4da3ff; /* keyboard cursor */
+
+  --arrow-opacity: 0.8;
+  --arrow-orange: #ffaa00;
+  --arrow-green: #15781b;
+  --arrow-red: #d64f00;
+  --arrow-blue: #2e6bd6;
+  --arrow-yellow: #e6c200;
+
+  --promo-bg: #ffffff;
+  --promo-hover: #e8e8e8;
+  --promo-cancel-bg: #f1f1f1;
+  --promo-cancel-fg: #8b8987;
+
+  --anim-ms: 120ms; /* piece slide */
+
+  /* ---- page chrome (minimal, neutral; a design pass comes later) ---- */
+  --bg: #1f1f1f;
+  --panel: #2a2a2a;
+  --panel-2: #333333;
+  --border: #3d3d3d;
+  --text: #e6e6e6;
+  --text-dim: #a0a0a0;
+  --accent: #7fa650;
+  --good: #7fa650;
+  --bad: #e06c5a;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

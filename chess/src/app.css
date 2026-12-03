@@ -1,0 +1,379 @@
+/* Page chrome. Colours/fonts are variables from theme.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: var(--text-dim);
+}
+a:hover {
+  color: var(--text);
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Board left, sidebar right. The board area gets all remaining space and the board
+   sizes itself from min(width, height) of that area. */
+.layout {
+  --pad: 16px;
+  display: flex;
+  gap: var(--pad);
+  height: 100dvh;
+  padding: var(--pad);
+}
+.board-area {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+.sidebar {
+  flex: 0 0 clamp(280px, 28vw, 400px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+@media (max-width: 760px) {
+  .layout {
+    --pad: 8px;
+    flex-direction: column;
+    height: auto;
+    min-height: 100dvh;
+  }
+  .board-area {
+    flex: none;
+    height: min(calc(100vw - 2 * var(--pad)), calc(100dvh - 140px));
+  }
+  .sidebar {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+.side-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.side-head h1 {
+  font-size: 18px;
+}
+.links {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+}
+.status {
+  margin: 0;
+  color: var(--text-dim);
+}
+.status.over {
+  color: var(--text);
+  font-weight: 600;
+}
+.status.bad {
+  color: var(--bad);
+}
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-dim);
+  border-left: 3px solid var(--border);
+  padding-left: 8px;
+}
+.dim {
+  color: var(--text-dim);
+}
+.small {
+  font-size: 12px;
+}
+.hint-text {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.spacer {
+  flex: 1;
+}
+.btn {
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  min-height: 34px;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn:focus-visible,
+.tab:focus-visible,
+.line-btn:focus-visible,
+.ply:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 1px;
+}
+.btn.icon {
+  padding: 6px 8px;
+  display: inline-flex;
+  align-items: center;
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.movelist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  max-height: 260px;
+  min-height: 60px;
+  overflow: auto;
+  background: var(--bg);
+  border-radius: 6px;
+}
+.movelist li {
+  display: grid;
+  grid-template-columns: 3em 1fr 1fr;
+  align-items: center;
+}
+.movelist li:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+.movelist .num {
+  color: var(--text-dim);
+  padding-left: 8px;
+}
+.movelist .ply {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 3px 6px;
+  border-radius: 3px;
+}
+.movelist button.ply {
+  cursor: pointer;
+}
+.movelist .ply.current {
+  background: var(--panel-2);
+  font-weight: 700;
+}
+.movelist .empty-note {
+  display: block;
+  padding: 8px;
+  color: var(--text-dim);
+  font-family: var(--font);
+}
+
+/* lesson sidebar */
+.mode-switch {
+  display: flex;
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 3px;
+}
+.tab {
+  flex: 1;
+  font: inherit;
+  color: var(--text-dim);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  padding: 6px;
+  cursor: pointer;
+}
+.tab.active {
+  background: var(--panel-2);
+  color: var(--text);
+  font-weight: 600;
+}
+.current {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.line-head .chapter {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.line-head h2 {
+  font-size: 16px;
+}
+.progress {
+  height: 4px;
+  background: var(--bg);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress .bar {
+  height: 100%;
+  background: var(--good);
+  transition: width 200ms ease;
+}
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 34vh;
+  overflow: auto;
+}
+.feed:empty {
+  display: none;
+}
+.feed-item {
+  font-size: 14px;
+  padding: 8px 10px;
+  background: var(--bg);
+  border-radius: 6px;
+  border-left: 3px solid var(--border);
+}
+.feed-item p,
+.feed-item ul {
+  margin: 4px 0;
+}
+.feed-item ul {
+  padding-left: 18px;
+}
+.feed-item.prompt {
+  border-left-color: var(--accent);
+}
+.feed-item.wrong {
+  border-left-color: var(--bad);
+}
+.feed-label {
+  font-weight: 700;
+  margin-right: 6px;
+}
+.score {
+  font-weight: 600;
+}
+.lines-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.lines-head h3 {
+  font-size: 14px;
+}
+.chapter-group h4 {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 10px 0 4px;
+}
+.chapter-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.line-btn {
+  width: 100%;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  padding: 5px 6px;
+  cursor: pointer;
+}
+.line-btn:hover:not(:disabled) {
+  background: var(--panel-2);
+}
+.line-btn.active {
+  background: var(--panel-2);
+  font-weight: 600;
+}
+.line-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.line-btn .mark {
+  width: 1em;
+  color: var(--good);
+}
+.line-btn .line-title {
+  flex: 1;
+}
+.due {
+  font-size: 11px;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  padding: 0 4px;
+}
+.intro {
+  margin: 12px 0 0;
+}
+
+/* chill: only the board and a small back link */
+.chill {
+  height: 100dvh;
+  padding: 44px 12px 12px;
+  position: relative;
+}
+.chill .board-area {
+  height: 100%;
+}
+.chill .back {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.notfound {
+  padding: 40px;
+}

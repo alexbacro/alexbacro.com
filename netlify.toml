@@ -1,6 +1,6 @@
-# alexbacro.com: landing page (site/) at /, Standle (standle/) at /standle/
+# alexbacro.com: landing page (site/) at /, Standle (standle/) at /standle/, chess (chess/) at /chess/
 [build]
-  command = "npm --prefix standle ci && npm run build"
+  command = "npm --prefix standle ci && npm --prefix chess ci && npm run build"
   publish = "dist"
 
 # hashed JS/CSS bundles and Stand art never change, so cache them hard
@@ -12,3 +12,17 @@
   for = "/standle/stands/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/chess/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/chess/sound/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# the chess app is a single-page app: /chess/chill and /chess/vienna are client routes
+[[redirects]]
+  from = "/chess/*"
+  to = "/chess/index.html"
+  status = 200
