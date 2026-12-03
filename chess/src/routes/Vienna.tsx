@@ -338,6 +338,12 @@ export function Vienna() {
               <button type="button" className="btn" onClick={() => open(session.line, mode, true)}>
                 Restart
               </button>
+              {mode === 'learn' && session.phase !== 'done' && learned.includes(session.line.id) && (
+                // unlocked once a line is learned: back to its end without re-picking it from the list
+                <button type="button" className="btn" onClick={() => open(session.line, 'learn')}>
+                  Skip to end
+                </button>
+              )}
               {session.phase === 'done' && mode === 'learn' && nextLine && (
                 <button type="button" className="btn primary" onClick={() => open(nextLine, 'learn')}>
                   Next line
