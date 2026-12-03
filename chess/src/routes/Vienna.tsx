@@ -17,6 +17,7 @@ import {
   parseLast,
   playCurrentStep,
   restoreSession,
+  resumeSession,
   reviewView,
   startSession,
   USER,
@@ -66,10 +67,12 @@ export function Vienna() {
   const feedRef = useRef<HTMLDivElement>(null)
   const finishedRef = useRef(0)
 
-  const open = useCallback((line: Line, m: Mode) => {
+  // a line already learned opens at its end in Learn, ready to review with the arrows or by
+  // clicking moves; Restart (fresh) replays it from the top. Drill always runs fresh.
+  const open = useCallback((line: Line, m: Mode, fresh = false) => {
     setMode(m)
-    setSession(startSession(line, m))
-  }, [])
+    setSession(!fresh && m === 'learn' && learned.includes(line.id) ? resumeSession(line, 'learn', line.steps.length) : startSession(line, m))
+  }, [learned])
 
   const sessionRef = useRef(session)
   sessionRef.current = session
@@ -332,7 +335,7 @@ export function Vienna() {
                   Show me
                 </button>
               )}
-              <button type="button" className="btn" onClick={() => open(session.line, mode)}>
+              <button type="button" className="btn" onClick={() => open(session.line, mode, true)}>
                 Restart
               </button>
               {session.phase === 'done' && mode === 'learn' && nextLine && (
