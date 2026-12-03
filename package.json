@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "build": "npm --prefix standle run build && npm --prefix chess run build && npm --prefix records run build && node scripts/assemble_site.mjs",
+    "preview": "node scripts/preview.mjs",
     "deploy": "npm run build && npx -y netlify-cli deploy --prod --dir dist --no-build"
   }
 }

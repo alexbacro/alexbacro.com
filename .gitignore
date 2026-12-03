@@ -32,3 +32,6 @@ standle/public/stands/
 
 # Local Netlify folder
 .netlify
+
+# Overnight review screenshots (local only)
+review/

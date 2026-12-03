@@ -19,7 +19,7 @@ Alex Bacro's personal site: a landing page plus independent projects, assembled 
 
 ```bash
 npm run build                      # builds every project, then assembles dist/
-python3 -m http.server -d dist 8000  # preview the assembled site exactly as deployed
+npm run preview                    # serve dist/ at :8000 with Netlify-like /<project>/* fallback
 python3 -m http.server -d site 8000  # quick look at the landing page alone
 npm --prefix <project> run dev     # a project's Vite dev server
 npm --prefix <project> test        # Vitest
