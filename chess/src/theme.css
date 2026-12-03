@@ -35,16 +35,16 @@
 
   --anim-ms: 120ms; /* piece slide */
 
-  /* ---- page chrome (minimal, neutral; a design pass comes later) ---- */
-  --bg: #1f1f1f;
-  --panel: #2a2a2a;
-  --panel-2: #333333;
-  --border: #3d3d3d;
-  --text: #e6e6e6;
-  --text-dim: #a0a0a0;
-  --accent: #7fa650;
-  --good: #7fa650;
-  --bad: #e06c5a;
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* ---- page chrome: mapped onto the shared site tokens (site/theme.css) ---- */
+  --bg: var(--night);
+  --panel: var(--foliage);
+  --panel-2: var(--haze);
+  --border: rgba(207, 203, 189, 0.12);
+  --text: var(--stone);
+  --text-dim: #93a6a0;
+  --accent: var(--stone);
+  --good: #7fa650; /* the board's own green */
+  --bad: var(--red); /* no sun on these pages, so red marks mistakes */
+  --font: var(--body);
+  --mono: var(--body);
 }

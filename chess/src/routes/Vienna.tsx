@@ -297,6 +297,7 @@ export function Vienna() {
         <header className="side-head">
           <h1>{course.title}</h1>
           <nav className="links">
+            <a href="/">Alex Bacro</a>
             <a href={href('')} onClick={linkTo('')}>
               Board
             </a>

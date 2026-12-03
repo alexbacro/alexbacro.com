@@ -88,6 +88,7 @@ export function FreePlay() {
         <header className="side-head">
           <h1>Board</h1>
           <nav className="links">
+            <a href="/">Alex Bacro</a>
             <a href={href('vienna')} onClick={linkTo('vienna')}>
               Vienna course
             </a>

@@ -15,7 +15,7 @@ export function Chill() {
   return (
     <div className="chill">
       <a className="back" href={href('')} onClick={linkTo('')}>
-        ← Back
+        Chess
       </a>
       <div className="board-area">
         <Board pieces={pieces} dests="any" onMove={onMove} showDests={false} ariaLabel="Chill board with a white king" />

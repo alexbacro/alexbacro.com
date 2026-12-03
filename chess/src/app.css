@@ -27,7 +27,9 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 600;
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.005em;
 }
 
 /* Board left, sidebar right. The board area gets all remaining space and the board
@@ -53,7 +55,7 @@ h4 {
   overflow: auto;
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 2px;
   padding: 14px;
 }
 @media (max-width: 760px) {
@@ -80,7 +82,8 @@ h4 {
   gap: 8px;
 }
 .side-head h1 {
-  font-size: 18px;
+  font-size: 24px;
+  line-height: 1.1;
 }
 .links {
   display: flex;
@@ -239,11 +242,10 @@ h4 {
 .line-head .chapter {
   font-size: 12px;
   color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 .line-head h2 {
-  font-size: 16px;
+  font-size: 20px;
+  line-height: 1.15;
 }
 .progress {
   height: 4px;
@@ -304,8 +306,6 @@ h4 {
 .chapter-group h4 {
   font-size: 12px;
   color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin: 10px 0 4px;
 }
 .chapter-group ul {
@@ -376,4 +376,19 @@ h4 {
 
 .notfound {
   padding: 40px;
+}
+
+/* small headings stay in the body face; Gloock is for display sizes only */
+.lines-head h3,
+.chapter-group h4 {
+  font-family: var(--body);
+  font-weight: 500;
+}
+.chill .back {
+  font-family: var(--display);
+  font-size: 22px;
+  color: var(--stone);
+}
+.links a {
+  white-space: nowrap;
 }
