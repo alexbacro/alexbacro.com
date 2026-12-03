@@ -474,12 +474,15 @@
     for (const an of [A.sun, A.moon]) an.updatePlaybackRate(r);
   }
 
-  // the moon's phase: a flat shadow disc sliding across, never quite new. It's a plain child
-  // painted into the moon's own layer (no will-change, 2D transform), so it can't drift against
-  // the disc; it moves so slowly that a repaint every quarter pixel is plenty.
-  let shadeX = NaN;
+  // the moon's phase: a flat shadow disc, never quite new. It's a plain child painted into the
+  // moon's own layer (no will-change, 2D transform), so it can't drift against the disc. The
+  // phase is fixed for a whole night and only steps at solar noon, when the moon is below
+  // the horizon: a phase that crept while visible made the terminator shimmer on high-refresh
+  // screens.
+  let shadeX = NaN, NOON_C;
   function phase() {
-    const ph = clock * 0.13 + 0.3, full = (1 - Math.cos(2 * Math.PI * ph)) / 2;
+    const night = Math.floor(clock - (NOON_C ??= unwarp(0.5))); // clock is warped; step at solar noon
+    const ph = night * 0.13 + 0.3, full = (1 - Math.cos(2 * Math.PI * ph)) / 2;
     const side = Math.sin(2 * Math.PI * ph) >= 0 ? -1 : 1;
     const x = Math.round(side * (0.2 + 0.9 * full) * G.moonD * 4) / 4;
     if (x !== shadeX) { moonShade.style.transform = `translate(${x}px, 0)`; shadeX = x; }
@@ -535,7 +538,7 @@
   // velocity brings it back, and it can be caught again mid-swing.
   const MAX_TILT = 24;                       // degrees at full speed
   const DEAD = 0.04;                         // the first ~1 degree does nothing
-  const OMEGA = (2 * Math.PI) / 0.5, ZETA = 0.7; // ~0.5s spring, bounce 0.3 (a small, heavy-ish object)
+  const OMEGA = (2 * Math.PI) / 0.34, ZETA = 0.55; // ~0.34s spring with a bit more bounce: snaps home
   const KEY_RAMP = MAX_TILT / 1.4;           // keyboard: degrees per second while an arrow is held
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
   let tilt = 0, tiltV = 0, shownTilt = 0;    // degrees, degrees/s; shown includes the hover wobble
