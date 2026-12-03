@@ -162,7 +162,7 @@
   const sun = document.getElementById("sun");
   const moon = document.getElementById("moon");
   const moonShade = moon.firstElementChild;
-  const nameEl = document.querySelector(".name");
+  const nameEl = document.querySelector(".head"); // the name and the links under it
   const wall = document.querySelector(".wall");
   const lever = document.getElementById("lever");
   const urn = document.getElementById("urn");
@@ -195,7 +195,7 @@
       ox: (vw - W * s) / 2, oy: h - H * s,
       cw: Math.round(vw * dpr), ch: Math.round(h * dpr),
       // the arc: up from behind the parapet on the right, over the top, down in front of the grove
-      xr: vw * (narrow ? 0.8 : 0.84), xs: vw * (narrow ? 0.56 : 0.53),
+      xr: vw * (narrow ? 0.8 : 0.84), xs: vw * (narrow ? 0.6 : 0.53), // narrow: set a little right, clear of the links under the name
       yTop: Math.max(innerHeight * 0.09, 24) + sunD / 2,
       yH: wallTop + sunD * 0.58,
     };
@@ -209,7 +209,7 @@
     } else G.urn = null;
     clearTimeout(layout.t);
     layout.t = setTimeout(bake, L ? 120 : 0);
-    if (anims.length) stopGlide(); // the next tick rebuilds the segments for the new geometry
+    bakeArc(); // the arcs depend on the geometry
     if (L) render();
   }
 
@@ -424,35 +424,75 @@
     cast.style.opacity = (I * 0.3).toFixed(2);
   }
 
-  // the discs: every frame, transform only, sub-pixel
-  let sunShown = null, moonShown = null, sunTx = "", moonTx = "", shadeTx = "";
-  function placeDiscs({ sunP, moonP }, move) {
-    place(sun, sunP, G.sunD, v => (sunShown = v), sunShown, "sun", move);
-    place(moon, moonP, G.moonD, v => (moonShown = v), moonShown, "moon", move);
-    // the moon's phase: a flat shadow disc sliding across, never quite new
+  // ---------- the discs: the arcs baked into compositor animations ----------
+  // Each disc runs one Web Animations API animation: a full day of its arc sampled into
+  // ARC_KEYS linear keyframes (transform and opacity only), looping forever. The compositor
+  // interpolates it at the display's own rate (240Hz included) with no per-frame script. The
+  // clock IS that animation's currentTime: speed changes (the lever, "heaven") only change its
+  // playbackRate (negative runs the day backwards), and the canvas reads the clock back from
+  // it, so the sky never disagrees with the discs. A day of the arc is periodic, so the loop
+  // needs no rebuild at midnight; it's rebuilt only when the geometry changes.
+  const ARC_KEYS = 480;  // one keyframe per 0.2% of a day (1s at normal speed); chords sag < 0.1px
+  const BIG = 1000;      // days of headroom before currentTime 0, for running backwards
+  let A = null;          // { sun, moon, day0, rate }
+  const discTx = (p, D) => `translate3d(${(p.x - D / 2).toFixed(2)}px, ${(p.y - D / 2).toFixed(2)}px, 0)`;
+  function arcFrames(day0, which, D) {
+    const pts = [];
+    for (let i = 0; i <= ARC_KEYS; i++) pts.push(bodyAt(day0 + i / ARC_KEYS)[which]);
+    // fully below the parapet (at this key and both neighbours): transparent, so the
+    // overnight slide back to the other horizon happens unseen and costs nothing to draw
+    const down = p => p.y - D / 2 >= G.wallTop + 4;
+    return pts.map((p, i) => ({
+      offset: i / ARC_KEYS,
+      transform: discTx(p, D),
+      opacity: down(p) && down(pts[Math.max(0, i - 1)]) && down(pts[Math.min(ARC_KEYS, i + 1)]) ? 0 : 1,
+    }));
+  }
+  function bakeArc() {
+    if (!G) return;
+    const c = A ? readClock() : clock, day0 = Math.floor(c), r = A ? A.rate : still ? 0 : rate;
+    const opts = { duration: DAY_MS, iterations: Infinity, easing: "linear" };
+    const next = { sun: sun.animate(arcFrames(day0, "sunP", G.sunD), opts), moon: moon.animate(arcFrames(day0, "moonP", G.moonD), opts), day0, rate: r };
+    for (const an of [next.sun, next.moon]) {
+      an.currentTime = (BIG + c - day0) * DAY_MS;
+      an.playbackRate = r;
+      if (document.hidden) an.pause();
+    }
+    next.sun.onfinish = bakeArc; // only after BIG days run backwards
+    if (A) { A.sun.cancel(); A.moon.cancel(); }
+    A = next;
+  }
+  function readClock() { return A.day0 - BIG + (A.sun.currentTime ?? 0) / DAY_MS; }
+  function seek(c) { // jump the clock (reduced-motion phases, resets)
+    clock = c;
+    if (A) for (const an of [A.sun, A.moon]) an.currentTime = (BIG + c - A.day0) * DAY_MS;
+  }
+  function setRate(r) {
+    if (!A || r === A.rate) return;
+    A.rate = r;
+    // updatePlaybackRate keeps the main thread and the compositor on the same currentTime
+    for (const an of [A.sun, A.moon]) an.updatePlaybackRate(r);
+  }
+
+  // the moon's phase: a flat shadow disc sliding across, never quite new. It's a plain child
+  // painted into the moon's own layer (no will-change, 2D transform), so it can't drift against
+  // the disc; it moves so slowly that a repaint every quarter pixel is plenty.
+  let shadeX = NaN;
+  function phase() {
     const ph = clock * 0.13 + 0.3, full = (1 - Math.cos(2 * Math.PI * ph)) / 2;
     const side = Math.sin(2 * Math.PI * ph) >= 0 ? -1 : 1;
-    const tx = `translate3d(${(side * (0.2 + 0.9 * full) * G.moonD).toFixed(2)}px, 0, 0)`;
-    if (tx !== shadeTx) { moonShade.style.transform = tx; shadeTx = tx; }
-  }
-  function place(el, p, D, set, shown, which, move) {
-    const visible = p.y - D / 2 < G.wallTop + 4;
-    if (visible !== shown) { el.style.visibility = visible ? "" : "hidden"; set(visible); }
-    if (!visible || !move) return;
-    const tx = discTx(p, D);
-    if (which === "sun") { if (tx === sunTx) return; sunTx = tx; } else { if (tx === moonTx) return; moonTx = tx; }
-    el.style.transform = tx;
+    const x = Math.round(side * (0.2 + 0.9 * full) * G.moonD * 4) / 4;
+    if (x !== shadeX) { moonShade.style.transform = `translate(${x}px, 0)`; shadeX = x; }
   }
   let red = "";
   function getRed() { return red || (red = getComputedStyle(root).getPropertyValue("--red").trim() || "#e0381f"); }
 
-  // full: repaint the canvas and the wall too; otherwise just the discs (and the urn if it
-  // moved). move: write the disc transforms (off while WAAPI glides them)
-  function frame(full, urnMoved, move = true) {
+  // full: repaint the canvas and the wall too; otherwise just the urn, if it moved
+  function frame(full, urnMoved) {
     if (!G) return;
-    const B = bodyAt(clock);
-    placeDiscs(B, move);
     if (!full && !urnMoved) return;
+    const B = bodyAt(clock);
+    phase();
     const P = palette(B.s), Lt = lightOf(B);
     if (full) {
       if (L) paintSky(P, Lt);
@@ -469,7 +509,7 @@
     const saved = parseFloat(sessionStorage.getItem("sky-clock"));
     clock = pinT !== null ? unwarp(pinT) : still ? unwarp(STILL_S) : Number.isFinite(saved) ? saved : unwarp(START_S);
   } catch (e) { clock = unwarp(pinT ?? (still ? STILL_S : START_S)); }
-  const save = () => { if (pinT === null && !still) try { sessionStorage.setItem("sky-clock", String(clock)); } catch (e) {} };
+  const save = () => { if (A) clock = readClock(); if (pinT === null && !still) try { sessionStorage.setItem("sky-clock", String(clock)); } catch (e) {} };
 
   // Typing "heaven" gives a full run: time accelerates for 3.6s up to the peak, holds, then
   // eases back. logV is log(time multiplier).
@@ -552,7 +592,7 @@
     const s = warp(clock), n = STILL_PHASES.length;
     let i = 0, best = 2;
     STILL_PHASES.forEach((p, j) => { const d = Math.min(Math.abs(p - s), 1 - Math.abs(p - s)); if (d < best) { best = d; i = j; } });
-    clock = unwarp(STILL_PHASES[(i + dir + n) % n]);
+    seek(unwarp(STILL_PHASES[(i + dir + n) % n]));
     render();
   }
 
@@ -627,39 +667,16 @@
   lever.addEventListener("blur", () => { if (keyDir) { keyDir = 0; wake(); } });
 
   // ---------- the loop ----------
-  // Two cadences. At normal speed with the urn at rest ("calm"), a 10Hz timer advances the
-  // clock and repaints the canvas, and the discs glide between ticks on the compositor: each
-  // gets a one-second linear WAAPI segment along its arc, reissued before it runs out, so the
-  // main thread does almost nothing per frame. Otherwise (the urn moving, "heaven", fast debug
-  // speeds) a requestAnimationFrame loop moves the discs itself every frame, the canvas
-  // repaints on its own cadence (paintEvery), and the urn's shading follows its tilt.
-  const SEG_MS = 1000;
-  let last = 0, lastPaint = -Infinity, raf = 0, timer = 0, segEnd = 0, anims = [];
+  // The discs need no loop (see bakeArc). This loop sets the time speed and repaints the
+  // canvas. Calm (normal speed, urn at rest): a 10Hz timer. Otherwise (the urn moving,
+  // "heaven", fast debug speeds): every animation frame, with the canvas repainting on its
+  // own cadence (paintEvery) and the urn's shading following its tilt.
+  let last = 0, lastPaint = -Infinity, raf = 0, timer = 0;
   const isCalm = () => !still && !egg && !leverBusy() && Math.abs(baseRate()) <= 1.5;
   // how often the canvas repaints in the fast loop: faster as time speeds up (the light moves
   // visibly between paints), capped at 30 a second until the discs smear into trails (~33x),
   // which are painted on the canvas and must keep up with the discs every frame
   const paintEvery = m => (m > 33 ? 0 : Math.max(33, TICK_MS / Math.max(1, m)));
-
-  const discTx = (p, D) => `translate3d(${(p.x - D / 2).toFixed(2)}px, ${(p.y - D / 2).toFixed(2)}px, 0)`;
-  function glide(now) {
-    if (now < segEnd - TICK_MS * 1.5) return;
-    const a = bodyAt(clock), b = bodyAt(clock + (SEG_MS * rate) / DAY_MS);
-    const opts = { duration: SEG_MS, easing: "linear", fill: "forwards" };
-    const next = [
-      sun.animate([{ transform: discTx(a.sunP, G.sunD) }, { transform: discTx(b.sunP, G.sunD) }], opts),
-      moon.animate([{ transform: discTx(a.moonP, G.moonD) }, { transform: discTx(b.moonP, G.moonD) }], opts),
-    ];
-    anims.forEach(x => x.cancel());
-    anims = next;
-    segEnd = now + SEG_MS;
-  }
-  function stopGlide() { // hand the discs back to per-frame style writes, at the current time
-    if (!anims.length) return;
-    anims.forEach(x => x.cancel());
-    anims = []; segEnd = 0; sunTx = moonTx = "";
-    if (G) placeDiscs(bodyAt(clock), true);
-  }
 
   function step(now) {
     raf = timer = 0;
@@ -668,24 +685,18 @@
     stepEgg(dt);
     const urnMoved = stepLever(dt);
     rate = baseRate() + leverRate();
-    if (!still) clock += (dt * rate) / DAY_MS;
-    let full;
-    if (G && isCalm()) {
-      full = true;
-      frame(true, urnMoved, false);
-      glide(now);
-    } else {
-      stopGlide();
-      full = !still && now - lastPaint >= paintEvery(Math.abs(rate)) - 4;
-      frame(full, urnMoved, true);
-    }
+    setRate(still ? 0 : rate);
+    if (A) clock = readClock();
+    else if (!still) clock += (dt * rate) / DAY_MS;
+    const full = !still && (isCalm() || now - lastPaint >= paintEvery(Math.abs(rate)) - 4);
     if (full) lastPaint = now;
+    frame(full, urnMoved);
     if (urnMoved || full) updateAria();
     next();
   }
   function next() {
     if (!needsLoop()) return;
-    if (isCalm()) timer = setTimeout(() => step(performance.now()), anims.length ? TICK_MS : 0);
+    if (isCalm()) timer = setTimeout(() => step(performance.now()), TICK_MS);
     else raf = requestAnimationFrame(step);
   }
   function needsLoop() {
@@ -701,7 +712,7 @@
     } else last = performance.now();
     next();
   }
-  function sleep() { cancelAnimationFrame(raf); clearTimeout(timer); raf = timer = 0; stopGlide(); }
+  function sleep() { cancelAnimationFrame(raf); clearTimeout(timer); raf = timer = 0; }
 
   let typed = "";
   addEventListener("keydown", e => {
@@ -715,14 +726,15 @@
   });
 
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { save(); sleep(); }
-    else wake();
+    // the clock stops while the tab is hidden, as it always has
+    if (document.hidden) { if (A) { clock = readClock(); A.sun.pause(); A.moon.pause(); } save(); sleep(); }
+    else { if (A) { A.sun.play(); A.moon.play(); } wake(); }
   });
   addEventListener("pagehide", save);
   reduce.addEventListener("change", () => {
     still = reduce.matches;
     egg = null; logV = 0; wob = null;
-    if (still && pinT === null) clock = unwarp(STILL_S);
+    if (still && pinT === null) seek(unwarp(STILL_S));
     rate = baseRate() + leverRate();
     render();
     sleep(); wake();
