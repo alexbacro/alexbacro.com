@@ -7,9 +7,9 @@ import type { MusicSource, Track } from './sources/types'
 import { Turntable, type TurntableHandle } from './Turntable'
 
 const SOURCE_KEY = 'records.source'
-// The song starts the moment the stylus lands, under the thump and skid. A short rise only
-// keeps it from clicking in; anything longer reads as a wait.
-const FADE_IN_MS = 150
+// The needle sound plays first (DROP_S, ~300ms) and the song comes in right after it ends,
+// never under it. A short rise only keeps it from clicking in; anything longer reads as a wait.
+const FADE_IN_MS = 120
 const RUNOUT_MS = 40_000 // an unattended locked groove gives up after this
 
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)')
@@ -51,7 +51,7 @@ export function App() {
 
   const onNeedleDown = async (fraction: number) => {
     const drop = ++c.drop
-    deck.drop()
+    const musicAt = deck.drop() // AudioContext time the needle sound ends
     setNote(null)
     const pending = c.pending ?? source.next()
     c.pending = null
@@ -67,7 +67,7 @@ export function App() {
       deck.lockedGroove()
       c.runout = window.setTimeout(() => table.current?.returnToRest(), RUNOUT_MS)
     }
-    try { await source.play(track, { at: fraction, fadeInMs: FADE_IN_MS }) } catch (e) {
+    try { await source.play(track, { at: fraction, fadeInMs: FADE_IN_MS, delayMs: deck.msUntil(musicAt) }) } catch (e) {
       if (drop === c.drop) setNote((e as Error).message)
       return
     }

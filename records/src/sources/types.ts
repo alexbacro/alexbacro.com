@@ -17,8 +17,11 @@ export interface MusicSource {
   prime(): void
   /** Pick a random song and get it ready to play. */
   next(): Promise<Track>
-  /** Start `track` at `at` (0..1 of its length), fading in over `fadeInMs`. */
-  play(track: Track, opts: { at: number; fadeInMs: number }): Promise<void>
+  /**
+   * Start `track` at `at` (0..1 of its length), silent for `delayMs` (while the needle sound
+   * plays), then fading in over `fadeInMs`.
+   */
+  play(track: Track, opts: { at: number; fadeInMs: number; delayMs?: number }): Promise<void>
   stop(opts?: { fadeOutMs?: number }): void
   /** 0..1 through the current song, or null when nothing is playing. */
   progress(): number | null

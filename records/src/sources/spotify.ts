@@ -67,6 +67,7 @@ export class SpotifySource implements MusicSource {
   private state: Spotify.PlaybackState | null = null
   private stateAt = 0
   private fadeTimer = 0
+  private startTimer = 0
 
   /** Connect this tab as a Spotify Connect device. Resolves with its device id. */
   private connect() {
@@ -132,7 +133,8 @@ export class SpotifySource implements MusicSource {
     throw new SourceError("Couldn't find a playable song in your likes.")
   }
 
-  async play(track: Track, { at, fadeInMs }: { at: number; fadeInMs: number }) {
+  async play(track: Track, { at, fadeInMs, delayMs = 0 }: { at: number; fadeInMs: number; delayMs?: number }) {
+    const begin = performance.now()
     const device = await this.connect()
     await this.player!.setVolume(0)
     await api(`/me/player/play?device_id=${encodeURIComponent(device)}`, {
@@ -140,7 +142,9 @@ export class SpotifySource implements MusicSource {
       body: JSON.stringify({ uris: [track.id], position_ms: Math.floor(at * (track.durationMs ?? 0)) }),
     })
     this.current = { uri: track.id, startedAt: Date.now() }
-    this.ramp(0, VOLUME, fadeInMs)
+    // the SDK isn't on our AudioContext, so the needle sound's length is waited out on a timer
+    clearTimeout(this.startTimer)
+    this.startTimer = window.setTimeout(() => this.ramp(0, VOLUME, fadeInMs), Math.max(0, delayMs - (performance.now() - begin)))
   }
 
   /** The SDK plays outside our AudioContext, so fades are stepped volume changes. */
@@ -155,6 +159,7 @@ export class SpotifySource implements MusicSource {
   }
 
   stop({ fadeOutMs = 60 } = {}) {
+    clearTimeout(this.startTimer)
     if (!this.player) return
     this.current = null
     this.state = null
