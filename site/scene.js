@@ -22,7 +22,7 @@
   "use strict";
 
   // ---------- time ----------
-  const DAY_MS = 8 * 60 * 1000; // one full day and night, in real time
+  const DAY_MS = 5.5 * 60 * 1000; // one full day and night, in real time (fast enough to glide smoothly at 120Hz)
   const START_S = 0.655;        // a first visit opens in late afternoon; the red sky arrives within the minute
   const STILL_S = 0.70;         // reduced motion: a still sunset
   const TICK_MS = 100;          // the light changes slowly; at normal speed 10 paints a second is plenty
