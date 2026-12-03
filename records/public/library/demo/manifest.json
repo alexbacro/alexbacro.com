@@ -1,0 +1,25 @@
+{
+  "tracks": [
+    {
+      "title": "Low Grove",
+      "artist": "The Parapet Trio",
+      "src": "demo/low-grove.mp3",
+      "art": "demo/low-grove.svg",
+      "duration": 28.76
+    },
+    {
+      "title": "Stone Steps",
+      "artist": "The Parapet Trio",
+      "src": "demo/parapet.mp3",
+      "art": "demo/parapet.svg",
+      "duration": 26.98
+    },
+    {
+      "title": "Night Edit",
+      "artist": "Teal Hour",
+      "src": "demo/night-edit.mp3",
+      "art": "demo/night-edit.svg",
+      "duration": 31.19
+    }
+  ]
+}

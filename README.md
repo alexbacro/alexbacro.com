@@ -4,8 +4,10 @@ Source for [alexbacro.com](https://alexbacro.com), my personal site. Each projec
 
 | Path | What | Served at |
 |---|---|---|
-| [`site/`](site/) | Landing page (plain HTML/CSS) | `/` |
+| [`site/`](site/) | Landing page and shared theme (plain HTML/CSS/JS) | `/` |
 | [`standle/`](standle/) | **Standle**, a daily JoJo's Bizarre Adventure Stand-roll game (React 19 + TypeScript + Vite, Python data pipeline) | [`/standle/`](https://alexbacro.com/standle/) |
+| [`chess/`](chess/) | **Chess**: a free board, an interactive Vienna Game course for White, and a king-only sandbox (React 19 + TypeScript + Vite, chess.js) | [`/chess/`](https://alexbacro.com/chess/) |
+| [`records/`](records/) | **Records**, a turntable: lower the needle and it plays a random song (React 19 + TypeScript + Vite, Web Audio) | [`/records/`](https://alexbacro.com/records/) |
 
 ## Build and deploy
 

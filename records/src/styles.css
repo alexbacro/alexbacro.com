@@ -1,0 +1,162 @@
+/* Records: a turntable on the night field. Tokens come from ../../site/theme.css. */
+:root {
+  --plinth-edge: #122c29;  /* the plinth's front edge, in shade */
+  --plinth-well: #142f2c;  /* recesses cut into the plinth */
+  --platter: #57544b;      /* the platter rim, a darker stone */
+  --vinyl: #0b1211;        /* black, leaning teal so it sits in the scene */
+  --arm-shadow: rgba(5, 17, 16, 0.55);
+  --u: 1px;
+}
+
+html, body, #root { height: 100%; }
+body { overflow: hidden; }
+
+.home {
+  position: fixed; z-index: 2; top: 0; left: 0;
+  padding: clamp(20px, 4.5vh, 44px) clamp(24px, 6vw, 96px);
+  font-family: var(--display); font-weight: 400;
+  font-size: 26px; line-height: 1; letter-spacing: -0.01em;
+  color: var(--stone); text-decoration: none;
+}
+.home:focus-visible { outline: 2px solid var(--stone); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .home:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+}
+
+.room {
+  min-height: 100%;
+  display: grid; grid-template-columns: auto 17rem;
+  align-items: end; justify-content: center; align-content: center;
+  gap: clamp(32px, 4vw, 64px);
+  padding: 104px clamp(24px, 6vw, 96px) clamp(40px, 8vh, 80px);
+}
+
+/* ---- the turntable ---- */
+.deck {
+  --deck-w: min(820px, 62vw, calc((100svh - 190px) * 1000 / 780));
+  position: relative; width: var(--deck-w); aspect-ratio: 1000 / 780;
+  container-type: inline-size;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.deck > * { --u: calc(100cqw / 1000); }
+.plinth, .arm-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.arm-layer { pointer-events: none; overflow: visible; }
+.arm { pointer-events: all; cursor: grab; touch-action: none; outline: none; }
+.arm:active { cursor: grabbing; }
+.focus-ring { stroke: var(--stone); stroke-width: 2.5; opacity: 0; }
+.arm:focus-visible .focus-ring { opacity: 0.85; }
+
+.platter {
+  position: absolute;
+  left: calc(70 * var(--u)); top: calc(42 * var(--u));   /* center (400, 372), r = 330 */
+  width: calc(660 * var(--u)); aspect-ratio: 1; border-radius: 50%;
+  background: var(--platter);
+  box-shadow: inset 0 0 0 calc(2 * var(--u)) #6c695f;
+}
+/* strobe dots on the rim: the platter's speed check, and what shows you it's turning */
+.strobe {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(var(--wall-ink) 0 0.9deg, transparent 0.9deg 3deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 94.6%, #000 95% 97.8%, transparent 98.2%);
+          mask: radial-gradient(closest-side, transparent 95.4%, #000 95.7% 97.6%, transparent 97.9%);
+  opacity: 0.5;
+  will-change: transform;
+}
+.record {
+  position: absolute; inset: calc(24 * var(--u)); border-radius: 50%;
+  background:
+    /* smooth bands: the run-out, the gaps between songs, the lead-in */
+    radial-gradient(closest-side,
+      transparent 33.2%, var(--vinyl) 33.3% 41.6%, transparent 41.8% 54.6%,
+      rgba(220, 216, 203, 0.05) 54.8% 55.4%, transparent 55.6% 67.6%,
+      rgba(220, 216, 203, 0.05) 67.8% 68.3%, transparent 68.5% 80.6%,
+      rgba(220, 216, 203, 0.05) 80.8% 81.2%, transparent 81.4% 96.6%,
+      var(--vinyl) 96.8% 99.4%, rgba(220, 216, 203, 0.12) 99.6%),
+    /* the grooves */
+    repeating-radial-gradient(circle, rgba(220, 216, 203, 0.03) 0 calc(1.2 * var(--u)), transparent calc(1.2 * var(--u)) calc(2.8 * var(--u))),
+    var(--vinyl);
+}
+/* the sheen stays put while the record turns (it's the light, not the disc); it only breathes with a little warp */
+.sheen {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    conic-gradient(from 0deg,
+      transparent 0 268deg,
+      rgba(220, 216, 203, 0.05) 290deg, rgba(220, 216, 203, 0.12) 306deg, rgba(220, 216, 203, 0.05) 322deg,
+      transparent 344deg),
+    conic-gradient(from 180deg,
+      transparent 0 278deg,
+      rgba(220, 216, 203, 0.035) 296deg, rgba(220, 216, 203, 0.07) 306deg, rgba(220, 216, 203, 0.035) 316deg,
+      transparent 334deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 41%, #000 46% 95%, transparent 99%);
+          mask: radial-gradient(closest-side, transparent 41%, #000 46% 95%, transparent 99%);
+}
+.spin { position: absolute; inset: 0; border-radius: 50%; will-change: transform; }
+.speck {
+  position: absolute; width: calc(2.4 * var(--u)); height: calc(2.4 * var(--u));
+  border-radius: 50%; background: var(--stone); opacity: 0.26;
+}
+/* the label is the red sun, until a song puts its sleeve there */
+.label {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(204 * var(--u)); height: calc(204 * var(--u));
+  margin: calc(-102 * var(--u)) 0 0 calc(-102 * var(--u));
+  border-radius: 50%; overflow: hidden;
+  background: var(--red);
+  box-shadow: inset 0 0 0 1px rgba(120, 18, 8, 0.25);
+}
+.art {
+  position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); object-fit: cover; display: block;
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path 320ms var(--ease-out);
+}
+/* the reveal: the sleeve opens out from the spindle like an iris */
+.art.on { clip-path: circle(50% at 50% 50%); transition: clip-path 1100ms var(--ease-out); }
+.spindle {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(14 * var(--u)); height: calc(14 * var(--u));
+  margin: calc(-7 * var(--u)) 0 0 calc(-7 * var(--u));
+  border-radius: 50%; background: var(--stone-shadow);
+  box-shadow: inset 0 0 0 calc(2.5 * var(--u)) #8c887b;
+}
+
+/* ---- the card beside it ---- */
+.card { max-width: 17rem; }
+.card h1 {
+  margin: 0 0 18px;
+  font-family: var(--display); font-weight: 400;
+  font-size: 46px; line-height: 0.92; letter-spacing: -0.015em;
+}
+.card p { margin: 0; }
+.hint { font-size: 15px; line-height: 1.45; color: var(--stone-shadow); max-width: 30ch; }
+.now { transition: opacity 700ms var(--ease-out); }
+@starting-style { .now { opacity: 0; } }
+.title { font-size: 18px; font-weight: 500; line-height: 1.3; color: var(--stone); }
+.artist { font-size: 15px; line-height: 1.4; color: var(--stone-shadow); }
+.now .hint { margin-top: 18px; }
+.note { margin-top: 14px !important; font-size: 15px; line-height: 1.45; color: var(--stone); max-width: 32ch; }
+.source { margin-top: 22px !important; font-size: 14px; color: var(--stone-shadow); }
+.source button {
+  font: inherit; color: var(--stone); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
+.source button:focus-visible { outline: 2px solid var(--stone); outline-offset: 3px; }
+
+.grain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; opacity: 0.16; mix-blend-mode: multiply; }
+
+@media (prefers-reduced-motion: reduce) {
+  .art, .art.on { clip-path: none; transition: opacity 250ms ease; }
+  .art { opacity: 0; }
+  .art.on { opacity: 1; }
+}
+
+@media (max-width: 760px) {
+  body { overflow: auto; }
+  .room {
+    grid-template-columns: 1fr; align-items: start; align-content: start; justify-items: center;
+    gap: 28px; padding: 92px 0 40px;
+  }
+  .deck { --deck-w: calc(100vw - 20px); }
+  .card { justify-self: stretch; padding: 0 24px; max-width: none; }
+  .card h1 { font-size: 40px; margin-bottom: 14px; }
+}

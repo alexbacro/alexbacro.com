@@ -1,0 +1,4 @@
+# Your own music and its extracted art stay local (see README, "Your own music").
+# The demo library and its manifest are committed.
+public/library/*
+!public/library/demo/
